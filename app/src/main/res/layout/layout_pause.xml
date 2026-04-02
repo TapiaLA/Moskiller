@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="10dp"
+    app:cardBackgroundColor="#F2000000"> <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="JUEGO PAUSADO"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:layout_marginBottom="24dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnReanudar"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="REANUDAR"
+        android:textSize="14sp"
+        app:cornerRadius="12dp"
+        android:layout_marginBottom="12dp"
+        android:backgroundTint="#2ECC71" /> <com.google.android.material.button.MaterialButton
+    android:id="@+id/btnReiniciar"
+    android:layout_width="match_parent"
+    android:layout_height="55dp"
+    android:text="REINICIAR"
+    android:textSize="14sp"
+    app:cornerRadius="12dp"
+    android:layout_marginBottom="12dp"
+    android:backgroundTint="#E67E22" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAjustesPausa"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="AJUSTES"
+        android:textSize="14sp"
+        app:cornerRadius="12dp"
+        android:layout_marginBottom="12dp"
+        android:backgroundTint="#7F8C8D" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSalirHome"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SALIR AL MENÚ"
+        android:textSize="12sp"
+        android:textColor="#FF5555"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

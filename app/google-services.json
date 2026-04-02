@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1017351537671",
+    "project_id": "moskiller-f3b30",
+    "storage_bucket": "moskiller-f3b30.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1017351537671:android:8965e8c1d5ee1f1d75d6a2",
+        "android_client_info": {
+          "package_name": "com.niklan.moskiller"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4Wa4Vs4vTLJOMS5ppPi7ce2rjSWu-zjs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
