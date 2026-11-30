@@ -80,8 +80,13 @@ class GameOverActivity : AppCompatActivity() {
         val userId = auth.currentUser?.uid ?: return
         val docRef = db.collection("jugadores").document(userId)
 
-        // Actualizamos monedas en la nube
-        docRef.update("monedas", FieldValue.increment(monedas.toLong()))
+        val expGanada = (puntaje / 10).coerceAtLeast(1).toLong()
+
+        // Actualizamos monedas y experiencia en la nube
+        docRef.update(
+            "monedas", FieldValue.increment(monedas.toLong()),
+            "experiencia", FieldValue.increment(expGanada)
+        )
 
         // Verificamos y guardamos nuevo récord si aplica
         docRef.get().addOnSuccessListener { doc ->

@@ -19,6 +19,7 @@
         android:layout_height="80dp"
         android:layout_marginStart="16dp"
         android:src="@android:drawable/sym_def_app_icon"
+        android:contentDescription="Avatar del jugador"
         app:layout_constraintBottom_toBottomOf="@id/bannerPerfil"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/bannerPerfil" />
@@ -39,7 +40,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="💰 0"
-        android:textColor="#FFD700"
+        android:textColor="@color/moskiller_dark_slate"
+        android:background="@color/moskiller_gold_bg"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
         android:textStyle="bold"
         android:layout_marginTop="4dp"
         app:layout_constraintStart_toStartOf="@id/tvNivelUsuario"
@@ -53,6 +61,7 @@
         android:text="Cerrar Sesión"
         android:textColor="#FF0000"
         android:textSize="12sp"
+        android:contentDescription="Cerrar sesión"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -101,6 +110,7 @@
         android:layout_height="48dp"
         android:layout_margin="16dp"
         android:src="@android:drawable/ic_menu_manage"
+        android:contentDescription="Ajustes del juego"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

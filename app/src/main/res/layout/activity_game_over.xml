@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#2C3E50"
+    android:background="@color/moskiller_dark_slate"
     android:padding="24dp">
 
     <RatingBar
@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:numStars="3"
         android:stepSize="1"
-        android:progressTint="#FFD700"
+        android:progressTint="@color/moskiller_gold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -38,7 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="+ 45 Monedas"
-        android:textColor="#FFD700"
+        android:textColor="@color/moskiller_gold"
         android:textSize="22sp"
         android:textStyle="italic"
         app:layout_constraintTop_toBottomOf="@id/tvResultadoFinal"
@@ -53,21 +53,21 @@
         app:layout_constraintBottom_toBottomOf="parent"
         android:layout_marginBottom="40dp">
 
-
         <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnReiniciarJuego"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_margin="8dp"
-        android:insetLeft="0dp"
-        android:insetTop="0dp"
-        android:insetRight="0dp"
-        android:insetBottom="0dp"
-        app:cornerRadius="35dp"
-        app:icon="@drawable/ic_restart"
-        app:iconGravity="textStart"
-        app:iconPadding="0dp"
-        android:backgroundTint="#E67E22" />
+            android:id="@+id/btnReiniciarJuego"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_margin="8dp"
+            android:insetLeft="0dp"
+            android:insetTop="0dp"
+            android:insetRight="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="35dp"
+            app:icon="@drawable/ic_restart"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            android:contentDescription="Reiniciar nivel"
+            android:backgroundTint="@color/moskiller_orange" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCompartir"
@@ -82,7 +82,8 @@
             app:icon="@drawable/ic_share"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
-            android:backgroundTint="#3498DB" />
+            android:contentDescription="Compartir récord"
+            android:backgroundTint="@color/moskiller_blue" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeGameOver"
@@ -97,7 +98,9 @@
             app:icon="@drawable/ic_home"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
+            android:contentDescription="Ir al menú principal"
             android:backgroundTint="#95A5A6" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSiguienteNivel"
             android:layout_width="70dp"
@@ -111,7 +114,8 @@
             app:icon="@drawable/ic_next"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
-            android:backgroundTint="#2ECC71" />
+            android:contentDescription="Siguiente nivel"
+            android:backgroundTint="@color/moskiller_green" />
 
     </LinearLayout>
 

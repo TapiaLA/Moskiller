@@ -2,4 +2,11 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="moskiller_green">#2ECC71</color>
+    <color name="moskiller_orange">#E67E22</color>
+    <color name="moskiller_blue">#3498DB</color>
+    <color name="moskiller_dark_slate">#2C3E50</color>
+    <color name="moskiller_gold">#FFD700</color>
+    <color name="moskiller_gold_bg">#FFE082</color>
+    <color name="moskiller_game_bg">#1B3B36</color>
 </resources>

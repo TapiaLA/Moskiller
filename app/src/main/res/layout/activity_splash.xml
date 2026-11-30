@@ -16,12 +16,12 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <ImageView
+            android:layout_width="160dp"
+            android:layout_height="160dp"
             android:layout_gravity="center"
-            android:text="[LOGO ANIMADO AQUÍ]"
-            android:textColor="#CCCCCC" />
+            android:src="@drawable/ic_mosquito"
+            android:contentDescription="Logo Moskiller" />
     </FrameLayout>
 
     <ProgressBar

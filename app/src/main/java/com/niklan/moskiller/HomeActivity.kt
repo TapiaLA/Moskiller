@@ -6,14 +6,17 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 
 class HomeActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var db: FirebaseFirestore
+    private var monedasActuales: Long = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,23 +36,22 @@ class HomeActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // 1.2. Botón Tienda y Skins [cite: 95, 96]
+        // 1.2. Botón Tienda
         findViewById<Button>(R.id.btnTienda).setOnClickListener {
-            Toast.makeText(this, "Abriendo Tienda...", Toast.LENGTH_SHORT).show()
-            // Próximamente: Intent hacia ShopFragment/Activity [cite: 114]
+            mostrarDialogoTienda()
         }
 
+        // 1.2. Botón Skins
         findViewById<Button>(R.id.btnSkins).setOnClickListener {
-            Toast.makeText(this, "Abriendo Inventario de Skins...", Toast.LENGTH_SHORT).show()
-            // Próximamente: Intent hacia SkinsFragment/Activity [cite: 117]
+            mostrarDialogoSkins()
         }
 
-        // 1.2. Botón Configuración (Ajustes) [cite: 96, 123]
+        // 1.2. Botón Configuración (Ajustes reales con SharedPreferences)
         findViewById<ImageButton>(R.id.btnSettings).setOnClickListener {
-            Toast.makeText(this, "Ajustes: Sonido y Gráficos", Toast.LENGTH_SHORT).show()
+            PrefsHelper.mostrarDialogoAjustes(this)
         }
 
-        // 1.2. Botón Cierre de sesión (Dentro del Módulo de Perfil)
+        // 1.2. Botón Cierre de sesión
         findViewById<Button>(R.id.btnLogout).setOnClickListener {
             auth.signOut()
             startActivity(Intent(this, MainActivity::class.java))
@@ -61,21 +63,74 @@ class HomeActivity : AppCompatActivity() {
     private fun cargarDatosPerfil() {
         val userId = auth.currentUser?.uid ?: return
 
-        // Escuchamos los cambios en tiempo real (Snapshot) para monedas y nivel
         db.collection("jugadores").document(userId).addSnapshotListener { snapshot, e ->
             if (e != null) return@addSnapshotListener
 
             if (snapshot != null && snapshot.exists()) {
                 val nivel = snapshot.getLong("nivel") ?: 1
                 val exp = snapshot.getLong("experiencia") ?: 0
-                val monedas = snapshot.getLong("monedas") ?: 0
+                monedasActuales = snapshot.getLong("monedas") ?: 0
 
-                // Actualizamos los textos del Módulo de Perfil
                 findViewById<TextView>(R.id.tvNivelUsuario).text = "Nivel: $nivel (Exp: $exp/100)"
-
-                // Si tienes un TextView para monedas en el Home, lo actualizamos aquí
-                 findViewById<TextView>(R.id.tvHomeMonedas).text = "$monedas"
+                findViewById<TextView>(R.id.tvHomeMonedas).text = "💰 $monedasActuales"
             }
         }
+    }
+
+    private fun mostrarDialogoTienda() {
+        val opciones = arrayOf(
+            "Spray RAID (+1 carga) - 💰 15 Monedas",
+            "Matamoscas (+1 carga) - 💰 30 Monedas"
+        )
+
+        AlertDialog.Builder(this)
+            .setTitle("🛒 TIENDA DE ARMAS")
+            .setItems(opciones) { _, which ->
+                when (which) {
+                    0 -> comprarHerramienta("raid", 15)
+                    1 -> comprarHerramienta("matamoscas", 30)
+                }
+            }
+            .setNegativeButton("Cerrar", null)
+            .show()
+    }
+
+    private fun comprarHerramienta(item: String, costo: Long) {
+        val userId = auth.currentUser?.uid ?: return
+
+        if (monedasActuales < costo) {
+            Toast.makeText(this, "❌ Monedas insuficientes. ¡Juega para ganar más!", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val docRef = db.collection("jugadores").document(userId)
+        docRef.update(
+            "monedas", FieldValue.increment(-costo),
+            "inventario_herramientas.$item", FieldValue.increment(1)
+        ).addOnSuccessListener {
+            Toast.makeText(this, "¡Compra exitosa! Carga agregada a tu inventario.", Toast.LENGTH_SHORT).show()
+        }.addOnFailureListener {
+            Toast.makeText(this, "Error en la compra", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun mostrarDialogoSkins() {
+        val skins = arrayOf(
+            "🦟 Mosquito Tigre (Equipado)",
+            "🦟 Mosquito Dorado (Requisito: Nivel 5)",
+            "🥷 Mosquito Ninja (Requisito: Nivel 10)"
+        )
+
+        AlertDialog.Builder(this)
+            .setTitle("🎨 INVENTARIO DE SKINS")
+            .setItems(skins) { _, which ->
+                if (which == 0) {
+                    Toast.makeText(this, "Skin por defecto equipada", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "Bloqueado por nivel", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cerrar", null)
+            .show()
     }
 }
