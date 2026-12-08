@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/jungle_meadow">
+
+    <ScrollView
+        android:id="@+id/scrollMapa"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mapaCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="960dp">
+
+            <!-- Fondo vectorial de pradera verde, montañas y río azul serpenteante -->
+            <ImageView
+                android:id="@+id/ivFondoMapa"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/bg_map_meadow"
+                android:importantForAccessibility="no"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- NIVEL 6 (ESPECIAL DEFENSA - Cima del mapa) -->
+            <LinearLayout
+                android:id="@+id/estacionNivel6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.50"
+                app:layout_constraintVertical_bias="0.11">
+
+                <ImageButton
+                    android:id="@+id/btnNivel6"
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:background="@drawable/bg_node_defense"
+                    android:padding="16dp"
+                    android:scaleType="fitCenter"
+                    android:elevation="6dp"
+                    android:src="@drawable/ic_shield"
+                    android:contentDescription="Nivel 6 Especial Defensa" />
+
+                <TextView
+                    android:id="@+id/tvLabelNivel6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_badge_navy"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="★ Nv. 6"
+                    android:textColor="@color/jungle_sand"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/starsNivel6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Cubierta de arbusto/nube sobre Nivel 6 hasta desbloquear pasando Nivel 5 -->
+            <ImageView
+                android:id="@+id/ivNivel6Cubierta"
+                android:layout_width="112dp"
+                android:layout_height="76dp"
+                android:src="@drawable/ic_bush_cloud"
+                android:elevation="8dp"
+                android:translationY="-10dp"
+                android:contentDescription="Nivel 6 oculto hasta completar el Nivel 5"
+                app:layout_constraintTop_toTopOf="@id/estacionNivel6"
+                app:layout_constraintBottom_toBottomOf="@id/estacionNivel6"
+                app:layout_constraintStart_toStartOf="@id/estacionNivel6"
+                app:layout_constraintEnd_toEndOf="@id/estacionNivel6" />
+
+            <!-- NIVEL 5 (DEFENSA) -->
+            <LinearLayout
+                android:id="@+id/estacionNivel5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.28"
+                app:layout_constraintVertical_bias="0.26">
+
+                <ImageButton
+                    android:id="@+id/btnNivel5"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_node_defense"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:elevation="6dp"
+                    android:src="@drawable/ic_shield"
+                    android:contentDescription="Nivel 5 Defensa" />
+
+                <TextView
+                    android:id="@+id/tvLabelNivel5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_badge_navy"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="Nv. 5"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/starsNivel5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- NIVEL 4 (ATAQUE) -->
+            <LinearLayout
+                android:id="@+id/estacionNivel4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.72"
+                app:layout_constraintVertical_bias="0.42">
+
+                <ImageButton
+                    android:id="@+id/btnNivel4"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_node_attack"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:elevation="6dp"
+                    android:src="@drawable/ic_sword"
+                    android:contentDescription="Nivel 4 Ataque" />
+
+                <TextView
+                    android:id="@+id/tvLabelNivel4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_badge_navy"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="Nv. 4"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/starsNivel4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- NIVEL 3 (DEFENSA) -->
+            <LinearLayout
+                android:id="@+id/estacionNivel3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.28"
+                app:layout_constraintVertical_bias="0.58">
+
+                <ImageButton
+                    android:id="@+id/btnNivel3"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_node_defense"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:elevation="6dp"
+                    android:src="@drawable/ic_shield"
+                    android:contentDescription="Nivel 3 Defensa" />
+
+                <TextView
+                    android:id="@+id/tvLabelNivel3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_badge_navy"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="Nv. 3"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/starsNivel3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- NIVEL 2 (ATAQUE) -->
+            <LinearLayout
+                android:id="@+id/estacionNivel2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.72"
+                app:layout_constraintVertical_bias="0.74">
+
+                <ImageButton
+                    android:id="@+id/btnNivel2"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_node_attack"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:elevation="6dp"
+                    android:src="@drawable/ic_sword"
+                    android:contentDescription="Nivel 2 Ataque" />
+
+                <TextView
+                    android:id="@+id/tvLabelNivel2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_badge_navy"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="Nv. 2"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/starsNivel2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- NIVEL 1 (ATAQUE - Inicio abajo) -->
+            <LinearLayout
+                android:id="@+id/estacionNivel1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.28"
+                app:layout_constraintVertical_bias="0.90">
+
+                <ImageButton
+                    android:id="@+id/btnNivel1"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_node_attack"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:elevation="6dp"
+                    android:src="@drawable/ic_sword"
+                    android:contentDescription="Nivel 1 Ataque" />
+
+                <TextView
+                    android:id="@+id/tvLabelNivel1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_badge_navy"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:text="Nv. 1"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/starsNivel1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Sprite de Meowl que acompaña al último nivel desbloqueado y se anima al avanzar -->
+            <ImageView
+                android:id="@+id/ivMeowlMapa"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/ic_meowl"
+                android:elevation="10dp"
+                android:contentDescription="Mascota Meowl indicando tu progreso actual"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Botón flotante de Cofre (Pase Mensual) en la esquina superior derecha del mapa -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnPaseMensual"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:minWidth="68dp"
+        android:minHeight="68dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Cofre Pase Mensual de recompensas por estrellas"
+        app:cardBackgroundColor="@color/jungle_navy"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:strokeColor="@color/jungle_sand"
+        app:strokeWidth="2dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_chest"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pase"
+                android:textColor="@color/jungle_sand"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPaseEstrellas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="★ 0/18"
+                android:textColor="@color/jungle_lime"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

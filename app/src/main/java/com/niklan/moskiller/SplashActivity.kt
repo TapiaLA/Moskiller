@@ -9,26 +9,36 @@ import com.google.firebase.auth.FirebaseAuth
 
 class SplashActivity : AppCompatActivity() {
 
+    private val handler = Handler(Looper.getMainLooper())
+    private val entrarRunnable = Runnable { verificarSesionYEntrar() }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        // 1.1. Simulación de carga y verificación [cite: 91, 93]
-        Handler(Looper.getMainLooper()).postDelayed({
-            verificarSesionYEntrar()
-        }, 3000)
+        // Simulación de carga y verificación con limpieza segura en onDestroy
+        handler.postDelayed(entrarRunnable, 3000L)
     }
 
     private fun verificarSesionYEntrar() {
-        val auth = FirebaseAuth.getInstance()
+        if (isFinishing || isDestroyed) return
 
-        if (auth.currentUser != null) {
-            // Ir a TU HomeActivity local [cite: 94]
+        val usuarioActual = try {
+            FirebaseAuth.getInstance().currentUser
+        } catch (_: Throwable) {
+            null
+        }
+
+        if (usuarioActual != null || !PrefsHelper.hayConexionInternet(this)) {
             startActivity(Intent(this, HomeActivity::class.java))
         } else {
-            // Ir al registro/login inicial
             startActivity(Intent(this, MainActivity::class.java))
         }
         finish()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        handler.removeCallbacksAndMessages(null)
     }
 }

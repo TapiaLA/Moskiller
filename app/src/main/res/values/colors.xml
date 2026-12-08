@@ -9,4 +9,22 @@
     <color name="moskiller_gold">#FFD700</color>
     <color name="moskiller_gold_bg">#FFE082</color>
     <color name="moskiller_game_bg">#1B3B36</color>
+    <color name="moskiller_hud_bg">#CC000000</color>
+    <color name="moskiller_poison_lime">#CCFF00</color>
+    <color name="moskiller_explosive_pink">#FF2A5F</color>
+    <color name="moskiller_heart_red">#E74C3C</color>
+    <color name="moskiller_heart_empty">#7F8C8D</color>
+
+    <!-- Paleta Selva / Praderas (Fase 2) -->
+    <color name="jungle_navy">#1B263B</color>
+    <color name="jungle_navy_card">#253552</color>
+    <color name="jungle_meadow">#81B29A</color>
+    <color name="jungle_meadow_dark">#4A7C64</color>
+    <color name="jungle_river">#69D2E7</color>
+    <color name="jungle_sand">#F2CC8F</color>
+    <color name="jungle_terracotta">#E07A5F</color>
+    <color name="jungle_orange">#FA6900</color>
+    <color name="jungle_crimson">#FF2A5F</color>
+    <color name="jungle_lime">#CCFF00</color>
+    <color name="jungle_muted_text">#CBD5E1</color>
 </resources>

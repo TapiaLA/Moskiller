@@ -5,11 +5,14 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.google.android.material.button.MaterialButton
 import com.google.firebase.auth.FirebaseAuth
@@ -20,8 +23,16 @@ import java.io.FileOutputStream
 
 class GameOverActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_ANIMAR_AVANCE = "ANIMAR_AVANCE"
+        const val EXTRA_NIVEL_COMPLETADO = "NIVEL_COMPLETADO"
+    }
+
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
+    private lateinit var soundManager: SoundManager
+    private val uiHandler = Handler(Looper.getMainLooper())
+    private var avisoOfflineMostrado = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,26 +40,96 @@ class GameOverActivity : AppCompatActivity() {
 
         db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
+        soundManager = SoundManager(this)
 
-        // 1.5. Recibimos el puntaje de la partida
-        val puntajeFinal = intent.getIntExtra("PUNTAJE", 0)
+        // Recibimos el puntaje, estrellas, victoria y nivel de la partida
+        val puntajeFinal = intent.getIntExtra(GameActivity.EXTRA_PUNTAJE, 0)
+        val estrellasRecibidas = intent.getIntExtra(GameActivity.EXTRA_ESTRELLAS, -1)
+        val victoria = intent.getBooleanExtra(GameActivity.EXTRA_VICTORIA, estrellasRecibidas > 0)
+        val nivelId = intent.getIntExtra(GameActivity.EXTRA_NIVEL_ID, 1)
+        val modoJuego = intent.getStringExtra(GameActivity.EXTRA_MODO_JUEGO)
         val monedasGanadas = puntajeFinal / 5 // Recompensa: 1 moneda por cada 5 puntos
+        val expGanada = (puntajeFinal / 10).coerceAtLeast(1)
 
-        configurarUI(puntajeFinal, monedasGanadas)
-        guardarProgreso(puntajeFinal, monedasGanadas)
+        val estrellasEfectivas = if (estrellasRecibidas >= 0) {
+            estrellasRecibidas.coerceIn(0, 3)
+        } else {
+            when {
+                !victoria -> 0
+                puntajeFinal >= 200 -> 3
+                puntajeFinal >= 100 -> 2
+                else -> 1
+            }
+        }
+
+        // Respaldo inmediato en SharedPreferences (progreso seguro incluso sin internet)
+        PrefsHelper.sumarMonedasLocal(this, monedasGanadas.toLong())
+        PrefsHelper.sumarExpLocal(this, expGanada.toLong())
+        PrefsHelper.guardarPuntajeMaxLocal(this, puntajeFinal.toLong())
+
+        if (victoria && estrellasEfectivas > 0 && nivelId > 0 && modoJuego != ModoJuego.INFINITO.name) {
+            PrefsHelper.guardarEstrellasNivel(this, nivelId, estrellasEfectivas)
+            val maxNivelId = RepositorioNiveles.niveles.maxOf { it.id }
+            if (nivelId < maxNivelId) {
+                PrefsHelper.guardarAnimacionMeowl(this, desdeNivel = nivelId, haciaNivel = nivelId + 1)
+            }
+        }
+
+        configurarUI(puntajeFinal, monedasGanadas, expGanada, victoria, estrellasEfectivas, nivelId, modoJuego)
+        guardarProgreso(puntajeFinal, monedasGanadas, expGanada, victoria, estrellasEfectivas, nivelId, modoJuego)
+
+        // Reproducir efecto de victoria o derrota tras breve espera para asegurar carga del SoundPool
+        uiHandler.postDelayed({
+            if (!isFinishing && !isDestroyed) {
+                if (victoria) soundManager.playVictory() else soundManager.playDefeat()
+            }
+        }, 220L)
     }
 
-    private fun configurarUI(puntaje: Int, monedas: Int) {
-        findViewById<TextView>(R.id.tvResultadoFinal).text = "$puntaje"
-        findViewById<TextView>(R.id.tvMonedasGanadas).text = "+ $monedas Monedas"
+    override fun onDestroy() {
+        super.onDestroy()
+        uiHandler.removeCallbacksAndMessages(null)
+        soundManager.release()
+    }
 
-        // 1.5. Lógica de Estrellas (Calificación de desempeño)
+    private fun configurarUI(
+        puntaje: Int,
+        monedas: Int,
+        exp: Int,
+        victoria: Boolean,
+        estrellas: Int,
+        nivelId: Int,
+        modoJuego: String?
+    ) {
+        val tvEstado = findViewById<TextView>(R.id.tvEstadoPartida)
+        val tvSubtitulo = findViewById<TextView>(R.id.tvSubtituloPartida)
         val ratingBar = findViewById<RatingBar>(R.id.ratingEstrellas)
-        when {
-            puntaje >= 200 -> ratingBar.rating = 3f
-            puntaje >= 100 -> ratingBar.rating = 2f
-            else -> ratingBar.rating = 1f
+
+        if (modoJuego == ModoJuego.INFINITO.name) {
+            tvEstado.text = "🏁 FIN DE LA ARENA"
+            tvEstado.setTextColor(ContextCompat.getColor(this, R.color.jungle_sand))
+            tvSubtitulo.text = "Modo Infinito finalizado"
+            ratingBar.rating = when {
+                puntaje >= 300 -> 3f
+                puntaje >= 150 -> 2f
+                puntaje > 0 -> 1f
+                else -> 0f
+            }
+        } else if (victoria) {
+            tvEstado.text = "🏆 ¡VICTORIA!"
+            tvEstado.setTextColor(ContextCompat.getColor(this, R.color.jungle_lime))
+            tvSubtitulo.text = "¡Nivel $nivelId completado con éxito!"
+            ratingBar.rating = estrellas.coerceIn(0, 3).toFloat()
+        } else {
+            tvEstado.text = "💀 DERROTA"
+            tvEstado.setTextColor(ContextCompat.getColor(this, R.color.jungle_crimson))
+            tvSubtitulo.text = "Te quedaste sin vidas en el Nivel $nivelId"
+            ratingBar.rating = 0f
         }
+
+        findViewById<TextView>(R.id.tvResultadoFinal).text = "$puntaje"
+        findViewById<TextView>(R.id.tvMonedasGanadas).text = "💰 +$monedas Monedas"
+        findViewById<TextView>(R.id.tvXpGanada).text = "⚡ +$exp XP"
 
         // --- BOTONES CIRCULARES ---
 
@@ -57,44 +138,123 @@ class GameOverActivity : AppCompatActivity() {
             compartirRécordProfesional(puntaje)
         }
 
-        // Reiniciar: Vuelve a intentar el nivel
+        // Reiniciar: Vuelve a intentar el mismo nivel y modo
         findViewById<MaterialButton>(R.id.btnReiniciarJuego).setOnClickListener {
-            startActivity(Intent(this, GameActivity::class.java))
+            val intentReiniciar = Intent(this, GameActivity::class.java).apply {
+                putExtra(GameActivity.EXTRA_NIVEL_ID, nivelId)
+                if (modoJuego != null) {
+                    putExtra(GameActivity.EXTRA_MODO_JUEGO, modoJuego)
+                }
+            }
+            startActivity(intentReiniciar)
             finish()
         }
 
-        // Home: Regresa al menú principal
+        // Home: Regresa al mapa principal
         findViewById<MaterialButton>(R.id.btnHomeGameOver).setOnClickListener {
-            startActivity(Intent(this, HomeActivity::class.java))
+            val homeIntent = Intent(this, HomeActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            }
+            startActivity(homeIntent)
             finish()
         }
 
-        // Siguiente Nivel: Por ahora reinicia, pero está listo para el flujo
-        findViewById<MaterialButton>(R.id.btnSiguienteNivel).setOnClickListener {
-            startActivity(Intent(this, GameActivity::class.java))
-            finish()
+        // Siguiente: Si ganó en campaña, regresa a HomeActivity con ANIMAR_AVANCE = true para animar a Meowl
+        val btnSiguiente = findViewById<MaterialButton>(R.id.btnSiguienteNivel)
+        if (!victoria && modoJuego != ModoJuego.INFINITO.name) {
+            btnSiguiente.alpha = 0.45f
+        }
+
+        btnSiguiente.setOnClickListener {
+            if (modoJuego == ModoJuego.INFINITO.name) {
+                val intentInfinito = Intent(this, GameActivity::class.java).apply {
+                    putExtra(GameActivity.EXTRA_MODO_JUEGO, ModoJuego.INFINITO.name)
+                }
+                startActivity(intentInfinito)
+                finish()
+            } else if (victoria) {
+                val homeIntent = Intent(this, HomeActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    putExtra(EXTRA_ANIMAR_AVANCE, true)
+                    putExtra(EXTRA_NIVEL_COMPLETADO, nivelId)
+                }
+                startActivity(homeIntent)
+                finish()
+            } else {
+                Toast.makeText(
+                    this,
+                    "Completa el Nivel $nivelId para avanzar al siguiente.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
     }
 
-    private fun guardarProgreso(puntaje: Int, monedas: Int) {
-        val userId = auth.currentUser?.uid ?: return
-        val docRef = db.collection("jugadores").document(userId)
+    private fun mostrarAvisoOfflineUnaVez() {
+        if (avisoOfflineMostrado || isFinishing || isDestroyed) return
+        avisoOfflineMostrado = true
+        Toast.makeText(
+            this,
+            "Modo sin conexión: progreso guardado localmente",
+            Toast.LENGTH_LONG
+        ).show()
+    }
 
-        val expGanada = (puntaje / 10).coerceAtLeast(1).toLong()
+    private fun guardarProgreso(
+        puntaje: Int,
+        monedas: Int,
+        exp: Int,
+        victoria: Boolean,
+        estrellas: Int,
+        nivelId: Int,
+        modoJuego: String?
+    ) {
+        if (!PrefsHelper.hayConexionInternet(this)) {
+            mostrarAvisoOfflineUnaVez()
+        }
 
-        // Actualizamos monedas y experiencia en la nube
-        docRef.update(
-            "monedas", FieldValue.increment(monedas.toLong()),
-            "experiencia", FieldValue.increment(expGanada)
-        )
+        val userId = try {
+            auth.currentUser?.uid
+        } catch (_: Throwable) {
+            null
+        } ?: return
 
-        // Verificamos y guardamos nuevo récord si aplica
-        docRef.get().addOnSuccessListener { doc ->
-            val recordActual = doc.getLong("puntaje_maximo") ?: 0
-            if (puntaje > recordActual.toInt()) {
-                docRef.update("puntaje_maximo", puntaje)
-                Toast.makeText(this, "¡Nuevo Récord Personal!", Toast.LENGTH_SHORT).show()
+        try {
+            val docRef = db.collection("jugadores").document(userId)
+
+            // Actualizamos monedas y experiencia en la nube
+            docRef.update(
+                "monedas", FieldValue.increment(monedas.toLong()),
+                "experiencia", FieldValue.increment(exp.toLong())
+            ).addOnFailureListener {
+                mostrarAvisoOfflineUnaVez()
             }
+
+            // Verificamos récord personal y estrellas por nivel en Firestore
+            docRef.get()
+                .addOnSuccessListener { doc ->
+                    if (isFinishing || isDestroyed) return@addOnSuccessListener
+                    val recordActual = doc.getLong("puntaje_maximo") ?: 0
+                    if (puntaje > recordActual.toInt()) {
+                        docRef.update("puntaje_maximo", puntaje)
+                            .addOnFailureListener { mostrarAvisoOfflineUnaVez() }
+                        Toast.makeText(this, "¡Nuevo Récord Personal!", Toast.LENGTH_SHORT).show()
+                    }
+
+                    if (victoria && estrellas > 0 && nivelId > 0 && modoJuego != ModoJuego.INFINITO.name) {
+                        val estrellasMap = doc.get("estrellas_por_nivel") as? Map<*, *>
+                        val estrellasNube = (estrellasMap?.get(nivelId.toString()) as? Number)?.toInt() ?: 0
+                        if (estrellas > estrellasNube) {
+                            docRef.update("estrellas_por_nivel.$nivelId", estrellas)
+                                .addOnFailureListener { mostrarAvisoOfflineUnaVez() }
+                        }
+                    }
+                }
+                .addOnFailureListener {
+                    mostrarAvisoOfflineUnaVez()
+                }
+        } catch (_: Throwable) {
+            mostrarAvisoOfflineUnaVez()
         }
     }
 

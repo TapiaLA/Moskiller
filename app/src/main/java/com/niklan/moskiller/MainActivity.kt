@@ -19,7 +19,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Inicializamos Firebase
+        // Inicializamos Firebase de forma segura
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
@@ -33,62 +33,100 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun iniciarSesionFantasma() {
-        auth.signInAnonymously()
-            .addOnCompleteListener(this) { task ->
-                if (task.isSuccessful) {
-                    val user = auth.currentUser
-                    user?.uid?.let { idJugador ->
-                        crearPerfilJugador(idJugador)
+        if (!PrefsHelper.hayConexionInternet(this)) {
+            continuarEnModoSinConexion()
+            return
+        }
+
+        try {
+            auth.signInAnonymously()
+                .addOnCompleteListener(this) { task ->
+                    if (isFinishing || isDestroyed) return@addOnCompleteListener
+                    if (task.isSuccessful) {
+                        val user = auth.currentUser
+                        val idJugador = user?.uid
+                        if (idJugador != null) {
+                            crearPerfilJugador(idJugador)
+                        } else {
+                            continuarEnModoSinConexion()
+                        }
+                    } else {
+                        Log.w("Niklan_Log", "Falló el inicio de sesión", task.exception)
+                        continuarEnModoSinConexion()
                     }
-                } else {
-                    Log.w("Niklan_Log", "Falló el inicio de sesión", task.exception)
-                    Toast.makeText(this, "Error de conexión", Toast.LENGTH_SHORT).show()
                 }
-            }
-    }
-
-    private fun crearPerfilJugador(idJugador: String) {
-        val docRef = db.collection("jugadores").document(idJugador)
-
-        docRef.get().addOnSuccessListener { document ->
-            if (document.exists()) {
-                // El jugador ya tiene datos, los mostramos y saltamos al Home
-                actualizarInterfazYContinuar(document.data)
-            } else {
-                // JUGADOR NUEVO: Creamos el perfil con TODO lo del GDD
-                val datosIniciales = hashMapOf(
-                    "nivel" to 1, // Módulo de Perfil (1.2) [cite: 97]
-                    "experiencia" to 0, // Módulo de Perfil (1.2) [cite: 97]
-                    "monedas" to 0, // Recompensas (1.5) [cite: 111]
-                    "moneda_premium" to 0, // Tienda P2W (1.6) [cite: 116]
-                    "puntaje_maximo" to 0, // Estadísticas (1.5) [cite: 111]
-                    "skins_desbloqueadas" to listOf("mosquito_basico"), // Inventario (1.7) [cite: 117]
-                    "estrellas_por_nivel" to hashMapOf<String, Int>(), // Calificación (1.5) [cite: 110]
-                    "inventario_herramientas" to hashMapOf( // Tienda (1.6) [cite: 114]
-                        "raid" to 3,
-                        "matamoscas" to 1
-                    )
-                )
-
-                docRef.set(datosIniciales).addOnSuccessListener {
-                    actualizarInterfazYContinuar(datosIniciales)
+                .addOnFailureListener {
+                    continuarEnModoSinConexion()
                 }
-            }
+        } catch (_: Throwable) {
+            continuarEnModoSinConexion()
         }
     }
 
+    private fun crearPerfilJugador(idJugador: String) {
+        try {
+            val docRef = db.collection("jugadores").document(idJugador)
+
+            docRef.get()
+                .addOnSuccessListener { document ->
+                    if (isFinishing || isDestroyed) return@addOnSuccessListener
+                    if (document.exists()) {
+                        actualizarInterfazYContinuar(document.data)
+                    } else {
+                        val datosIniciales = hashMapOf(
+                            "nivel" to 1,
+                            "experiencia" to 0,
+                            "monedas" to 0,
+                            "moneda_premium" to 0,
+                            "puntaje_maximo" to 0,
+                            "recordInfinito" to 0,
+                            "skins_desbloqueadas" to listOf("mosquito_basico"),
+                            "estrellas_por_nivel" to hashMapOf<String, Int>(),
+                            "inventario_herramientas" to hashMapOf(
+                                "raid" to 3,
+                                "matamoscas" to 1
+                            )
+                        )
+
+                        docRef.set(datosIniciales)
+                            .addOnSuccessListener {
+                                actualizarInterfazYContinuar(datosIniciales)
+                            }
+                            .addOnFailureListener {
+                                continuarEnModoSinConexion()
+                            }
+                    }
+                }
+                .addOnFailureListener {
+                    continuarEnModoSinConexion()
+                }
+        } catch (_: Throwable) {
+            continuarEnModoSinConexion()
+        }
+    }
+
+    private fun continuarEnModoSinConexion() {
+        if (isFinishing || isDestroyed) return
+        Toast.makeText(
+            this,
+            "Modo sin conexión: progreso guardado localmente",
+            Toast.LENGTH_LONG
+        ).show()
+        startActivity(Intent(this, HomeActivity::class.java))
+        finish()
+    }
+
     private fun actualizarInterfazYContinuar(datos: Map<String, Any>?) {
+        if (isFinishing || isDestroyed) return
         val monedas = datos?.get("monedas")?.toString() ?: "0"
         val record = datos?.get("puntaje_maximo")?.toString() ?: "0"
 
         findViewById<TextView>(R.id.tvMonedas).text = "Monedas: $monedas"
         findViewById<TextView>(R.id.tvRecord).text = "Récord: $record"
 
-        // Una vez que el perfil está listo, saltamos al HomeActivity (1.2) [cite: 94]
         Toast.makeText(this, "¡Perfil sincronizado!", Toast.LENGTH_SHORT).show()
 
-        // Descomenta la siguiente línea cuando ya tengas creada la HomeActivity
         startActivity(Intent(this, HomeActivity::class.java))
-            finish()
+        finish()
     }
 }

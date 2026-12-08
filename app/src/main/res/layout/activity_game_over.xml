@@ -4,8 +4,34 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/moskiller_dark_slate"
+    android:background="@color/jungle_navy"
     android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvEstadoPartida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="44dp"
+        android:text="🏆 ¡VICTORIA!"
+        android:textColor="@color/jungle_lime"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.06"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSubtituloPartida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Nivel 1 completado"
+        android:textColor="@color/jungle_muted_text"
+        android:textSize="15sp"
+        app:layout_constraintTop_toBottomOf="@id/tvEstadoPartida"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <RatingBar
         android:id="@+id/ratingEstrellas"
@@ -15,35 +41,78 @@
         android:numStars="3"
         android:stepSize="1"
         android:progressTint="@color/moskiller_gold"
-        app:layout_constraintTop_toTopOf="parent"
+        android:secondaryProgressTint="@color/moskiller_gold"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtituloPartida"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="60dp" />
+        android:layout_marginTop="24dp" />
 
     <TextView
         android:id="@+id/tvResultadoFinal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="2,450"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="48sp"
         android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/ratingEstrellas"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="20dp" />
+        android:layout_marginTop="16dp" />
 
     <TextView
-        android:id="@+id/tvMonedasGanadas"
+        android:id="@+id/tvEtiquetaPuntos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="+ 45 Monedas"
-        android:textColor="@color/moskiller_gold"
-        android:textSize="22sp"
-        android:textStyle="italic"
+        android:text="PUNTOS"
+        android:textColor="@color/jungle_muted_text"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.12"
         app:layout_constraintTop_toBottomOf="@id/tvResultadoFinal"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/layoutRecompensas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/tvEtiquetaPuntos"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvMonedasGanadas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_badge_navy"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="💰 +45 Monedas"
+            android:textColor="@color/jungle_sand"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvXpGanada"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_navy"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="⚡ +25 XP"
+            android:textColor="@color/jungle_river"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -67,7 +136,7 @@
             app:iconGravity="textStart"
             app:iconPadding="0dp"
             android:contentDescription="Reiniciar nivel"
-            android:backgroundTint="@color/moskiller_orange" />
+            android:backgroundTint="@color/jungle_orange" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCompartir"
@@ -99,7 +168,7 @@
             app:iconGravity="textStart"
             app:iconPadding="0dp"
             android:contentDescription="Ir al menú principal"
-            android:backgroundTint="#95A5A6" />
+            android:backgroundTint="#7F8C8D" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSiguienteNivel"
