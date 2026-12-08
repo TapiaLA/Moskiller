@@ -1,6 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="@color/jungle_orange" />
-    <stroke android:width="3.5dp" android:color="@color/white" />
-</shape>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:top="4dp" android:bottom="1dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#E05A00"
+                        android:endColor="@color/bevel_orange" />
+                    <stroke android:width="2.5dp" android:color="@color/jungle_ink" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <!-- Sombra 3D inferior -->
+            <item android:top="5dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/bevel_orange" />
+                    <stroke android:width="2.5dp" android:color="@color/jungle_ink" />
+                </shape>
+            </item>
+            <!-- Cuerpo naranja arcade -->
+            <item android:bottom="5dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#FF8E2B"
+                        android:endColor="@color/jungle_orange" />
+                    <stroke android:width="2.5dp" android:color="@color/jungle_ink" />
+                </shape>
+            </item>
+            <!-- Anillo de brillo interior superior -->
+            <item android:top="5dp" android:left="14dp" android:right="14dp" android:height="8dp" android:gravity="top">
+                <shape android:shape="oval">
+                    <solid android:color="#55FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

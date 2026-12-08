@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sombra base inferior del panel -->
+    <item android:top="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/jungle_ink" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+    <!-- Panel principal azul noche con borde grueso dorado -->
+    <item android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#24334F"
+                android:endColor="@color/jungle_navy" />
+            <corners android:radius="22dp" />
+            <stroke android:width="3dp" android:color="@color/jungle_sand" />
+        </shape>
+    </item>
+</layer-list>

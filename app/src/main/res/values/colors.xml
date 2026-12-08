@@ -15,9 +15,10 @@
     <color name="moskiller_heart_red">#E74C3C</color>
     <color name="moskiller_heart_empty">#7F8C8D</color>
 
-    <!-- Paleta Selva / Praderas (Fase 2) -->
+    <!-- Paleta Orgánica Selva / Praderas -->
     <color name="jungle_navy">#1B263B</color>
-    <color name="jungle_navy_card">#253552</color>
+    <color name="jungle_navy_card">#24334F</color>
+    <color name="jungle_slate">#3D405B</color>
     <color name="jungle_meadow">#81B29A</color>
     <color name="jungle_meadow_dark">#4A7C64</color>
     <color name="jungle_river">#69D2E7</color>
@@ -26,5 +27,16 @@
     <color name="jungle_orange">#FA6900</color>
     <color name="jungle_crimson">#FF2A5F</color>
     <color name="jungle_lime">#CCFF00</color>
-    <color name="jungle_muted_text">#CBD5E1</color>
+    <color name="jungle_cream">#F4F1DE</color>
+    <color name="jungle_ink">#2A2B2A</color>
+    <color name="jungle_muted_text">#D6DEE8</color>
+
+    <!-- Sombras inferiores para botones 3D arcade/madera -->
+    <color name="bevel_orange">#B34700</color>
+    <color name="bevel_wood">#9E4A35</color>
+    <color name="bevel_crimson">#AD123B</color>
+    <color name="bevel_cyan">#368CA0</color>
+    <color name="bevel_green">#1B874B</color>
+    <color name="bevel_slate">#242638</color>
+    <color name="bevel_gold">#B88A3B</color>
 </resources>

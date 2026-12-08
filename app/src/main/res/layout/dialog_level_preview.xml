@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/modalRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_modal_panel"
+    android:paddingBottom="18dp">
+
+    <!-- Cabecera sólida contextual (Naranja + espada para Ataque, Carmesí + escudo para Defensa) -->
+    <LinearLayout
+        android:id="@+id/headerNivelModal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_modal_header_orange"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:id="@+id/ivModoModal"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/ic_sword"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTituloNivelModal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NIVEL 1"
+                android:textColor="@color/white"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="3"
+                android:shadowRadius="2" />
+
+            <TextView
+                android:id="@+id/tvSubtituloModoModal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MODO ATAQUE"
+                android:textColor="@color/jungle_cream"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
+        </LinearLayout>
+
+        <!-- Estrellas logradas en este nivel -->
+        <LinearLayout
+            android:id="@+id/layoutEstrellasModal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <!-- Cuerpo con descripción y chips visuales de estadísticas -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="16dp">
+
+        <TextView
+            android:id="@+id/tvDescripcionNivelModal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Elimina mosquitos antes de que termine el tiempo."
+            android:textColor="@color/jungle_cream"
+            android:textSize="14sp"
+            android:lineSpacingExtra="2dp" />
+
+        <!-- Fila de pastillas/chips visuales de estadísticas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_stat_chip"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="META"
+                    android:textColor="@color/jungle_muted_text"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <TextView
+                    android:id="@+id/tvChipMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="🎯 10"
+                    android:textColor="@color/jungle_sand"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_stat_chip"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DURACIÓN"
+                    android:textColor="@color/jungle_muted_text"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <TextView
+                    android:id="@+id/tvChipDuracion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="⏱️ 30s"
+                    android:textColor="@color/jungle_river"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Etiqueta + Chips de tipos de mosquitos -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
+            android:text="AMENAZAS EN ESTE NIVEL"
+            android:textColor="@color/jungle_lime"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+
+        <LinearLayout
+            android:id="@+id/layoutChipsMosquitos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="start" />
+
+        <!-- Botones 3D inferiores -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCerrarNivelModal"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/btn_arcade_slate"
+                android:text="CERRAR"
+                android:textColor="@color/jungle_cream"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:paddingBottom="4dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnJugarNivelModal"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1.35"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_arcade_orange"
+                android:text="¡JUGAR!"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:shadowColor="#B3000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                android:paddingBottom="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -4,6 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/jungle_navy">
 
     <!-- Barra superior de perfil (Selva Nocturna #1B263B) -->
@@ -16,14 +17,14 @@
         android:paddingEnd="8dp"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
-        android:elevation="6dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/ivAvatar"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:src="@drawable/ic_meowl"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/sprite_meowl_clasico"
             android:contentDescription="Avatar Meowl del jugador"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -48,9 +49,12 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Cazador"
-                android:textColor="@color/white"
+                android:textColor="@color/jungle_cream"
                 android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:shadowColor="#B3000000"
+                android:shadowDy="2"
+                android:shadowRadius="2" />
 
             <TextView
                 android:id="@+id/tvNivelUsuario"
@@ -88,7 +92,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_manage"
             android:contentDescription="Ajustes del juego"
-            app:tint="@color/white"
+            app:tint="@color/jungle_cream"
             app:layout_constraintEnd_toStartOf="@id/btnLogout"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -106,12 +110,20 @@
             app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Separador limpio bajo la barra superior -->
+    <View
+        android:id="@+id/dividerTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/jungle_slate"
+        app:layout_constraintTop_toBottomOf="@id/layoutTopBar" />
+
     <!-- Contenedor central con las 3 pestañas alternables sin reiniciar la Activity -->
     <FrameLayout
         android:id="@+id/contenedorTabs"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/layoutTopBar"
+        app:layout_constraintTop_toBottomOf="@id/dividerTopBar"
         app:layout_constraintBottom_toTopOf="@id/dividerBottomNav">
 
         <include
@@ -136,7 +148,7 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Borde superior sutil de la barra de navegación -->
+    <!-- Borde superior dorado de la barra de navegación -->
     <View
         android:id="@+id/dividerBottomNav"
         android:layout_width="match_parent"

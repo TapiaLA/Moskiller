@@ -8,16 +8,17 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.widget.ImageButton
 import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import com.google.android.material.button.MaterialButton
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.niklan.moskiller.GameJuice.aplicarReboteTactil
 import java.io.File
 import java.io.FileOutputStream
 
@@ -131,15 +132,19 @@ class GameOverActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvMonedasGanadas).text = "💰 +$monedas Monedas"
         findViewById<TextView>(R.id.tvXpGanada).text = "⚡ +$exp XP"
 
-        // --- BOTONES CIRCULARES ---
+        // --- BOTONES CIRCULARES 3D ---
 
         // Compartir Récord en Redes Sociales (Imagen + Texto)
-        findViewById<MaterialButton>(R.id.btnCompartir).setOnClickListener {
+        val btnCompartir = findViewById<ImageButton>(R.id.btnCompartir)
+        btnCompartir.aplicarReboteTactil()
+        btnCompartir.setOnClickListener {
             compartirRécordProfesional(puntaje)
         }
 
         // Reiniciar: Vuelve a intentar el mismo nivel y modo
-        findViewById<MaterialButton>(R.id.btnReiniciarJuego).setOnClickListener {
+        val btnReiniciar = findViewById<ImageButton>(R.id.btnReiniciarJuego)
+        btnReiniciar.aplicarReboteTactil()
+        btnReiniciar.setOnClickListener {
             val intentReiniciar = Intent(this, GameActivity::class.java).apply {
                 putExtra(GameActivity.EXTRA_NIVEL_ID, nivelId)
                 if (modoJuego != null) {
@@ -151,7 +156,9 @@ class GameOverActivity : AppCompatActivity() {
         }
 
         // Home: Regresa al mapa principal
-        findViewById<MaterialButton>(R.id.btnHomeGameOver).setOnClickListener {
+        val btnHome = findViewById<ImageButton>(R.id.btnHomeGameOver)
+        btnHome.aplicarReboteTactil()
+        btnHome.setOnClickListener {
             val homeIntent = Intent(this, HomeActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
@@ -160,7 +167,8 @@ class GameOverActivity : AppCompatActivity() {
         }
 
         // Siguiente: Si ganó en campaña, regresa a HomeActivity con ANIMAR_AVANCE = true para animar a Meowl
-        val btnSiguiente = findViewById<MaterialButton>(R.id.btnSiguienteNivel)
+        val btnSiguiente = findViewById<ImageButton>(R.id.btnSiguienteNivel)
+        btnSiguiente.aplicarReboteTactil()
         if (!victoria && modoJuego != ModoJuego.INFINITO.name) {
             btnSiguiente.alpha = 0.45f
         }

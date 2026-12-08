@@ -2,31 +2,41 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scrollTienda"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/jungle_navy"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="24dp">
 
-        <!-- Cabecera Tienda -->
+        <!-- Cabecera Tienda (con aire superior suficiente para nunca recortarse bajo el header) -->
         <TextView
+            android:id="@+id/tvTituloTienda"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="🛒 TIENDA DE LA SELVA"
             android:textColor="@color/jungle_sand"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="3"
+            android:shadowRadius="2" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="14dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="18dp"
             android:text="Equipa consumibles de combate y personaliza a tu Meowl"
             android:textColor="@color/jungle_muted_text"
             android:textSize="13sp" />
@@ -35,34 +45,37 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:text="CONSUMIBLES DE COMBATE"
             android:textColor="@color/jungle_lime"
             android:textSize="13sp"
             android:textStyle="bold"
-            android:letterSpacing="0.08" />
+            android:letterSpacing="0.08"
+            android:shadowColor="#AA000000"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
 
         <!-- Tarjeta Spray RAID -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="12dp"
             app:cardBackgroundColor="@color/jungle_navy_card"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="5dp"
             app:strokeColor="@color/jungle_meadow"
-            app:strokeWidth="1.2dp">
+            app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:padding="12dp">
+                android:padding="14dp">
 
                 <ImageView
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/ic_raid_cloud"
                     android:contentDescription="Ícono Spray RAID" />
 
@@ -70,21 +83,22 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="10dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Spray RAID (+1)"
-                        android:textColor="@color/white"
+                        android:textColor="@color/jungle_cream"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="Elimina todos los mosquitos en pantalla"
                         android:textColor="@color/jungle_muted_text"
                         android:textSize="12sp" />
@@ -93,23 +107,34 @@
                         android:id="@+id/tvStockRaid"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_badge_navy"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
                         android:text="En inventario: 3"
                         android:textColor="@color/jungle_river"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnComprarRaid"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
+                    android:minWidth="86dp"
+                    android:background="@drawable/btn_arcade_orange"
                     android:text="💰 15"
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:cornerRadius="12dp"
-                    android:backgroundTint="@color/jungle_orange" />
+                    android:shadowColor="#B3000000"
+                    android:shadowDy="2"
+                    android:shadowRadius="2"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="4dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -117,24 +142,24 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
+            android:layout_marginBottom="22dp"
             app:cardBackgroundColor="@color/jungle_navy_card"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="5dp"
             app:strokeColor="@color/jungle_terracotta"
-            app:strokeWidth="1.2dp">
+            app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:padding="12dp">
+                android:padding="14dp">
 
                 <ImageView
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:padding="8dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:padding="11dp"
                     android:background="@drawable/bg_node_attack"
                     android:src="@drawable/ic_sword"
                     android:contentDescription="Ícono Matamoscas" />
@@ -143,21 +168,22 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="10dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Matamoscas (+1)"
-                        android:textColor="@color/white"
+                        android:textColor="@color/jungle_cream"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="Golpe masivo con doble puntuación"
                         android:textColor="@color/jungle_muted_text"
                         android:textSize="12sp" />
@@ -166,23 +192,31 @@
                         android:id="@+id/tvStockMatamoscas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_badge_navy"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
                         android:text="En inventario: 1"
                         android:textColor="@color/jungle_river"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnComprarMatamoscas"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
+                    android:minWidth="86dp"
+                    android:background="@drawable/btn_arcade_wood"
                     android:text="💰 30"
-                    android:textColor="@color/white"
+                    android:textColor="@color/jungle_navy"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:cornerRadius="12dp"
-                    android:backgroundTint="@color/jungle_terracotta" />
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="4dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -190,12 +224,15 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="10dp"
             android:text="SKINS PARA MEOWL"
             android:textColor="@color/jungle_lime"
             android:textSize="13sp"
             android:textStyle="bold"
-            android:letterSpacing="0.08" />
+            android:letterSpacing="0.08"
+            android:shadowColor="#AA000000"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
 
         <LinearLayout
             android:id="@+id/layoutSkinsContainer"

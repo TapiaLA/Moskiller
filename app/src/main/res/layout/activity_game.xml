@@ -4,7 +4,21 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/moskiller_game_bg">
+
+    <!-- Escenario ilustrado de combate (Día niveles 1-5 / Noche nivel 6 e Infinito) -->
+    <ImageView
+        android:id="@+id/ivFondoCombate"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_combate_dia"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/layoutHerramientas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Gameplay Area FrameLayout -->
     <FrameLayout
@@ -17,10 +31,11 @@
         <!-- Mascota Meowl (Visible únicamente en modo DEFENSA) -->
         <ImageView
             android:id="@+id/ivMeowl"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
+            android:layout_width="104dp"
+            android:layout_height="104dp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_meowl"
+            android:scaleType="fitCenter"
+            android:src="@drawable/sprite_meowl_clasico"
             android:contentDescription="Mascota Meowl a proteger"
             android:visibility="gone" />
     </FrameLayout>
@@ -58,12 +73,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:background="#D91B2631"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
-            android:text="¡Gas venenoso! Desliza para limpiar"
+            android:background="@drawable/bg_stat_chip"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:text="☠ ¡Gas venenoso! Desliza para limpiar"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -83,7 +98,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Top HUD Bar -->
+    <!-- Top HUD Bar con gradiente oscuro sutil para contraste WCAG sobre fondo de día -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutHUD"
         android:layout_width="match_parent"
@@ -91,8 +106,8 @@
         android:paddingStart="16dp"
         android:paddingEnd="12dp"
         android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:background="@color/moskiller_hud_bg"
+        android:paddingBottom="16dp"
+        android:background="@drawable/bg_hud_gradient"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
@@ -101,8 +116,12 @@
             android:layout_height="wrap_content"
             android:text="Puntos: 0"
             android:textColor="@color/moskiller_gold"
-            android:textSize="18sp"
+            android:textSize="19sp"
             android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="3"
+            android:shadowRadius="2"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -111,9 +130,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Tiempo: 30s"
-            android:textColor="@color/white"
+            android:textColor="@color/jungle_cream"
             android:textSize="18sp"
             android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="3"
+            android:shadowRadius="2"
             app:layout_constraintEnd_toStartOf="@+id/btnPausa"
             app:layout_constraintStart_toEndOf="@+id/tvPuntajeJuego"
             app:layout_constraintTop_toTopOf="parent" />
@@ -161,7 +184,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Nv.1 · Bajas: 0/10"
-            android:textColor="#E0F7FA"
+            android:textColor="@color/jungle_river"
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/layoutVidas"
@@ -175,49 +198,56 @@
             android:layout_height="48dp"
             android:src="@android:drawable/ic_media_pause"
             android:contentDescription="Pausar partida"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/btn_circle_slate"
+            android:padding="10dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:tint="@color/white" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Bottom Tools Bar -->
+    <!-- Bottom Tools Bar (Botones 3D Arcade) -->
     <LinearLayout
         android:id="@+id/layoutHerramientas"
         android:layout_width="match_parent"
-        android:layout_height="75dp"
+        android:layout_height="76dp"
         android:orientation="horizontal"
         android:gravity="center"
-        android:background="@color/moskiller_dark_slate"
+        android:background="@color/jungle_navy"
         android:padding="8dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnRaid"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="RAID (0)"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/btn_arcade_green"
+            android:text="💨 RAID (0)"
+            android:textColor="@color/white"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:layout_marginEnd="8dp"
-            app:cornerRadius="12dp"
-            app:icon="@drawable/ic_raid_cloud"
-            app:iconTint="@color/white"
-            android:backgroundTint="@color/moskiller_green" />
+            android:shadowColor="#B3000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:paddingBottom="4dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnMatamoscas"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="MATAMOSCAS (0)"
-            android:textSize="12sp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/btn_arcade_orange"
+            android:text="⚡ MATAMOSCAS (0)"
+            android:textColor="@color/white"
+            android:textSize="13sp"
             android:textStyle="bold"
-            android:layout_marginStart="8dp"
-            app:cornerRadius="12dp"
-            android:backgroundTint="@color/moskiller_orange" />
+            android:shadowColor="#B3000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:paddingBottom="4dp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

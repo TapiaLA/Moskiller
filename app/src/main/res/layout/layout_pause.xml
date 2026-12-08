@@ -1,69 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="320dp"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/modalRoot"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="10dp"
-    app:cardBackgroundColor="#F2000000">
+    android:orientation="vertical"
+    android:background="@drawable/bg_modal_panel"
+    android:paddingBottom="20dp">
+
+    <!-- Cabecera estilizada de Pausa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_modal_header_slate"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏸  JUEGO PAUSADO"
+            android:textColor="@color/jungle_sand"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="3"
+            android:shadowRadius="2" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center">
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="JUEGO PAUSADO"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.1"
-            android:layout_marginBottom="24dp" />
-
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnReanudar"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="REANUDAR"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
+            android:layout_height="56dp"
             android:layout_marginBottom="12dp"
-            android:backgroundTint="@color/moskiller_green" />
+            android:background="@drawable/btn_arcade_green"
+            android:text="▶  REANUDAR"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:shadowColor="#B3000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:paddingBottom="4dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnReiniciar"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="REINICIAR"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
+            android:layout_height="54dp"
             android:layout_marginBottom="12dp"
-            android:backgroundTint="@color/moskiller_orange" />
+            android:background="@drawable/btn_arcade_orange"
+            android:text="↻  REINICIAR NIVEL"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:shadowColor="#B3000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:paddingBottom="4dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAjustesPausa"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="AJUSTES"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
-            android:layout_marginBottom="12dp"
-            android:backgroundTint="#7F8C8D" />
+            android:layout_height="54dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/btn_arcade_cyan"
+            android:text="⚙  AJUSTES"
+            android:textColor="@color/jungle_navy"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSalirHome"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/btn_arcade_crimson"
             android:text="SALIR AL MENÚ"
-            android:textSize="12sp"
-            android:textColor="#FF5555"
-            android:layout_marginTop="8dp" />
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:shadowColor="#B3000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:paddingBottom="4dp" />
 
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

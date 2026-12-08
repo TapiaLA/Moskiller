@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/modalRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_modal_panel"
+    android:paddingBottom="18dp">
+
+    <!-- Cabecera contextual (Madera compras, Naranja reiniciar, Carmesí salir/logout) -->
+    <LinearLayout
+        android:id="@+id/headerConfirmModal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_modal_header_crimson"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:id="@+id/ivIconoConfirm"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_warning_badge"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/tvTituloConfirm"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="CONFIRMAR ACCIÓN"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="16dp">
+
+        <TextView
+            android:id="@+id/tvMensajeConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Seguro que deseas realizar esta acción?"
+            android:textColor="@color/jungle_cream"
+            android:textSize="15sp"
+            android:lineSpacingExtra="3dp" />
+
+        <TextView
+            android:id="@+id/tvChipDestacadoConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_stat_chip"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="Saldo restante: 0 monedas"
+            android:textColor="@color/jungle_sand"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCancelarConfirm"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/btn_arcade_slate"
+                android:text="CANCELAR"
+                android:textColor="@color/jungle_cream"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:paddingBottom="4dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAceptarConfirm"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1.2"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_arcade_crimson"
+                android:text="CONFIRMAR"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:shadowColor="#B3000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                android:paddingBottom="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,10 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="28dp"
-    android:height="28dp"
+    android:width="30dp"
+    android:height="30dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Hoja principal (lado brillante) -->
+    <path
+        android:fillColor="#F4F1DE"
+        android:strokeColor="#2A2B2A"
+        android:strokeWidth="0.9"
+        android:pathData="M19.8,4.2 L16.2,4.5 L8.6,12.1 L11.9,15.4 L19.5,7.8 Z" />
+    <!-- Faceta sombreada de la hoja -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M19.8,4.2 L10.2,13.8 L11.9,15.4 L19.5,7.8 Z" />
+    <!-- Reflejo metálico diagonal -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M6.92,5H5l9,9 1,-1 -8.08,-8zM20,19.72L18.72,21l-3.03,-3.03 -1.41,1.41 -1.42,-1.41 1.42,-1.42L12.5,14.8l1.42,-1.42 1.77,1.77 1.41,-1.41 1.42,1.41 -1.42,1.42L20,19.72zM19,5h-1.92L8.2,13.88l1.42,1.42L19,5.92V5z" />
+        android:pathData="M18.2,5.6 L11.2,12.6 L10.3,11.7 L17.3,4.9 Z" />
+    <!-- Guarda dorada -->
+    <path
+        android:fillColor="#F2CC8F"
+        android:strokeColor="#2A2B2A"
+        android:strokeWidth="0.9"
+        android:pathData="M6.4,11.6 L12.4,17.6 L10.9,19.1 L4.9,13.1 Z" />
+    <!-- Empuñadura y pomo -->
+    <path
+        android:fillColor="#8D5524"
+        android:strokeColor="#2A2B2A"
+        android:strokeWidth="0.9"
+        android:pathData="M6.6,15.1 L8.9,17.4 L6.0,20.3 L3.7,18.0 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:strokeColor="#2A2B2A"
+        android:strokeWidth="0.8"
+        android:pathData="M4.3,18.2 A1.6,1.6 0 1,0 4.3,21.4 A1.6,1.6 0 1,0 4.3,18.2 Z" />
 </vector>

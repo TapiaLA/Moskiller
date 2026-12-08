@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -20,11 +21,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -34,6 +35,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
+import com.niklan.moskiller.GameJuice.aplicarReboteTactil
 
 class HomeActivity : AppCompatActivity() {
 
@@ -82,6 +84,11 @@ class HomeActivity : AppCompatActivity() {
     private var mapaScrolleadoInicial = false
     private var meowlPosicionado = false
     private var animandoMeowl = false
+
+    // Animadores continuos del mapa (cancelados en onPause y onDestroy)
+    private var pulsoNodoAnimator: AnimatorSet? = null
+    private var nodoPulsandoActual: View? = null
+    private var flotacionMeowlAnimator: ObjectAnimator? = null
 
     // Vistas barra superior y pestañas
     private lateinit var ivAvatar: ImageView
@@ -227,11 +234,51 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        detenerAnimacionesContinuas()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        detenerAnimacionesContinuas()
         perfilListener?.remove()
         perfilListener = null
         soundManager.release()
+    }
+
+    private fun detenerAnimacionesContinuas() {
+        pulsoNodoAnimator?.cancel()
+        pulsoNodoAnimator = null
+        nodoPulsandoActual?.apply {
+            scaleX = 1.0f
+            scaleY = 1.0f
+        }
+        nodoPulsandoActual = null
+
+        flotacionMeowlAnimator?.cancel()
+        flotacionMeowlAnimator = null
+    }
+
+    private fun iniciarAnimacionesContinuasMapa() {
+        if (isFinishing || isDestroyed || animandoMeowl || tabActual != HomeTab.MAPA) return
+        detenerAnimacionesContinuas()
+
+        val nivelActivoId = obtenerUltimoNivelDesbloqueado()
+        val nodoActivo = nodosMapa.find { it.nivelId == nivelActivoId }?.boton
+        if (nodoActivo != null) {
+            nodoPulsandoActual = nodoActivo
+            pulsoNodoAnimator = GameJuice.crearPulsoNodoActivo(nodoActivo).also { it.start() }
+        }
+
+        if (meowlPosicionado) {
+            val baseY = ivMeowlMapa.translationY
+            flotacionMeowlAnimator = GameJuice.crearFlotacionMeowl(
+                target = ivMeowlMapa,
+                baseY = baseY,
+                amplitudPx = dpToPx(5).toFloat()
+            ).also { it.start() }
+        }
     }
 
     private fun cargarProgresoLocal() {
@@ -323,22 +370,27 @@ class HomeActivity : AppCompatActivity() {
     private fun configurarBarraSuperior() {
         actualizarAvatarYSkin()
 
-        findViewById<ImageButton>(R.id.btnSettings).setOnClickListener {
+        val btnSettings = findViewById<ImageButton>(R.id.btnSettings)
+        btnSettings.aplicarReboteTactil()
+        btnSettings.setOnClickListener {
             PrefsHelper.mostrarDialogoAjustes(
                 context = this,
                 onLogoutRequested = { ejecutarCerrarSesion() }
             )
         }
 
-        findViewById<ImageButton>(R.id.btnLogout).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Cerrar Sesión")
-                .setMessage("¿Seguro que deseas cerrar sesión? Se desconectará tu cuenta actual y volverás al inicio.")
-                .setPositiveButton("Sí, cerrar sesión") { _, _ ->
-                    ejecutarCerrarSesion()
-                }
-                .setNegativeButton("Cancelar", null)
-                .show()
+        val btnLogout = findViewById<ImageButton>(R.id.btnLogout)
+        btnLogout.aplicarReboteTactil()
+        btnLogout.setOnClickListener {
+            GameJuice.mostrarDialogoConfirmacion(
+                context = this,
+                titulo = "Cerrar sesión",
+                mensaje = "¿Seguro que deseas cerrar sesión? Se desconectará tu cuenta actual y volverás al inicio.",
+                textoConfirmar = "Sí, cerrar sesión",
+                estilo = EstiloConfirmacion.PELIGRO
+            ) {
+                ejecutarCerrarSesion()
+            }
         }
     }
 
@@ -370,6 +422,12 @@ class HomeActivity : AppCompatActivity() {
         estilizarBotonNav(navTienda, ivNavTienda, tvNavTienda, tab == HomeTab.TIENDA)
         estilizarBotonNav(navMapa, ivNavMapa, tvNavMapa, tab == HomeTab.MAPA)
         estilizarBotonNav(navCompetitivo, ivNavCompetitivo, tvNavCompetitivo, tab == HomeTab.COMPETITIVO)
+
+        if (tab == HomeTab.MAPA && meowlPosicionado && !animandoMeowl) {
+            mapaCanvas.post { iniciarAnimacionesContinuasMapa() }
+        } else if (tab != HomeTab.MAPA) {
+            detenerAnimacionesContinuas()
+        }
     }
 
     private fun estilizarBotonNav(
@@ -397,6 +455,7 @@ class HomeActivity : AppCompatActivity() {
     private fun configurarMapa() {
         for (nodo in nodosMapa) {
             val config = RepositorioNiveles.obtenerNivel(nodo.nivelId)
+            nodo.boton.aplicarReboteTactil()
             nodo.boton.setOnClickListener {
                 if (estaNivelDesbloqueado(config.id)) {
                     mostrarPanelResumenNivel(config)
@@ -419,7 +478,9 @@ class HomeActivity : AppCompatActivity() {
             ).show()
         }
 
-        findViewById<MaterialCardView>(R.id.btnPaseMensual).setOnClickListener {
+        val btnPase = findViewById<MaterialCardView>(R.id.btnPaseMensual)
+        btnPase.aplicarReboteTactil()
+        btnPase.setOnClickListener {
             mostrarDialogoPaseMensual()
         }
 
@@ -432,8 +493,8 @@ class HomeActivity : AppCompatActivity() {
                 mapaScrolleadoInicial = true
             }
             if (!meowlPosicionado) {
-                posicionarMeowlEnNivel(obtenerUltimoNivelDesbloqueado(), animar = false)
                 meowlPosicionado = true
+                posicionarMeowlEnNivel(obtenerUltimoNivelDesbloqueado(), animar = false)
             }
         }
     }
@@ -520,6 +581,8 @@ class HomeActivity : AppCompatActivity() {
     private fun renderizarEstrellasNodo(starsRow: LinearLayout, estrellas: Int) {
         starsRow.removeAllViews()
         starsRow.visibility = View.VISIBLE
+        starsRow.setBackgroundResource(R.drawable.bg_stars_pill)
+        starsRow.setPadding(dpToPx(6), dpToPx(2), dpToPx(6), dpToPx(2))
         val sizePx = dpToPx(18)
         val marginPx = dpToPx(2)
 
@@ -538,8 +601,8 @@ class HomeActivity : AppCompatActivity() {
 
     private fun calcularPosicionMeowlParaNivel(nivelId: Int): Pair<Float, Float> {
         val nodo = nodosMapa.find { it.nivelId == nivelId } ?: nodosMapa.first()
-        val meowlW = if (ivMeowlMapa.width > 0) ivMeowlMapa.width else dpToPx(54)
-        val meowlH = if (ivMeowlMapa.height > 0) ivMeowlMapa.height else dpToPx(54)
+        val meowlW = if (ivMeowlMapa.width > 0) ivMeowlMapa.width else dpToPx(64)
+        val meowlH = if (ivMeowlMapa.height > 0) ivMeowlMapa.height else dpToPx(64)
         val estacion = nodo.estacion
         val canvasW = if (mapaCanvas.width > 0) mapaCanvas.width else resources.displayMetrics.widthPixels
 
@@ -558,10 +621,12 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun posicionarMeowlEnNivel(nivelId: Int, animar: Boolean) {
+        detenerAnimacionesContinuas()
         val (targetX, targetY) = calcularPosicionMeowlParaNivel(nivelId)
         if (!animar) {
             ivMeowlMapa.translationX = targetX
             ivMeowlMapa.translationY = targetY
+            iniciarAnimacionesContinuasMapa()
             return
         }
 
@@ -574,11 +639,17 @@ class HomeActivity : AppCompatActivity() {
             playTogether(animX, animY, hopX, hopY)
             duration = 850L
             interpolator = AccelerateDecelerateInterpolator()
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    iniciarAnimacionesContinuasMapa()
+                }
+            })
             start()
         }
     }
 
     private fun animarMeowlEntreNiveles(desdeNivel: Int, haciaNivel: Int) {
+        detenerAnimacionesContinuas()
         val (startX, startY) = calcularPosicionMeowlParaNivel(desdeNivel)
         val (endX, endY) = calcularPosicionMeowlParaNivel(haciaNivel)
 
@@ -603,6 +674,7 @@ class HomeActivity : AppCompatActivity() {
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) {
                     animandoMeowl = false
+                    iniciarAnimacionesContinuasMapa()
                 }
             })
             start()
@@ -616,113 +688,117 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun mostrarPanelResumenNivel(config: NivelConfig) {
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_level_preview, null)
         val estrellas = estrellasPorNivel[config.id] ?: 0
-        val modoTitulo = when (config.modo) {
-            ModoJuego.ATAQUE -> "⚔️ MODO ATAQUE"
-            ModoJuego.DEFENSA -> "🛡️ MODO DEFENSA"
-            ModoJuego.INFINITO -> "∞ MODO INFINITO"
-        }
-        val descripcionModo = when (config.modo) {
-            ModoJuego.ATAQUE -> "Elimina mosquitos antes de que termine el tiempo."
-            ModoJuego.DEFENSA -> "Protege a Meowl en el centro. ¡No dejes que la toquen!"
-            ModoJuego.INFINITO -> "Sobrevive el mayor tiempo posible."
-        }
-        val tiposTexto = config.tiposPermitidos.joinToString(", ") { tipo ->
-            when (tipo) {
-                TipoMosquito.BASE -> "Base"
-                TipoMosquito.BLINDADO -> "Blindado (3 toques)"
-                TipoMosquito.VENENOSO -> "Venenoso"
-                TipoMosquito.EXPLOSIVO -> "Explosivo"
-            }
-        }
-        val estrellasTexto = if (estrellas > 0) "★".repeat(estrellas) + "☆".repeat(3 - estrellas) else "Sin completar"
 
-        val pad = dpToPx(20)
-        val container = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, dpToPx(12), pad, dpToPx(8))
-            setBackgroundColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_navy))
-        }
+        val header = view.findViewById<LinearLayout>(R.id.headerNivelModal)
+        val ivModo = view.findViewById<ImageView>(R.id.ivModoModal)
+        val tvTitulo = view.findViewById<TextView>(R.id.tvTituloNivelModal)
+        val tvSubtitulo = view.findViewById<TextView>(R.id.tvSubtituloModoModal)
+        val layoutEstrellas = view.findViewById<LinearLayout>(R.id.layoutEstrellasModal)
+        val tvDesc = view.findViewById<TextView>(R.id.tvDescripcionNivelModal)
+        val tvChipMeta = view.findViewById<TextView>(R.id.tvChipMeta)
+        val tvChipDuracion = view.findViewById<TextView>(R.id.tvChipDuracion)
+        val layoutChipsMosquitos = view.findViewById<LinearLayout>(R.id.layoutChipsMosquitos)
+        val btnCerrar = view.findViewById<Button>(R.id.btnCerrarNivelModal)
+        val btnJugar = view.findViewById<Button>(R.id.btnJugarNivelModal)
 
-        val badgeColor = if (config.modo == ModoJuego.ATAQUE) {
-            ContextCompat.getColor(this, R.color.jungle_orange)
+        tvTitulo.text = if (config.esEspecial) "★ NIVEL ${config.id}" else "NIVEL ${config.id}"
+        tvChipMeta.text = "🎯 ${config.metaBajas} bajas"
+        tvChipDuracion.text = "⏱️ ${config.duracionSegundos}s"
+
+        if (config.modo == ModoJuego.ATAQUE) {
+            header.setBackgroundResource(R.drawable.bg_modal_header_orange)
+            ivModo.setImageResource(R.drawable.ic_sword)
+            tvSubtitulo.text = if (config.esEspecial) "ESPECIAL · MODO ATAQUE" else "MODO ATAQUE"
+            tvDesc.text = "Elimina los mosquitos en vuelo antes de que el tiempo llegue a cero."
+            btnJugar.setBackgroundResource(R.drawable.btn_arcade_orange)
         } else {
-            ContextCompat.getColor(this, R.color.jungle_crimson)
+            header.setBackgroundResource(R.drawable.bg_modal_header_crimson)
+            ivModo.setImageResource(R.drawable.ic_shield)
+            tvSubtitulo.text = if (config.esEspecial) "ESPECIAL · MODO DEFENSA" else "MODO DEFENSA"
+            tvDesc.text = "Protege a Meowl en el centro del mapa. ¡Evita que los mosquitos la alcancen!"
+            btnJugar.setBackgroundResource(R.drawable.btn_arcade_crimson)
         }
 
-        val tvModo = TextView(this).apply {
-            text = if (config.esEspecial) "★ ESPECIAL · $modoTitulo" else modoTitulo
-            setTextColor(badgeColor)
-            textSize = 14f
-            setTypeface(null, android.graphics.Typeface.BOLD)
-        }
-
-        val tvDetalles = TextView(this).apply {
-            text = "\n$descripcionModo\n\n" +
-                "• Meta de bajas: ${config.metaBajas}\n" +
-                "• Duración: ${config.duracionSegundos} segundos\n" +
-                "• Mosquitos: $tiposTexto\n" +
-                "• Mejor marca: $estrellasTexto"
-            setTextColor(Color.WHITE)
-            textSize = 14f
-        }
-
-        container.addView(tvModo)
-        container.addView(tvDetalles)
-
-        AlertDialog.Builder(this)
-            .setTitle("Nivel ${config.id}")
-            .setView(container)
-            .setPositiveButton("JUGAR") { _, _ ->
-                val intentJuego = Intent(this, GameActivity::class.java).apply {
-                    putExtra(GameActivity.EXTRA_NIVEL_ID, config.id)
-                    putExtra(GameActivity.EXTRA_MODO_JUEGO, config.modo.name)
+        // Estrellas vectoriales en cabecera
+        val starPx = dpToPx(20)
+        for (i in 1..3) {
+            val ivStar = ImageView(this).apply {
+                setImageResource(if (i <= estrellas) R.drawable.ic_star_filled else R.drawable.ic_star_empty)
+                layoutParams = LinearLayout.LayoutParams(starPx, starPx).apply {
+                    marginStart = dpToPx(2)
                 }
-                startActivity(intentJuego)
             }
-            .setNegativeButton("Cerrar", null)
-            .show()
+            layoutEstrellas.addView(ivStar)
+        }
+
+        // Chips visuales para cada tipo de mosquito permitido
+        for (tipo in config.tiposPermitidos) {
+            val (etiqueta, colorTexto) = when (tipo) {
+                TipoMosquito.BASE -> Pair("Base", R.color.jungle_cream)
+                TipoMosquito.BLINDADO -> Pair("Blindado", R.color.jungle_sand)
+                TipoMosquito.VENENOSO -> Pair("Venenoso", R.color.jungle_lime)
+                TipoMosquito.EXPLOSIVO -> Pair("Explosivo", R.color.jungle_crimson)
+            }
+            val chip = TextView(this).apply {
+                text = etiqueta
+                setTextColor(ContextCompat.getColor(this@HomeActivity, colorTexto))
+                textSize = 11f
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                setBackgroundResource(R.drawable.bg_stat_chip)
+                setPadding(dpToPx(9), dpToPx(5), dpToPx(9), dpToPx(5))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    marginEnd = dpToPx(6)
+                }
+            }
+            layoutChipsMosquitos.addView(chip)
+        }
+
+        btnCerrar.aplicarReboteTactil()
+        btnJugar.aplicarReboteTactil()
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(view)
+            .create()
+
+        btnCerrar.setOnClickListener { dialog.dismiss() }
+        btnJugar.setOnClickListener {
+            dialog.dismiss()
+            val intentJuego = Intent(this, GameActivity::class.java).apply {
+                putExtra(GameActivity.EXTRA_NIVEL_ID, config.id)
+                putExtra(GameActivity.EXTRA_MODO_JUEGO, config.modo.name)
+            }
+            startActivity(intentJuego)
+        }
+
+        GameJuice.mostrarDialogoConJuice(dialog, view)
     }
 
-    // --- PASE MENSUAL (COFRE DE RECOMPENSAS POR ESTRELLAS) ---
+    // --- PASE MENSUAL (MODAL PERSONALIZADO DE COFRE Y RECOMPENSAS POR ESTRELLAS) ---
     private fun mostrarDialogoPaseMensual() {
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_monthly_pass, null)
         val totalEstrellas = estrellasPorNivel.values.sum()
         val maxEstrellas = RepositorioNiveles.niveles.size * 3
 
-        val pad = dpToPx(18)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, dpToPx(14), pad, dpToPx(10))
-            setBackgroundColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_navy))
-        }
+        val tvProgreso = view.findViewById<TextView>(R.id.tvProgresoPase)
+        val pbPase = view.findViewById<ProgressBar>(R.id.pbPaseMensual)
+        val layoutHitos = view.findViewById<LinearLayout>(R.id.layoutHitosPase)
+        val btnCerrar = view.findViewById<Button>(R.id.btnCerrarPase)
 
-        val tvResumen = TextView(this).apply {
-            text = "Estrellas acumuladas: ★ $totalEstrellas / $maxEstrellas"
-            setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_sand))
-            textSize = 16f
-            setTypeface(null, android.graphics.Typeface.BOLD)
-        }
-
-        val progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = maxEstrellas
-            progress = totalEstrellas.coerceAtMost(maxEstrellas)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply {
-                topMargin = dpToPx(8)
-                bottomMargin = dpToPx(14)
-            }
-        }
-
-        root.addView(tvResumen)
-        root.addView(progressBar)
+        tvProgreso.text = "★ $totalEstrellas / $maxEstrellas Estrellas acumuladas"
+        pbPase.max = maxEstrellas
+        pbPase.progress = totalEstrellas.coerceAtMost(maxEstrellas)
 
         val dialog = AlertDialog.Builder(this)
-            .setTitle("🎁 Pase Mensual")
-            .setView(root)
-            .setNegativeButton("Cerrar", null)
+            .setView(view)
             .create()
+
+        btnCerrar.aplicarReboteTactil()
+        btnCerrar.setOnClickListener { dialog.dismiss() }
 
         for (hito in hitosPaseMensual) {
             val yaReclamado = paseReclamados.contains(hito.id)
@@ -731,8 +807,8 @@ class HomeActivity : AppCompatActivity() {
             val fila = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(dpToPx(10), dpToPx(8), dpToPx(10), dpToPx(8))
-                setBackgroundColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_navy_card))
+                setBackgroundResource(R.drawable.bg_stat_chip)
+                setPadding(dpToPx(12), dpToPx(10), dpToPx(10), dpToPx(10))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -748,47 +824,54 @@ class HomeActivity : AppCompatActivity() {
 
             val tvHitoTitulo = TextView(this).apply {
                 text = "${hito.titulo} (★ ${hito.estrellasRequeridas})"
-                setTextColor(Color.WHITE)
+                setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_cream))
                 textSize = 14f
                 setTypeface(null, android.graphics.Typeface.BOLD)
             }
 
             val tvHitoPremio = TextView(this).apply {
-                text = "+${hito.monedasRecompensa} Monedas gratis"
+                text = "💰 +${hito.monedasRecompensa} Monedas gratis"
                 setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_lime))
                 textSize = 12f
+                setTypeface(null, android.graphics.Typeface.BOLD)
             }
 
             colTexto.addView(tvHitoTitulo)
             colTexto.addView(tvHitoPremio)
 
-            val btnReclamar = MaterialButton(this).apply {
-                minHeight = dpToPx(48)
+            val btnReclamar = AppCompatButton(this).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    dpToPx(48)
+                )
+                minWidth = dpToPx(98)
+                setPadding(dpToPx(10), 0, dpToPx(10), dpToPx(4))
                 textSize = 12f
-                cornerRadius = dpToPx(10)
+                setTypeface(null, android.graphics.Typeface.BOLD)
                 when {
                     yaReclamado -> {
                         text = "Reclamado ✓"
                         isEnabled = false
-                        setBackgroundColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_meadow_dark))
+                        setBackgroundResource(R.drawable.btn_arcade_green)
                         setTextColor(Color.WHITE)
                     }
                     alcanzable -> {
-                        text = "Reclamar"
+                        text = "RECLAMAR"
                         isEnabled = true
-                        setBackgroundColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_orange))
+                        setBackgroundResource(R.drawable.btn_arcade_orange)
                         setTextColor(Color.WHITE)
+                        aplicarReboteTactil()
                         setOnClickListener {
                             reclamarRecompensaPase(hito)
                             text = "Reclamado ✓"
                             isEnabled = false
-                            setBackgroundColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_meadow_dark))
+                            setBackgroundResource(R.drawable.btn_arcade_green)
                         }
                     }
                     else -> {
                         text = "Faltan ${hito.estrellasRequeridas - totalEstrellas}★"
                         isEnabled = false
-                        setBackgroundColor(Color.parseColor("#475569"))
+                        setBackgroundResource(R.drawable.btn_arcade_slate)
                         setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.jungle_muted_text))
                     }
                 }
@@ -796,10 +879,10 @@ class HomeActivity : AppCompatActivity() {
 
             fila.addView(colTexto)
             fila.addView(btnReclamar)
-            root.addView(fila)
+            layoutHitos.addView(fila)
         }
 
-        dialog.show()
+        GameJuice.mostrarDialogoConJuice(dialog, view)
     }
 
     private fun reclamarRecompensaPase(hito: RecompensaPase) {
@@ -846,7 +929,9 @@ class HomeActivity : AppCompatActivity() {
 
     // --- 3. PESTAÑA COMPETITIVO (MODO INFINITO, ALIAS Y TOP 10) ---
     private fun configurarCompetitivo() {
-        findViewById<MaterialButton>(R.id.btnJugarInfinito).setOnClickListener {
+        val btnInfinito = findViewById<Button>(R.id.btnJugarInfinito)
+        btnInfinito.aplicarReboteTactil()
+        btnInfinito.setOnClickListener {
             val intentInfinito = Intent(this, GameActivity::class.java).apply {
                 putExtra(GameActivity.EXTRA_MODO_JUEGO, ModoJuego.INFINITO.name)
             }
@@ -866,7 +951,9 @@ class HomeActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        findViewById<MaterialButton>(R.id.btnGuardarNombre).setOnClickListener {
+        val btnGuardar = findViewById<Button>(R.id.btnGuardarNombre)
+        btnGuardar.aplicarReboteTactil()
+        btnGuardar.setOnClickListener {
             validarYGuardarAlias()
         }
 
@@ -874,7 +961,9 @@ class HomeActivity : AppCompatActivity() {
         rvTopJugadores.layoutManager = LinearLayoutManager(this)
         rvTopJugadores.adapter = leaderboardAdapter
 
-        findViewById<MaterialButton>(R.id.btnRefrescarTop).setOnClickListener {
+        val btnRefrescar = findViewById<Button>(R.id.btnRefrescarTop)
+        btnRefrescar.aplicarReboteTactil()
+        btnRefrescar.setOnClickListener {
             cargarTopJugadores()
         }
     }
@@ -970,13 +1059,17 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    // --- 4. PESTAÑA TIENDA (CONSUMIBLES Y SKINS DE MEOWL CON CONFIRMACIÓN PREVIA) ---
+    // --- 4. PESTAÑA TIENDA (CONSUMIBLES Y SKINS DE MEOWL CON CONFIRMACIÓN ESTILIZADA) ---
     private fun configurarTienda() {
-        findViewById<MaterialButton>(R.id.btnComprarRaid).setOnClickListener {
+        val btnRaid = findViewById<Button>(R.id.btnComprarRaid)
+        btnRaid.aplicarReboteTactil()
+        btnRaid.setOnClickListener {
             confirmarCompraHerramienta("raid", "Spray RAID (+1 carga)", 15L)
         }
 
-        findViewById<MaterialButton>(R.id.btnComprarMatamoscas).setOnClickListener {
+        val btnMatamoscas = findViewById<Button>(R.id.btnComprarMatamoscas)
+        btnMatamoscas.aplicarReboteTactil()
+        btnMatamoscas.setOnClickListener {
             confirmarCompraHerramienta("matamoscas", "Matamoscas (+1 carga)", 30L)
         }
 
@@ -990,14 +1083,16 @@ class HomeActivity : AppCompatActivity() {
         }
 
         val saldoRestante = monedasActuales - costo
-        AlertDialog.Builder(this)
-            .setTitle("Confirmar compra")
-            .setMessage("¿Seguro que deseas comprar $nombreVisible por $costo monedas?\nSaldo restante: $saldoRestante monedas.")
-            .setPositiveButton("Sí, comprar") { _, _ ->
-                comprarHerramienta(item, costo)
-            }
-            .setNegativeButton("Cancelar", null)
-            .show()
+        GameJuice.mostrarDialogoConfirmacion(
+            context = this,
+            titulo = "Confirmar compra",
+            mensaje = "¿Seguro que deseas comprar $nombreVisible por $costo monedas?",
+            textoConfirmar = "Sí, comprar",
+            estilo = EstiloConfirmacion.COMPRA,
+            chipDestacado = "💰 Saldo restante: $saldoRestante monedas"
+        ) {
+            comprarHerramienta(item, costo)
+        }
     }
 
     private fun comprarHerramienta(item: String, costo: Long) {
@@ -1050,12 +1145,12 @@ class HomeActivity : AppCompatActivity() {
             val ivPreview = itemView.findViewById<ImageView>(R.id.ivSkinPreview)
             val tvNombre = itemView.findViewById<TextView>(R.id.tvSkinNombre)
             val tvDesc = itemView.findViewById<TextView>(R.id.tvSkinDescripcion)
-            val btnAccion = itemView.findViewById<MaterialButton>(R.id.btnAccionSkin)
+            val btnAccion = itemView.findViewById<Button>(R.id.btnAccionSkin)
             val card = itemView.findViewById<MaterialCardView>(R.id.cardSkinItem)
 
             tvNombre.text = skin.nombre
             tvDesc.text = skin.descripcion
-            PrefsHelper.aplicarTinteSkinMeowl(this, ivPreview, skin.id)
+            PrefsHelper.aplicarSkinMeowl(this, ivPreview, skin.id)
 
             val esPropia = skinsMeowlDesbloqueadas.contains(skin.id)
             val estaEquipada = skinMeowlEquipada == skin.id
@@ -1064,18 +1159,19 @@ class HomeActivity : AppCompatActivity() {
                 estaEquipada -> {
                     btnAccion.text = "Equipado ✓"
                     btnAccion.isEnabled = false
-                    btnAccion.setBackgroundColor(ContextCompat.getColor(this, R.color.jungle_meadow_dark))
+                    btnAccion.setBackgroundResource(R.drawable.btn_arcade_green)
                     btnAccion.setTextColor(Color.WHITE)
                     card.strokeColor = ContextCompat.getColor(this, R.color.jungle_lime)
                     card.strokeWidth = dpToPx(2)
                 }
                 esPropia -> {
-                    btnAccion.text = "Equipar"
+                    btnAccion.text = "EQUIPAR"
                     btnAccion.isEnabled = true
-                    btnAccion.setBackgroundColor(ContextCompat.getColor(this, R.color.jungle_river))
+                    btnAccion.setBackgroundResource(R.drawable.btn_arcade_cyan)
                     btnAccion.setTextColor(ContextCompat.getColor(this, R.color.jungle_navy))
                     card.strokeColor = ContextCompat.getColor(this, R.color.jungle_meadow)
-                    card.strokeWidth = dpToPx(1)
+                    card.strokeWidth = dpToPx(2)
+                    btnAccion.aplicarReboteTactil()
                     btnAccion.setOnClickListener {
                         equiparSkinMeowl(skin)
                     }
@@ -1083,10 +1179,11 @@ class HomeActivity : AppCompatActivity() {
                 else -> {
                     btnAccion.text = "💰 ${skin.costo}"
                     btnAccion.isEnabled = true
-                    btnAccion.setBackgroundColor(ContextCompat.getColor(this, R.color.jungle_orange))
+                    btnAccion.setBackgroundResource(R.drawable.btn_arcade_orange)
                     btnAccion.setTextColor(Color.WHITE)
-                    card.strokeColor = Color.parseColor("#334155")
-                    card.strokeWidth = dpToPx(1)
+                    card.strokeColor = ContextCompat.getColor(this, R.color.jungle_slate)
+                    card.strokeWidth = dpToPx(2)
+                    btnAccion.aplicarReboteTactil()
                     btnAccion.setOnClickListener {
                         confirmarCompraSkinMeowl(skin)
                     }
@@ -1108,14 +1205,16 @@ class HomeActivity : AppCompatActivity() {
         }
 
         val saldoRestante = monedasActuales - skin.costo
-        AlertDialog.Builder(this)
-            .setTitle("Confirmar compra de skin")
-            .setMessage("¿Seguro que deseas comprar ${skin.nombre} por ${skin.costo} monedas?\nSaldo restante: $saldoRestante monedas.")
-            .setPositiveButton("Sí, comprar") { _, _ ->
-                comprarSkinMeowl(skin)
-            }
-            .setNegativeButton("Cancelar", null)
-            .show()
+        GameJuice.mostrarDialogoConfirmacion(
+            context = this,
+            titulo = "Confirmar compra de skin",
+            mensaje = "¿Seguro que deseas comprar ${skin.nombre} por ${skin.costo} monedas?",
+            textoConfirmar = "Sí, comprar",
+            estilo = EstiloConfirmacion.COMPRA,
+            chipDestacado = "💰 Saldo restante: $saldoRestante monedas"
+        ) {
+            comprarSkinMeowl(skin)
+        }
     }
 
     private fun comprarSkinMeowl(skin: SkinMeowlConfig) {
@@ -1183,8 +1282,8 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun actualizarAvatarYSkin() {
-        PrefsHelper.aplicarTinteSkinMeowl(this, ivAvatar, skinMeowlEquipada)
-        PrefsHelper.aplicarTinteSkinMeowl(this, ivMeowlMapa, skinMeowlEquipada)
+        PrefsHelper.aplicarSkinMeowl(this, ivAvatar, skinMeowlEquipada)
+        PrefsHelper.aplicarSkinMeowl(this, ivMeowlMapa, skinMeowlEquipada)
     }
 
     // --- SINCRONIZACIÓN REACTIVA CON CLOUD FIRESTORE (jugadores/{uid}) ---

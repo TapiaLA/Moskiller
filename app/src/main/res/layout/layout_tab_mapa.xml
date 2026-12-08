@@ -15,15 +15,15 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/mapaCanvas"
             android:layout_width="match_parent"
-            android:layout_height="960dp">
+            android:layout_height="860dp">
 
-            <!-- Fondo vectorial de pradera verde, montañas y río azul serpenteante -->
+            <!-- Fondo ilustrado diurno de praderas (WebP optimizado en drawable-nodpi) -->
             <ImageView
                 android:id="@+id/ivFondoMapa"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:scaleType="fitXY"
-                android:src="@drawable/bg_map_meadow"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_mapa_praderas"
                 android:importantForAccessibility="no"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -338,12 +338,13 @@
                     android:visibility="invisible" />
             </LinearLayout>
 
-            <!-- Sprite de Meowl que acompaña al último nivel desbloqueado y se anima al avanzar -->
+            <!-- Sprite ilustrado de Meowl que acompaña al último nivel desbloqueado y se anima al avanzar -->
             <ImageView
                 android:id="@+id/ivMeowlMapa"
-                android:layout_width="54dp"
-                android:layout_height="54dp"
-                android:src="@drawable/ic_meowl"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/sprite_meowl_clasico"
                 android:elevation="10dp"
                 android:contentDescription="Mascota Meowl indicando tu progreso actual"
                 app:layout_constraintTop_toTopOf="parent"

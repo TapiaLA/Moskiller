@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
+    android:width="26dp"
+    android:height="26dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Toldo superior brillante -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M20,4H4v2h16V4zm1,10v-2l-1,-5H4l-1,5v2h1v6h10v-6h4v6h2v-6h1zm-9,4H6v-4h6v4z" />
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3.5,4 L20.5,4 L22,9.5 C22,11.2 20.6,12.5 19,12.5 C17.7,12.5 16.6,11.7 16.2,10.6 C15.8,11.7 14.7,12.5 13.4,12.5 C12.1,12.5 11.0,11.7 10.6,10.6 C10.2,11.7 9.1,12.5 7.8,12.5 C6.5,12.5 5.4,11.7 5.0,10.6 C4.6,11.7 3.5,12.5 2.2,12.5 L2,9.5 Z" />
+    <!-- Cuerpo inferior con profundidad semitransparente (preservada al tintar) -->
+    <path
+        android:fillColor="#B8FFFFFF"
+        android:pathData="M4,12.5 L20,12.5 L20,20 L4,20 Z" />
+    <!-- Puerta / vitrina -->
+    <path
+        android:fillColor="#50000000"
+        android:pathData="M6.5,14.5 L12.5,14.5 L12.5,18.5 L6.5,18.5 Z M14.5,14.5 L17.8,14.5 L17.8,20 L14.5,20 Z" />
 </vector>

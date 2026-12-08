@@ -1,10 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="28dp"
-    android:height="28dp"
+    android:width="30dp"
+    android:height="30dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Borde metálico externo del escudo -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5l-9,-4zM12,11.99h7c-0.53,4.12 -3.28,7.79 -7,8.94V12H5V6.3l7,-3.11v8.8z" />
+        android:fillColor="#F2CC8F"
+        android:strokeColor="#2A2B2A"
+        android:strokeWidth="1.1"
+        android:pathData="M12,2 L4,5.5 L4,11.5 C4,16.5 7.4,20.8 12,22.2 C16.6,20.8 20,16.5 20,11.5 L20,5.5 Z" />
+    <!-- Cuerpo interior izquierda (más brillante) -->
+    <path
+        android:fillColor="#F4F1DE"
+        android:pathData="M12,4.2 L6,6.8 L6,11.4 C6,15.2 8.5,18.6 12,19.9 Z" />
+    <!-- Cuerpo interior derecha (con sombra para volumen 3D) -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M12,4.2 L18,6.8 L18,11.4 C18,15.2 15.5,18.6 12,19.9 Z" />
+    <!-- Reflejo especular superior -->
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M7.2,7.6 L11.4,5.7 L11.4,9.5 L7.2,11.4 Z" />
+    <!-- Emblema central -->
+    <path
+        android:fillColor="#E07A5F"
+        android:pathData="M12,8.5 L14.5,11.5 L12,15 L9.5,11.5 Z" />
 </vector>

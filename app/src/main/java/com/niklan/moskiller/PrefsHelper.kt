@@ -2,14 +2,17 @@ package com.niklan.moskiller
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.graphics.Color
-import android.graphics.PorterDuff
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.Button
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.Switch
+import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.widget.ImageViewCompat
+import com.niklan.moskiller.GameJuice.aplicarReboteTactil
 
 object PrefsHelper {
     private const val PREFS_NAME = "MoskillerPrefs"
@@ -213,109 +216,71 @@ object PrefsHelper {
         getPrefs(context).edit().putStringSet(KEY_SKINS_MEOWL_PROPIAS, actual).apply()
     }
 
-    fun aplicarTinteSkinMeowl(context: Context, imageView: ImageView, skinIdOverride: String? = null) {
-        val skinId = skinIdOverride ?: getSkinMeowlEquipada(context)
-        when (skinId) {
-            SKIN_MEOWL_SELVA -> imageView.setColorFilter(
-                Color.argb(120, 0x81, 0xB2, 0x9A),
-                PorterDuff.Mode.SRC_ATOP
-            )
-            SKIN_MEOWL_DORADO -> imageView.setColorFilter(
-                Color.argb(135, 0xF2, 0xCC, 0x8F),
-                PorterDuff.Mode.SRC_ATOP
-            )
-            SKIN_MEOWL_NEON -> imageView.setColorFilter(
-                Color.argb(130, 0x69, 0xD2, 0xE7),
-                PorterDuff.Mode.SRC_ATOP
-            )
-            else -> imageView.clearColorFilter()
+    @DrawableRes
+    fun obtenerDrawableSkinMeowl(skinId: String): Int {
+        return when (skinId) {
+            SKIN_MEOWL_SELVA, "meowl_explorador" -> R.drawable.sprite_meowl_explorador
+            SKIN_MEOWL_DORADO -> R.drawable.sprite_meowl_dorado
+            SKIN_MEOWL_NEON -> R.drawable.sprite_meowl_neon
+            else -> R.drawable.sprite_meowl_clasico
         }
     }
 
-    // --- DIÁLOGO DE AJUSTES CON AUDIO, HÁPTICA, EFECTOS Y CIERRE DE SESIÓN CONFIRMADO ---
+    fun aplicarSkinMeowl(context: Context, imageView: ImageView, skinIdOverride: String? = null) {
+        val skinId = skinIdOverride ?: getSkinMeowlEquipada(context)
+        imageView.clearColorFilter()
+        ImageViewCompat.setImageTintList(imageView, null)
+        imageView.setImageResource(obtenerDrawableSkinMeowl(skinId))
+    }
+
+    // --- DIÁLOGO DE AJUSTES ESTILIZADO CON AUDIO, HÁPTICA, EFECTOS Y CIERRE DE SESIÓN CONFIRMADO ---
     fun mostrarDialogoAjustes(
         context: Context,
         onDismiss: (() -> Unit)? = null,
         onLogoutRequested: (() -> Unit)? = null
     ) {
-        val density = context.resources.displayMetrics.density
-        val padding = (24 * density).toInt()
-        val spacing = (14 * density).toInt()
+        val view = LayoutInflater.from(context).inflate(R.layout.dialog_settings, null)
 
-        val layout = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(padding, padding, padding, padding)
+        val swSonido = view.findViewById<Switch>(R.id.swSonido)
+        val swVibracion = view.findViewById<Switch>(R.id.swVibracion)
+        val swEfectos = view.findViewById<Switch>(R.id.swEfectos)
+        val btnCerrar = view.findViewById<Button>(R.id.btnCerrarAjustes)
+        val btnLogout = view.findViewById<Button>(R.id.btnLogoutAjustes)
+
+        swSonido.isChecked = isSonidoActivo(context)
+        swVibracion.isChecked = isVibracionActiva(context)
+        swEfectos.isChecked = isEfectosActivos(context)
+
+        swSonido.setOnCheckedChangeListener { _, isChecked -> setSonidoActivo(context, isChecked) }
+        swVibracion.setOnCheckedChangeListener { _, isChecked -> setVibracionActiva(context, isChecked) }
+        swEfectos.setOnCheckedChangeListener { _, isChecked -> setEfectosActivos(context, isChecked) }
+
+        val dialog = AlertDialog.Builder(context)
+            .setView(view)
+            .setOnDismissListener { onDismiss?.invoke() }
+            .create()
+
+        btnCerrar.aplicarReboteTactil()
+        btnCerrar.setOnClickListener {
+            dialog.dismiss()
         }
-
-        val switchSonido = Switch(context).apply {
-            text = "Sonido y efectos de audio"
-            textSize = 16f
-            isChecked = isSonidoActivo(context)
-            setOnCheckedChangeListener { _, isChecked ->
-                setSonidoActivo(context, isChecked)
-            }
-        }
-
-        val switchVibracion = Switch(context).apply {
-            text = "Vibración háptica"
-            textSize = 16f
-            isChecked = isVibracionActiva(context)
-            setOnCheckedChangeListener { _, isChecked ->
-                setVibracionActiva(context, isChecked)
-            }
-        }
-
-        val switchEfectos = Switch(context).apply {
-            text = "Efectos visuales"
-            textSize = 16f
-            isChecked = isEfectosActivos(context)
-            setOnCheckedChangeListener { _, isChecked ->
-                setEfectosActivos(context, isChecked)
-            }
-        }
-
-        val paramsConEspacio = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            bottomMargin = spacing
-        }
-
-        layout.addView(switchSonido, paramsConEspacio)
-        layout.addView(switchVibracion, paramsConEspacio)
-        layout.addView(
-            switchEfectos,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-        )
-
-        val builder = AlertDialog.Builder(context)
-            .setTitle("⚙️ Ajustes del Juego")
-            .setView(layout)
-            .setPositiveButton("Cerrar") { dialog, _ ->
-                dialog.dismiss()
-                onDismiss?.invoke()
-            }
-            .setOnDismissListener {
-                onDismiss?.invoke()
-            }
 
         if (onLogoutRequested != null) {
-            builder.setNeutralButton("Cerrar sesión") { dialog, _ ->
+            btnLogout.visibility = View.VISIBLE
+            btnLogout.aplicarReboteTactil()
+            btnLogout.setOnClickListener {
                 dialog.dismiss()
-                AlertDialog.Builder(context)
-                    .setTitle("Cerrar sesión")
-                    .setMessage("¿Seguro que deseas cerrar sesión? Se desconectará tu cuenta actual y volverás al inicio.")
-                    .setPositiveButton("Sí, cerrar sesión") { _, _ ->
-                        onLogoutRequested.invoke()
-                    }
-                    .setNegativeButton("Cancelar", null)
-                    .show()
+                GameJuice.mostrarDialogoConfirmacion(
+                    context = context,
+                    titulo = "Cerrar sesión",
+                    mensaje = "¿Seguro que deseas cerrar sesión? Se desconectará tu cuenta actual y volverás a la pantalla de inicio.",
+                    textoConfirmar = "Sí, cerrar sesión",
+                    estilo = EstiloConfirmacion.PELIGRO,
+                    onConfirmar = onLogoutRequested
+                )
             }
         }
 
-        builder.show()
+        GameJuice.mostrarDialogoConJuice(dialog, view)
     }
 }

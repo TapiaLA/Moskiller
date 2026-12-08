@@ -3,7 +3,6 @@ package com.niklan.moskiller
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -17,6 +16,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
@@ -26,12 +26,13 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.button.MaterialButton
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
+import com.niklan.moskiller.GameJuice.aplicarReboteTactil
 import java.util.Random
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -67,6 +68,8 @@ class GameActivity : AppCompatActivity() {
         val buzzFreq: Float,
         val buzzAmp: Float,
         val sizePx: Int,
+        var wingPhase: Float = 0f,
+        var hitAnimUntilMs: Long = 0L,
         var isSquished: Boolean = false,
         val spawnTime: Long = System.currentTimeMillis()
     )
@@ -91,6 +94,7 @@ class GameActivity : AppCompatActivity() {
     private var oleadaInfinito = 1
 
     // Vistas HUD y juego
+    private lateinit var ivFondoCombate: ImageView
     private lateinit var tvPuntaje: TextView
     private lateinit var tvTiempo: TextView
     private lateinit var tvMetaJuego: TextView
@@ -102,8 +106,8 @@ class GameActivity : AppCompatActivity() {
     private lateinit var overlayVeneno: FrameLayout
     private lateinit var overlayDanio: View
 
-    private lateinit var btnRaid: MaterialButton
-    private lateinit var btnMatamoscas: MaterialButton
+    private lateinit var btnRaid: Button
+    private lateinit var btnMatamoscas: Button
 
     private var cantRaid = 3
     private var cantMatamoscas = 1
@@ -205,6 +209,12 @@ class GameActivity : AppCompatActivity() {
         configurarHerramientas()
         cargarInventarioFirebase()
 
+        // Escenario ilustrado: día en niveles 1-5, noche en Nivel 6 Especial y Modo Infinito
+        val esEscenarioNoche = (modoJuego == ModoJuego.INFINITO) || nivelConfig.esEspecial || (nivelConfig.id == 6)
+        ivFondoCombate.setImageResource(
+            if (esEscenarioNoche) R.drawable.bg_combate_noche else R.drawable.bg_combate_dia
+        )
+
         // Configuración inicial del HUD según el modo
         actualizarHUDVidas()
         actualizarHUDMeta()
@@ -212,12 +222,14 @@ class GameActivity : AppCompatActivity() {
 
         if (modoJuego == ModoJuego.DEFENSA) {
             ivMeowl.visibility = View.VISIBLE
-            PrefsHelper.aplicarTinteSkinMeowl(this, ivMeowl)
+            PrefsHelper.aplicarSkinMeowl(this, ivMeowl)
         } else {
             ivMeowl.visibility = View.GONE
         }
 
-        findViewById<ImageButton>(R.id.btnPausa).setOnClickListener {
+        val btnPausa = findViewById<ImageButton>(R.id.btnPausa)
+        btnPausa.aplicarReboteTactil()
+        btnPausa.setOnClickListener {
             mostrarMenuPausa()
         }
 
@@ -248,6 +260,7 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun enlazarVistas() {
+        ivFondoCombate = findViewById(R.id.ivFondoCombate)
         tvPuntaje = findViewById(R.id.tvPuntajeJuego)
         tvTiempo = findViewById(R.id.tvTiempo)
         tvMetaJuego = findViewById(R.id.tvMetaJuego)
@@ -488,11 +501,14 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun actualizarBotonHerramientas() {
-        btnRaid.text = "RAID ($cantRaid)"
-        btnMatamoscas.text = "MATAMOSCAS ($cantMatamoscas)"
+        btnRaid.text = "💨 RAID ($cantRaid)"
+        btnMatamoscas.text = "⚡ MATAMOSCAS ($cantMatamoscas)"
     }
 
     private fun configurarHerramientas() {
+        btnRaid.aplicarReboteTactil()
+        btnMatamoscas.aplicarReboteTactil()
+
         btnRaid.setOnClickListener {
             if (!juegoActivo || partidaTerminada) return@setOnClickListener
             if (cantRaid > 0) {
@@ -646,12 +662,12 @@ class GameActivity : AppCompatActivity() {
         val anchoRef = if (contenedor.width > 0) contenedor.width else resources.displayMetrics.widthPixels
         val altoRef = if (contenedor.height > 0) contenedor.height else (resources.displayMetrics.heightPixels * 0.75f).toInt()
 
-        // Tamaños en dp >= 48dp (cumplimiento estricto Ley de Fitts en todas las densidades)
+        // Tamaños en dp >= 48dp (cumplimiento estricto Ley de Fitts y nitidez de sprites ilustrados)
         val tamanoDp = when (tipo) {
-            TipoMosquito.BLINDADO -> random.nextInt(12) + 76 // Más grande: 76dp - 87dp
-            TipoMosquito.EXPLOSIVO -> random.nextInt(12) + 60 // 60dp - 71dp
-            TipoMosquito.VENENOSO -> random.nextInt(12) + 58 // 58dp - 69dp
-            TipoMosquito.BASE -> random.nextInt(14) + 56 // 56dp - 69dp
+            TipoMosquito.BLINDADO -> random.nextInt(10) + 84 // Más grande e imponente: 84dp - 93dp
+            TipoMosquito.EXPLOSIVO -> random.nextInt(10) + 70 // 70dp - 79dp
+            TipoMosquito.VENENOSO -> random.nextInt(10) + 66 // 66dp - 75dp
+            TipoMosquito.BASE -> random.nextInt(12) + 62 // 62dp - 73dp
         }
         val tamanoPx = dpToPx(tamanoDp)
 
@@ -674,6 +690,10 @@ class GameActivity : AppCompatActivity() {
 
         // Objetivo inicial según modo y tipo
         val (targetX, targetY) = calcularObjetivoInicial(tipo, borde, anchoRef, altoRef, tamanoPx)
+
+        // Orientación horizontal inicial (sprites miran a la izquierda por defecto: vx > 0 -> scaleX = -1f)
+        val dxInicial = targetX - startX
+        iconView.scaleX = if (dxInicial > 0f) -1f else 1f
 
         // Velocidad adaptativa según modo, oleada y tipo
         val baseSpeed = when (modoJuego) {
@@ -705,7 +725,8 @@ class GameActivity : AppCompatActivity() {
             buzzPhase = random.nextFloat() * 6.28f,
             buzzFreq = 0.25f + random.nextFloat() * 0.2f,
             buzzAmp = if (modoJuego == ModoJuego.DEFENSA) 8f + random.nextFloat() * 10f else 14f + random.nextFloat() * 16f,
-            sizePx = tamanoPx
+            sizePx = tamanoPx,
+            wingPhase = random.nextFloat() * 6.28f
         )
 
         rootView.setOnClickListener {
@@ -725,7 +746,7 @@ class GameActivity : AppCompatActivity() {
             val container = FrameLayout(this).apply {
                 layoutParams = params
                 setBackgroundResource(R.drawable.bg_explosive_warning)
-                val pad = dpToPx(6)
+                val pad = dpToPx(5)
                 setPadding(pad, pad, pad, pad)
                 contentDescription = "Mosquito explosivo peligroso"
             }
@@ -735,12 +756,12 @@ class GameActivity : AppCompatActivity() {
                     FrameLayout.LayoutParams.MATCH_PARENT,
                     FrameLayout.LayoutParams.MATCH_PARENT
                 )
-                setImageResource(R.drawable.ic_mosquito)
-                // Tinte rojo/fucsia (#FF2A5F)
-                setColorFilter(Color.argb(195, 0xFF, 0x2A, 0x5F), PorterDuff.Mode.SRC_ATOP)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setImageResource(R.drawable.sprite_mosquito_explosivo)
+                clearColorFilter()
             }
 
-            val badgeSize = dpToPx(22)
+            val badgeSize = dpToPx(20)
             val warningBadge = ImageView(this).apply {
                 layoutParams = FrameLayout.LayoutParams(badgeSize, badgeSize, Gravity.TOP or Gravity.END)
                 setImageResource(R.drawable.ic_warning_badge)
@@ -753,21 +774,24 @@ class GameActivity : AppCompatActivity() {
 
         val iconView = ImageView(this).apply {
             layoutParams = params
-            setImageResource(R.drawable.ic_mosquito)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            clearColorFilter()
             when (tipo) {
                 TipoMosquito.BLINDADO -> {
-                    setColorFilter(Color.argb(165, 0x54, 0x6E, 0x7A), PorterDuff.Mode.SRC_ATOP)
+                    setImageResource(R.drawable.sprite_mosquito_blindado)
                     contentDescription = "Mosquito blindado"
                 }
                 TipoMosquito.VENENOSO -> {
-                    // Tinte verde lima (#CCFF00)
-                    setColorFilter(Color.argb(190, 0xCC, 0xFF, 0x00), PorterDuff.Mode.SRC_ATOP)
+                    setImageResource(R.drawable.sprite_mosquito_venenoso)
                     contentDescription = "Mosquito venenoso"
                 }
                 TipoMosquito.BASE -> {
+                    setImageResource(R.drawable.sprite_mosquito_base)
                     contentDescription = "Mosquito"
                 }
-                else -> {}
+                else -> {
+                    setImageResource(R.drawable.sprite_mosquito_base)
+                }
             }
         }
         return Pair(iconView, iconView)
@@ -815,26 +839,31 @@ class GameActivity : AppCompatActivity() {
                 if (entity.hp > 0) {
                     vibrarImpacto(25)
                     soundManager.playArmorHit()
-                    // Animación de rebote/escala
+                    // Preservar orientación horizontal actual durante el rebote y destello breve (sin tinte permanente)
+                    val dirX = if (entity.iconView.scaleX < 0f) -1f else 1f
+                    entity.hitAnimUntilMs = System.currentTimeMillis() + 200L
                     entity.view.animate().cancel()
                     entity.view.animate()
-                        .scaleX(1.24f)
+                        .scaleX(dirX * 1.22f)
                         .scaleY(0.82f)
                         .setDuration(75L)
                         .withEndAction {
                             entity.view.animate()
-                                .scaleX(1.0f)
+                                .scaleX(dirX)
                                 .scaleY(1.0f)
                                 .setDuration(95L)
                         }
 
-                    // Cambio de tinte progresivo según daño recibido
-                    val nuevoTinte = if (entity.hp == 2) {
-                        Color.argb(175, 0xFF, 0xB3, 0x00) // Ámbar agrietado
-                    } else {
-                        Color.argb(190, 0xFF, 0x57, 0x22) // Naranja crítico (último golpe)
-                    }
-                    entity.iconView.setColorFilter(nuevoTinte, PorterDuff.Mode.SRC_ATOP)
+                    // Destello breve de impacto que se limpia automáticamente en 120ms
+                    entity.iconView.setColorFilter(
+                        Color.argb(145, 0xFF, 0xF5, 0xCC),
+                        PorterDuff.Mode.SRC_ATOP
+                    )
+                    entity.iconView.postDelayed({
+                        if (!entity.isSquished) {
+                            entity.iconView.clearColorFilter()
+                        }
+                    }, 120L)
                     mostrarTextoFlotante(entity.posX, entity.posY, "HP ${entity.hp}/${entity.maxHp}", Color.parseColor("#FFE082"))
                 } else {
                     aplastarMosquito(entity, puntosBonus = 30, contarBaja = true)
@@ -962,14 +991,15 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun animarYRemoverMosquito(entity: MosquitoEntity) {
+        val dirX = if (entity.view === entity.iconView && entity.iconView.scaleX < 0f) -1f else 1f
         entity.view.animate()
-            .scaleX(1.3f)
+            .scaleX(dirX * 1.3f)
             .scaleY(1.3f)
             .alpha(0.9f)
             .setDuration(120L)
             .withEndAction {
                 entity.view.animate()
-                    .scaleX(0.2f)
+                    .scaleX(dirX * 0.2f)
                     .scaleY(0.2f)
                     .alpha(0f)
                     .setDuration(180L)
@@ -1019,7 +1049,8 @@ class GameActivity : AppCompatActivity() {
 
         val meowlCenterX = if (ivMeowl.width > 0) ivMeowl.x + ivMeowl.width / 2f else anchoRef / 2f
         val meowlCenterY = if (ivMeowl.height > 0) ivMeowl.y + ivMeowl.height / 2f else altoRef / 2f
-        val meowlRadio = (if (ivMeowl.width > 0) ivMeowl.width else dpToPx(96)) * 0.42f
+        val meowlRadio = (if (ivMeowl.width > 0) ivMeowl.width else dpToPx(104)) * 0.42f
+        val ahoraMs = System.currentTimeMillis()
 
         val copiados = ArrayList(mosquitoList)
         for (entity in copiados) {
@@ -1081,22 +1112,38 @@ class GameActivity : AppCompatActivity() {
                 continue
             }
 
-            // 3. Ángulo y oscilación de zumbido ("Buzzing Wiggle")
+            // 3. Vector de velocidad, orientación horizontal natural y movimiento vivo (~50 FPS)
             val angle = atan2(dy.toDouble(), dx.toDouble()).toFloat()
+            val vx = cos(angle.toDouble()).toFloat() * entity.speed
+            val vy = sin(angle.toDouble()).toFloat() * entity.speed
             val perpX = -sin(angle.toDouble()).toFloat()
             val perpY = cos(angle.toDouble()).toFloat()
 
             entity.buzzPhase += entity.buzzFreq
+            entity.wingPhase += 0.58f
             val wiggle = sin(entity.buzzPhase.toDouble()).toFloat() * entity.buzzAmp
 
-            entity.posX += cos(angle.toDouble()).toFloat() * entity.speed
-            entity.posY += sin(angle.toDouble()).toFloat() * entity.speed
+            entity.posX += vx
+            entity.posY += vy
 
             val renderX = entity.posX + perpX * wiggle
             val renderY = entity.posY + perpY * wiggle
 
-            val anguloGrados = Math.toDegrees(angle.toDouble()).toFloat() + 90f
-            entity.iconView.rotation = anguloGrados
+            // Los 4 sprites miran a la izquierda por defecto: si vx > 0 -> scaleX = -1f
+            val dirScaleX = if (vx > 0f) -1f else 1f
+            if (ahoraMs >= entity.hitAnimUntilMs) {
+                entity.iconView.scaleX = dirScaleX
+                // Ligero aleteo continuo en scaleY
+                val aleteoScaleY = 1.0f + sin(entity.wingPhase.toDouble()).toFloat() * 0.055f
+                entity.iconView.scaleY = aleteoScaleY
+            }
+
+            // Inclinación sutil por desplazamiento vertical (-14f a 14f) coherente con scaleX + vaivén suave
+            val normVy = (vy / entity.speed.coerceAtLeast(1f)).coerceIn(-1f, 1f)
+            val pitchVertical = (-normVy * 14f * dirScaleX).coerceIn(-14f, 14f)
+            val vaivenRotacion = sin(entity.buzzPhase.toDouble()).toFloat() * 2.8f
+            entity.iconView.rotation = (pitchVertical + vaivenRotacion).coerceIn(-16.5f, 16.5f)
+
             entity.view.translationX = renderX
             entity.view.translationY = renderY
 
@@ -1176,22 +1223,32 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
-    // --- MENÚ DE PAUSA ---
+    // --- MENÚ DE PAUSA ESTILIZADO CON CONFIRMACIONES 3D ---
     private fun mostrarMenuPausa() {
         if (partidaTerminada || dialogPausa?.isShowing == true) return
         pausaManual = true
         juegoActivo = false
         detenerBucles()
 
-        val dialog = AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_NoActionBar)
-            .setView(R.layout.layout_pause)
+        val view = LayoutInflater.from(this).inflate(R.layout.layout_pause, null)
+        val dialog = AlertDialog.Builder(this)
+            .setView(view)
             .setCancelable(false)
             .create()
 
         dialogPausa = dialog
-        dialog.show()
 
-        dialog.findViewById<Button>(R.id.btnReanudar)?.setOnClickListener {
+        val btnReanudar = view.findViewById<Button>(R.id.btnReanudar)
+        val btnReiniciar = view.findViewById<Button>(R.id.btnReiniciar)
+        val btnAjustes = view.findViewById<Button>(R.id.btnAjustesPausa)
+        val btnSalir = view.findViewById<Button>(R.id.btnSalirHome)
+
+        btnReanudar.aplicarReboteTactil()
+        btnReiniciar.aplicarReboteTactil()
+        btnAjustes.aplicarReboteTactil()
+        btnSalir.aplicarReboteTactil()
+
+        btnReanudar.setOnClickListener {
             pausaManual = false
             dialog.dismiss()
             dialogPausa = null
@@ -1203,38 +1260,44 @@ class GameActivity : AppCompatActivity() {
             }
         }
 
-        dialog.findViewById<Button>(R.id.btnReiniciar)?.setOnClickListener {
-            androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Reiniciar partida")
-                .setMessage("¿Seguro que deseas reiniciar la partida? Perderás todo el puntaje y avance actual.")
-                .setPositiveButton("Sí, reiniciar") { _, _ ->
-                    pausaManual = false
-                    dialog.dismiss()
-                    dialogPausa = null
-                    recreate()
-                }
-                .setNegativeButton("Cancelar", null)
-                .show()
+        btnReiniciar.setOnClickListener {
+            GameJuice.mostrarDialogoConfirmacion(
+                context = this,
+                titulo = "Reiniciar partida",
+                mensaje = "¿Seguro que deseas reiniciar la partida? Perderás todo el puntaje y avance actual.",
+                textoConfirmar = "Sí, reiniciar",
+                estilo = EstiloConfirmacion.REINICIAR,
+                chipDestacado = "Puntaje actual: $puntaje pts"
+            ) {
+                pausaManual = false
+                dialog.dismiss()
+                dialogPausa = null
+                recreate()
+            }
         }
 
-        dialog.findViewById<Button>(R.id.btnAjustesPausa)?.setOnClickListener {
+        btnAjustes.setOnClickListener {
             PrefsHelper.mostrarDialogoAjustes(this)
         }
 
-        dialog.findViewById<Button>(R.id.btnSalirHome)?.setOnClickListener {
-            androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Salir al menú")
-                .setMessage("¿Seguro que deseas salir al menú principal? Perderás el avance y recompensas de esta partida en curso.")
-                .setPositiveButton("Sí, salir") { _, _ ->
-                    pausaManual = false
-                    partidaTerminada = true
-                    dialog.dismiss()
-                    dialogPausa = null
-                    finish()
-                }
-                .setNegativeButton("Cancelar", null)
-                .show()
+        btnSalir.setOnClickListener {
+            GameJuice.mostrarDialogoConfirmacion(
+                context = this,
+                titulo = "Salir al menú",
+                mensaje = "¿Seguro que deseas salir al menú principal? Perderás el avance y las recompensas de esta partida en curso.",
+                textoConfirmar = "Sí, salir",
+                estilo = EstiloConfirmacion.PELIGRO,
+                chipDestacado = "Se perderán $puntaje pts"
+            ) {
+                pausaManual = false
+                partidaTerminada = true
+                dialog.dismiss()
+                dialogPausa = null
+                finish()
+            }
         }
+
+        GameJuice.mostrarDialogoConJuice(dialog, view)
     }
 
     // --- CICLO DE VIDA SEGURO (SIN MEMORY LEAKS NI CRASHES) ---

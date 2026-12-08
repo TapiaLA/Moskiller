@@ -2,16 +2,21 @@
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scrollCompetitivo"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/jungle_navy"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp">
 
         <!-- Tarjeta Principal: Modo Infinito -->
         <com.google.android.material.card.MaterialCardView
@@ -22,7 +27,7 @@
             app:cardCornerRadius="18dp"
             app:cardElevation="6dp"
             app:strokeColor="@color/jungle_orange"
-            app:strokeWidth="2dp">
+            app:strokeWidth="2.5dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -44,9 +49,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="Modo Infinito"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/jungle_cream"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:shadowColor="#CC000000"
+                    android:shadowDx="0"
+                    android:shadowDy="3"
+                    android:shadowRadius="2" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -54,37 +63,38 @@
                     android:layout_marginTop="4dp"
                     android:text="Sin límite de tiempo. Las oleadas se aceleran cada 15 segundos. Sobrevive y escala al Top 10 global."
                     android:textColor="@color/jungle_muted_text"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="2dp" />
 
                 <TextView
                     android:id="@+id/tvRecordInfinito"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="6dp"
-                    android:paddingBottom="6dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_stat_chip"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
                     android:text="Récord Personal: 0 pts"
                     android:textColor="@color/jungle_sand"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnJugarInfinito"
                     android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:layout_marginTop="14dp"
-                    android:text="JUGAR MODO INFINITO"
+                    android:layout_height="62dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/btn_arcade_orange"
+                    android:text="⚔  JUGAR MODO INFINITO"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
+                    android:textSize="17sp"
                     android:textStyle="bold"
-                    app:cornerRadius="14dp"
-                    app:icon="@drawable/ic_sword"
-                    app:iconTint="@color/white"
-                    app:iconGravity="textStart"
-                    android:backgroundTint="@color/jungle_orange" />
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="3"
+                    android:shadowRadius="2"
+                    android:paddingBottom="5dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -95,8 +105,9 @@
             android:layout_marginBottom="16dp"
             app:cardBackgroundColor="@color/jungle_navy_card"
             app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
             app:strokeColor="@color/jungle_meadow"
-            app:strokeWidth="1.5dp">
+            app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -108,7 +119,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Nombre de Jugador (Alias)"
-                    android:textColor="@color/white"
+                    android:textColor="@color/jungle_cream"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -137,17 +148,17 @@
                         android:textColorHint="@color/jungle_muted_text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.button.MaterialButton
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnGuardarNombre"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="52dp"
                     android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_arcade_cyan"
                     android:text="GUARDAR NOMBRE"
                     android:textColor="@color/jungle_navy"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:cornerRadius="12dp"
-                    android:backgroundTint="@color/jungle_river" />
+                    android:paddingBottom="4dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -157,8 +168,9 @@
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@color/jungle_navy_card"
             app:cardCornerRadius="16dp"
+            app:cardElevation="5dp"
             app:strokeColor="@color/jungle_sand"
-            app:strokeWidth="1.5dp">
+            app:strokeWidth="2dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -171,7 +183,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="10dp">
+                    android:layout_marginBottom="12dp">
 
                     <TextView
                         android:layout_width="0dp"
@@ -179,17 +191,23 @@
                         android:layout_weight="1"
                         android:text="🏆 TOP 10 GLOBAL"
                         android:textColor="@color/jungle_sand"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:shadowColor="#CC000000"
+                        android:shadowDy="3"
+                        android:shadowRadius="2" />
 
-                    <com.google.android.material.button.MaterialButton
+                    <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/btnRefrescarTop"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
-                        android:text="Actualizar"
+                        android:background="@drawable/btn_arcade_slate"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="4dp"
+                        android:text="↻ Actualizar"
                         android:textColor="@color/jungle_river"
-                        android:textSize="13sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
