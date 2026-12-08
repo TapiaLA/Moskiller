@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Sombra suave en la base -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M7,42 A17,3.2 0 1,0 41,42 A17,3.2 0 1,0 7,42 Z" />
+
+    <!-- Cuerpo inferior de madera -->
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M7,22 L41,22 L41,38 C41,39.66 39.66,41 38,41 L10,41 C8.34,41 7,39.66 7,38 Z" />
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M8.5,23 L39.5,23 L39.5,37.5 C39.5,38.6 38.6,39.5 37.5,39.5 L10.5,39.5 C9.4,39.5 8.5,38.6 8.5,37.5 Z" />
+
+    <!-- Vetado horizontal de tablones -->
+    <path
+        android:strokeColor="#4E342E"
+        android:strokeWidth="1.2"
+        android:pathData="M8.5,29 L39.5,29 M8.5,34.5 L39.5,34.5" />
+
+    <!-- Tapa arqueada de madera -->
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M6,22 C6,13.5 11.5,9 24,9 C36.5,9 42,13.5 42,22 Z" />
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M7.5,20.5 C7.8,14 12.8,10.5 24,10.5 C35.2,10.5 40.2,14 40.5,20.5 Z" />
+    <!-- Brillo superior de la tapa -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M11,15.5 C13,12.5 18,11.3 24,11.3 C30,11.3 35,12.5 37,15.5 C33,13.8 28.5,13.3 24,13.3 C19.5,13.3 15,13.8 11,15.5 Z" />
+
+    <!-- Bandas verticales de bronce -->
+    <path
+        android:fillColor="#CD7F32"
+        android:pathData="M12.5,10.8 C13.8,10.4 15.2,10.1 16.5,10 L16.5,41 L12.5,41 Z" />
+    <path
+        android:fillColor="#CD7F32"
+        android:pathData="M31.5,10 C32.8,10.1 34.2,10.4 35.5,10.8 L35.5,41 L31.5,41 Z" />
+    <!-- Reflejo bronce en bandas -->
+    <path
+        android:fillColor="#E07A5F"
+        android:pathData="M13.5,11.2 L15,11 L15,40 L13.5,40 Z M32.5,11 L34,11.2 L34,40 L32.5,40 Z" />
+
+    <!-- Borde metálico entre tapa y caja -->
+    <path
+        android:fillColor="#CD7F32"
+        android:pathData="M5.5,20.5 L42.5,20.5 C43.05,20.5 43.5,20.95 43.5,21.5 L43.5,23.2 C43.5,23.75 43.05,24.2 42.5,24.2 L5.5,24.2 C4.95,24.2 4.5,23.75 4.5,23.2 L4.5,21.5 C4.5,20.95 4.95,20.5 5.5,20.5 Z" />
+    <path
+        android:fillColor="#E07A5F"
+        android:pathData="M6,21.2 L42,21.2 L42,22.2 L6,22.2 Z" />
+
+    <!-- Remaches de bronce -->
+    <path
+        android:fillColor="#F2CC8F"
+        android:pathData="M14.5,22.3 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M33.5,22.3 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+
+    <!-- Placa de cerradura de bronce -->
+    <path
+        android:fillColor="#9A5B25"
+        android:pathData="M19.5,19.2 L28.5,19.2 L28.5,27.5 C28.5,29.3 26.5,30.8 24,30.8 C21.5,30.8 19.5,29.3 19.5,27.5 Z" />
+    <path
+        android:fillColor="#CD7F32"
+        android:pathData="M20.5,20 L27.5,20 L27.5,27 C27.5,28.3 25.9,29.6 24,29.6 C22.1,29.6 20.5,28.3 20.5,27 Z" />
+    <path
+        android:fillColor="#E07A5F"
+        android:pathData="M21.2,20.5 L26.8,20.5 L26.8,22.5 L21.2,22.5 Z" />
+
+    <!-- Ojo de la cerradura -->
+    <path
+        android:fillColor="#1B263B"
+        android:pathData="M24,22.8 A1.6,1.6 0 1,0 24,26 A1.6,1.6 0 1,0 24,22.8 Z" />
+    <path
+        android:fillColor="#1B263B"
+        android:pathData="M23.1,25 L24.9,25 L25.3,28 L22.7,28 Z" />
+</vector>

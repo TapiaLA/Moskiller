@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tienda: estado "Equipado" (placa hundida con filo dorado, no pulsable) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><corners android:radius="12dp" /><solid android:color="@color/mil_metal_edge" /></shape></item>
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp"><shape android:shape="rectangle"><corners android:radius="10dp" />
+        <stroke android:width="1.5dp" android:color="@color/mil_gold" />
+        <gradient android:angle="270" android:startColor="#141311" android:endColor="#2A2620" /></shape></item>
+</layer-list>

@@ -1,51 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de sincronización / login: estilo "militar / metal remachado" -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F0F0">
+    android:background="@color/mil_metal_dark">
 
-    <TextView
-        android:id="@+id/tvMonedas"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Monedas: 0"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_margin="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvRecord"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Récord: 0"
-        android:textSize="24sp"
-        android:layout_marginTop="100dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <Button
-        android:id="@+id/btnJugar"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:text="¡APLASTA!"
-        android:backgroundTint="#FF5722"
+    <ImageView
+        android:id="@+id/ivFondoMain"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_main_sync"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/btnCreditos"
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#8C0D0C0B"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Monedas: píldora dorada -->
+    <TextView
+        android:id="@+id/tvMonedas"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Créditos"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_margin="20dp"
+        android:background="@drawable/bg_pill_gold"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:minHeight="40dp"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:text="Monedas: 0"
+        android:textColor="@color/mil_metal_edge"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:drawableStartCompat="@drawable/ic_coin"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Récord: placa negra -->
+    <TextView
+        android:id="@+id/tvRecord"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="96dp"
+        android:background="@drawable/bg_label_plate"
+        android:drawablePadding="10dp"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="8dp"
+        android:shadowColor="#E6000000"
+        android:shadowDy="2"
+        android:shadowRadius="2"
+        android:text="Récord: 0"
+        android:textColor="@color/mil_text"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:drawableStartCompat="@drawable/ic_trophy"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Logo dentro de un aro dorado -->
+    <ImageView
+        android:id="@+id/ivLogoMain"
+        android:layout_width="136dp"
+        android:layout_height="136dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_avatar_gold_ring"
+        android:contentDescription="Logo de Moskiller"
+        android:padding="16dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_moskiller_logo"
+        app:layout_constraintBottom_toTopOf="@id/pbSyncPerfil"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvRecord"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <com.niklan.moskiller.MetalLoadingBarView
+        android:id="@+id/pbSyncPerfil"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        app:indeterminate="true"
+        app:loadingText="SINCRONIZANDO..."
+        app:layout_constraintBottom_toTopOf="@id/tvEstadoSync"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivLogoMain"
+        app:layout_constraintWidth_max="320dp" />
+
+    <!-- Estado de sincronización: placa negra con texto apagado -->
+    <TextView
+        android:id="@+id/tvEstadoSync"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="32dp"
+        android:background="@drawable/bg_label_plate"
+        android:gravity="center"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp"
+        android:text="Conectando con tu perfil..."
+        android:textColor="@color/mil_text_muted"
+        android:textSize="14sp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pbSyncPerfil" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnJugar"
+        style="@style/Widget.Moskiller.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_btn_metal_green"
+        android:minWidth="180dp"
+        android:minHeight="60dp"
+        android:shadowColor="#CC000000"
+        android:shadowDy="2"
+        android:shadowRadius="2"
+        android:text="¡APLASTA!"
+        android:textColor="@color/mil_text"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:backgroundTint="@null"
+        app:rippleColor="#33FFFFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvEstadoSync" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCreditos"
+        style="@style/Widget.Moskiller.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_margin="16dp"
+        android:background="@drawable/bg_panel_inset"
+        android:minHeight="48dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="18dp"
+        android:text="Créditos"
+        android:textAllCaps="false"
+        android:textColor="@color/mil_gold"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:icon="@drawable/ic_info"
+        app:iconPadding="8dp"
+        app:iconTint="@color/mil_gold"
+        app:rippleColor="@color/mil_gold_glow"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

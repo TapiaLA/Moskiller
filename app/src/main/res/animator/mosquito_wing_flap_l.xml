@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aleteo del ala l de los moscos: barrido rápido + escorzo (el ala "sube" y se acorta). -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:ordering="together">
+    <objectAnimator
+        android:duration="48"
+        android:propertyName="rotation"
+        android:repeatCount="infinite"
+        android:repeatMode="reverse"
+        android:valueFrom="-14"
+        android:valueTo="12"
+        android:valueType="floatType" />
+    <objectAnimator
+        android:duration="48"
+        android:propertyName="scaleX"
+        android:repeatCount="infinite"
+        android:repeatMode="reverse"
+        android:valueFrom="1.0"
+        android:valueTo="0.78"
+        android:valueType="floatType" />
+</set>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tienda: botón de metal pavonado (acción secundaria, p. ej. "Equipar") -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"><layer-list>
+        <item><shape android:shape="rectangle"><corners android:radius="12dp" /><solid android:color="@color/mil_metal_edge" /></shape></item>
+        <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp"><shape android:shape="rectangle"><corners android:radius="10dp" />
+            <stroke android:width="1.5dp" android:color="@color/mil_gold_dark" />
+            <gradient android:angle="270" android:startColor="@color/mil_metal_dark" android:endColor="@color/mil_metal_light" /></shape></item>
+    </layer-list></item>
+    <item><layer-list>
+        <item><shape android:shape="rectangle"><corners android:radius="12dp" /><solid android:color="@color/mil_metal_edge" /></shape></item>
+        <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp"><shape android:shape="rectangle"><corners android:radius="10dp" />
+            <stroke android:width="1.5dp" android:color="@color/mil_gold_dark" />
+            <gradient android:angle="270" android:startColor="#5E5A51" android:centerColor="@color/mil_metal_light" android:endColor="@color/mil_metal" /></shape></item>
+    </layer-list></item>
+</selector>

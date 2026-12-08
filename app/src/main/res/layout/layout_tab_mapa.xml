@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/jungle_meadow">
+    android:background="@color/moskiller_bg_fallback">
 
     <ScrollView
         android:id="@+id/scrollMapa"
@@ -17,13 +17,38 @@
             android:layout_width="match_parent"
             android:layout_height="960dp">
 
-            <!-- Fondo vectorial de pradera verde, montañas y río azul serpenteante -->
+            <!-- Fondo ilustrado de campaña militar -->
             <ImageView
                 android:id="@+id/ivFondoMapa"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_mapa_campana"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="#260D141C"
+                android:importantForAccessibility="no"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Ruta táctica que conecta los niveles 1 al 6 -->
+            <ImageView
+                android:id="@+id/ivRutaMapa"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:scaleType="fitXY"
-                android:src="@drawable/bg_map_meadow"
+                android:src="@drawable/overlay_map_trail"
+                android:contentDescription="@null"
                 android:importantForAccessibility="no"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -46,28 +71,33 @@
 
                 <ImageButton
                     android:id="@+id/btnNivel6"
-                    android:layout_width="68dp"
-                    android:layout_height="68dp"
-                    android:background="@drawable/bg_node_defense"
-                    android:padding="16dp"
+                    android:foreground="@drawable/fg_ripple_oval"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:background="@drawable/bg_node_special"
+                    android:padding="21dp"
                     android:scaleType="fitCenter"
                     android:elevation="6dp"
-                    android:src="@drawable/ic_shield"
+                    android:src="@drawable/ic_crown"
                     android:contentDescription="Nivel 6 Especial Defensa" />
 
                 <TextView
                     android:id="@+id/tvLabelNivel6"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_label_plate"
+                    android:elevation="4dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
                     android:text="★ Nv. 6"
-                    android:textColor="@color/jungle_sand"
-                    android:textSize="12sp"
+                    android:textColor="@color/mil_gold"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -82,8 +112,8 @@
             <!-- Cubierta de arbusto/nube sobre Nivel 6 hasta desbloquear pasando Nivel 5 -->
             <ImageView
                 android:id="@+id/ivNivel6Cubierta"
-                android:layout_width="112dp"
-                android:layout_height="76dp"
+                android:layout_width="124dp"
+                android:layout_height="86dp"
                 android:src="@drawable/ic_bush_cloud"
                 android:elevation="8dp"
                 android:translationY="-10dp"
@@ -109,10 +139,11 @@
 
                 <ImageButton
                     android:id="@+id/btnNivel5"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                    android:foreground="@drawable/fg_ripple_oval"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:background="@drawable/bg_node_defense"
-                    android:padding="15dp"
+                    android:padding="20dp"
                     android:scaleType="fitCenter"
                     android:elevation="6dp"
                     android:src="@drawable/ic_shield"
@@ -122,15 +153,19 @@
                     android:id="@+id/tvLabelNivel5"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_label_plate"
+                    android:elevation="4dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
                     android:text="Nv. 5"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textColor="@color/mil_text"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -158,10 +193,11 @@
 
                 <ImageButton
                     android:id="@+id/btnNivel4"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                    android:foreground="@drawable/fg_ripple_oval"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:background="@drawable/bg_node_attack"
-                    android:padding="15dp"
+                    android:padding="20dp"
                     android:scaleType="fitCenter"
                     android:elevation="6dp"
                     android:src="@drawable/ic_sword"
@@ -171,15 +207,19 @@
                     android:id="@+id/tvLabelNivel4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_label_plate"
+                    android:elevation="4dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
                     android:text="Nv. 4"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textColor="@color/mil_text"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -207,10 +247,11 @@
 
                 <ImageButton
                     android:id="@+id/btnNivel3"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                    android:foreground="@drawable/fg_ripple_oval"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:background="@drawable/bg_node_defense"
-                    android:padding="15dp"
+                    android:padding="20dp"
                     android:scaleType="fitCenter"
                     android:elevation="6dp"
                     android:src="@drawable/ic_shield"
@@ -220,15 +261,19 @@
                     android:id="@+id/tvLabelNivel3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_label_plate"
+                    android:elevation="4dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
                     android:text="Nv. 3"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textColor="@color/mil_text"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -256,10 +301,11 @@
 
                 <ImageButton
                     android:id="@+id/btnNivel2"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                    android:foreground="@drawable/fg_ripple_oval"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:background="@drawable/bg_node_attack"
-                    android:padding="15dp"
+                    android:padding="20dp"
                     android:scaleType="fitCenter"
                     android:elevation="6dp"
                     android:src="@drawable/ic_sword"
@@ -269,15 +315,19 @@
                     android:id="@+id/tvLabelNivel2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_label_plate"
+                    android:elevation="4dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
                     android:text="Nv. 2"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textColor="@color/mil_text"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -305,10 +355,11 @@
 
                 <ImageButton
                     android:id="@+id/btnNivel1"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
+                    android:foreground="@drawable/fg_ripple_oval"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:background="@drawable/bg_node_attack"
-                    android:padding="15dp"
+                    android:padding="20dp"
                     android:scaleType="fitCenter"
                     android:elevation="6dp"
                     android:src="@drawable/ic_sword"
@@ -318,15 +369,19 @@
                     android:id="@+id/tvLabelNivel1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingBottom="2dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_label_plate"
+                    android:elevation="4dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
                     android:text="Nv. 1"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textColor="@color/mil_text"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -352,56 +407,87 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
-    <!-- Botón flotante de Cofre (Pase Mensual) en la esquina superior derecha del mapa -->
+    <!-- Banner colgante del Pase Mensual (esquina superior derecha del mapa) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnPaseMensual"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|end"
-        android:layout_margin="12dp"
-        android:minWidth="68dp"
-        android:minHeight="68dp"
+        android:layout_marginEnd="12dp"
+        android:minWidth="72dp"
+        android:minHeight="72dp"
         android:clickable="true"
         android:focusable="true"
         android:contentDescription="Cofre Pase Mensual de recompensas por estrellas"
-        app:cardBackgroundColor="@color/jungle_navy"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="8dp"
-        app:strokeColor="@color/jungle_sand"
-        app:strokeWidth="2dp">
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:gravity="center"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:gravity="center_horizontal">
 
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_chest"
+            <!-- Colgador metálico -->
+            <View
+                android:layout_width="4dp"
+                android:layout_height="12dp"
+                android:background="@drawable/mil_home_hanger"
                 android:importantForAccessibility="no" />
 
-            <TextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pase"
-                android:textColor="@color/jungle_sand"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:minWidth="76dp"
+                android:background="@drawable/bg_banner_pase"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="14dp">
 
-            <TextView
-                android:id="@+id/tvPaseEstrellas"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="★ 0/18"
-                android:textColor="@color/jungle_lime"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:src="@drawable/ic_star_filled"
+                    android:importantForAccessibility="no" />
+
+                <ImageView
+                    android:id="@+id/ivCofrePase"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="2dp"
+                    android:src="@drawable/ic_gift"
+                    app:tint="@color/mil_gold"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Pase"
+                    android:textColor="@color/mil_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2" />
+
+                <TextView
+                    android:id="@+id/tvPaseEstrellas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="★ 0/18"
+                    android:textColor="@color/mil_gold"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2" />
+            </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

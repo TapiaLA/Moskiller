@@ -1,5 +1,7 @@
 package com.niklan.moskiller
 
+import androidx.annotation.DrawableRes
+
 enum class ModoJuego {
     ATAQUE,
     DEFENSA,
@@ -19,5 +21,6 @@ data class NivelConfig(
     val metaBajas: Int,
     val duracionSegundos: Int,
     val tiposPermitidos: List<TipoMosquito>,
-    val esEspecial: Boolean = false
+    val esEspecial: Boolean = false,
+    @DrawableRes val fondoResId: Int = R.drawable.bg_nivel_1
 )

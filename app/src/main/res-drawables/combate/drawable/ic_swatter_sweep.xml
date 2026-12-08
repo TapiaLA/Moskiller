@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Halo exterior cálido del impacto -->
+    <path
+        android:fillColor="#4DFF9800"
+        android:pathData="M120,16 A104,104 0 1,1 119.9,16 Z" />
+
+    <!-- Destello estelar dorado -->
+    <path
+        android:fillColor="#99FFD700"
+        android:pathData="M120,8 L138,76 L198,36 L160,96 L232,120 L160,144 L198,204 L138,164 L120,232 L102,164 L42,204 L80,144 L8,120 L80,96 L42,36 L102,76 Z" />
+
+    <!-- Núcleo naranja brillante -->
+    <path
+        android:fillColor="#B3FF6F00"
+        android:pathData="M120,44 A76,76 0 1,1 119.9,44 Z" />
+
+    <!-- Marco interior del matamoscas -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFE082"
+        android:strokeWidth="6"
+        android:pathData="M70,62 L170,62 Q182,62 182,74 L182,166 Q182,178 170,178 L70,178 Q58,178 58,166 L58,74 Q58,62 70,62 Z" />
+
+    <!-- Rejilla vertical del matamoscas -->
+    <path
+        android:strokeColor="#CCFFF8E1"
+        android:strokeWidth="3"
+        android:pathData="M84,64 L84,176 M108,64 L108,176 M132,64 L132,176 M156,64 L156,176" />
+
+    <!-- Rejilla horizontal del matamoscas -->
+    <path
+        android:strokeColor="#CCFFF8E1"
+        android:strokeWidth="3"
+        android:pathData="M60,86 L180,86 M60,110 L180,110 M60,134 L180,134 M60,158 L180,158" />
+
+    <!-- Mango inferior estilizado -->
+    <path
+        android:fillColor="#FFE67E22"
+        android:pathData="M113,178 L127,178 L125,226 L115,226 Z" />
+</vector>

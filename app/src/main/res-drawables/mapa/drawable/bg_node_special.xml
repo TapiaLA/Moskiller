@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nodo de mapa estilo militar: especial nivel 6 (verde militar) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sombra inferior -->
+    <item android:top="3dp">
+        <shape android:shape="oval"><solid android:color="#73000000" /></shape>
+    </item>
+    <!-- Borde oscuro exterior -->
+    <item android:bottom="2dp">
+        <shape android:shape="oval"><solid android:color="@color/mil_metal_edge" /></shape>
+    </item>
+    <!-- Aro metálico grueso -->
+    <item android:left="1.5dp" android:top="1.5dp" android:right="1.5dp" android:bottom="3.5dp">
+        <shape android:shape="oval">
+            <gradient android:angle="270" android:startColor="#FBE08A" android:centerColor="@color/mil_gold" android:endColor="@color/mil_gold_dark" />
+        </shape>
+    </item>
+    <!-- Junta interior del aro -->
+    <item android:left="6dp" android:top="6dp" android:right="6dp" android:bottom="8dp">
+        <shape android:shape="oval"><solid android:color="#4A3507" /></shape>
+    </item>
+    <!-- Relleno brillante -->
+    <item android:left="7.5dp" android:top="7.5dp" android:right="7.5dp" android:bottom="9.5dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:centerX="0.5" android:centerY="0.32" android:gradientRadius="40dp"
+                android:startColor="#5B6B4A" android:endColor="#1F2A17" />
+        </shape>
+    </item>
+    <!-- Reflejo superior (glossy) -->
+    <item android:left="7.5dp" android:top="7.5dp" android:right="7.5dp" android:bottom="9.5dp">
+        <shape android:shape="oval">
+            <gradient android:angle="270" android:type="linear" android:centerY="0.45"
+                android:startColor="#66FFFFFF" android:centerColor="#00FFFFFF" android:endColor="#26000000" />
+        </shape>
+    </item>
+</layer-list>

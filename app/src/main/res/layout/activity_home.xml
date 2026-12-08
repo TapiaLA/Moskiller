@@ -4,40 +4,51 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/jungle_navy">
+    android:background="@color/mil_metal_dark">
 
-    <!-- Barra superior de perfil (Selva Nocturna #1B263B) -->
+    <!-- Barra superior de perfil: placa de metal remachada estilo militar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutTopBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/jungle_navy"
+        android:background="@drawable/mil_home_bar_riveted"
         android:paddingStart="12dp"
-        android:paddingEnd="8dp"
+        android:paddingEnd="12dp"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
         android:elevation="6dp"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/ivAvatar"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:src="@drawable/ic_meowl"
-            android:contentDescription="Avatar Meowl del jugador"
+        <!-- Aro dorado del avatar (el marco de rareza se aplica a ivAvatar desde código) -->
+        <FrameLayout
+            android:id="@+id/layoutAvatarRing"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_avatar_gold_ring"
+            android:padding="5dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_avatar_frame"
+                android:padding="3dp"
+                android:src="@drawable/ic_meowl"
+                android:contentDescription="Avatar Meowl del jugador" />
+        </FrameLayout>
 
         <LinearLayout
             android:id="@+id/layoutPerfilTexto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="8dp"
             android:layout_marginEnd="6dp"
             android:orientation="vertical"
-            app:layout_constraintStart_toEndOf="@id/ivAvatar"
-            app:layout_constraintEnd_toStartOf="@id/tvHomeMonedas"
+            app:layout_constraintStart_toEndOf="@id/layoutAvatarRing"
+            app:layout_constraintEnd_toStartOf="@id/layoutMonedasPill"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
@@ -48,59 +59,111 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Cazador"
-                android:textColor="@color/white"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textColor="@color/mil_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2" />
 
             <TextView
                 android:id="@+id/tvNivelUsuario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:drawablePadding="4dp"
                 android:ellipsize="end"
+                android:gravity="center_vertical"
                 android:maxLines="1"
                 android:text="Nivel: 1 (Exp: 0/100)"
-                android:textColor="@color/jungle_muted_text"
-                android:textSize="12sp" />
+                android:textColor="@color/mil_text_muted"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/ic_xp" />
+
+            <ProgressBar
+                android:id="@+id/pbXpHeader"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/mil_home_xp_progress"
+                android:contentDescription="Progreso de experiencia" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvHomeMonedas"
+        <!-- Pastilla dorada de monedas (48dp de alto táctil; abre la Tienda) -->
+        <LinearLayout
+            android:id="@+id/layoutMonedasPill"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginEnd="4dp"
-            android:background="@drawable/bg_pill_sand"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
-            android:text="💰 0"
-            android:textColor="@color/jungle_navy"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:background="@drawable/mil_home_pill_coin"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="5dp"
+            android:contentDescription="Monedas. Abrir la tienda"
             app:layout_constraintEnd_toStartOf="@id/btnSettings"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:id="@+id/tvHomeMonedas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:text="0"
+                android:textColor="@color/mil_metal_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_coin"
+                app:drawableTint="@color/mil_metal_dark" />
+
+            <TextView
+                android:id="@+id/tvMonedasMas"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/mil_home_plus_square"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:text="+"
+                android:textColor="@color/mil_gold"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <ImageButton
             android:id="@+id/btnSettings"
+            style="@style/Widget.Moskiller.IconButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_manage"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/bg_circle_metal"
+            android:padding="12dp"
+            android:src="@drawable/ic_settings"
             android:contentDescription="Ajustes del juego"
-            app:tint="@color/white"
+            app:tint="@color/mil_text"
             app:layout_constraintEnd_toStartOf="@id/btnLogout"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <ImageButton
             android:id="@+id/btnLogout"
+            style="@style/Widget.Moskiller.IconButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_metal"
+            android:padding="12dp"
             android:src="@drawable/ic_logout"
             android:contentDescription="Cerrar sesión"
-            app:tint="@color/jungle_terracotta"
+            app:tint="@color/mil_red_light"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -136,23 +199,27 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Borde superior sutil de la barra de navegación -->
+    <!-- Filo superior de la barra de navegación -->
     <View
         android:id="@+id/dividerBottomNav"
         android:layout_width="match_parent"
         android:layout_height="2dp"
-        android:background="@color/jungle_sand"
+        android:background="@drawable/mil_home_divider"
         app:layout_constraintBottom_toTopOf="@id/layoutBottomNav" />
 
-    <!-- Barra de navegación inferior fija estilo Clash Royale (altura 68dp >= 60dp) -->
+    <!-- Barra de navegación inferior: placa de metal con 3 botones separados (selección dorada vía isSelected) -->
     <LinearLayout
         android:id="@+id/layoutBottomNav"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
-        android:background="@color/jungle_navy"
+        android:layout_height="80dp"
+        android:background="@drawable/mil_home_bar_riveted"
         android:orientation="horizontal"
         android:gravity="center"
         android:baselineAligned="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <!-- Pestaña 1: TIENDA -->
@@ -161,42 +228,53 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
             android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_nav_tab"
+            android:foreground="?attr/selectableItemBackground"
             android:contentDescription="Pestaña Tienda de consumibles y skins">
 
             <ImageView
                 android:id="@+id/ivNavTienda"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
                 android:src="@drawable/ic_nav_shop"
+                app:tint="@color/mil_text_muted"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/tvNavTienda"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
                 android:text="TIENDA"
-                android:textColor="@color/jungle_muted_text"
+                android:textColor="@color/mil_text_muted"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="1.5"
+                android:shadowRadius="2" />
         </LinearLayout>
 
-        <!-- Pestaña 2: MAPA (Seleccionada por defecto) -->
+        <!-- Pestaña 2: MAPA (seleccionada por defecto) -->
         <LinearLayout
             android:id="@+id/navMapa"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
             android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@color/jungle_navy_card"
+            android:background="@drawable/bg_nav_tab"
+            android:foreground="?attr/selectableItemBackground"
             android:contentDescription="Pestaña Mapa de niveles">
 
             <ImageView
@@ -204,17 +282,22 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:src="@drawable/ic_nav_map"
+                app:tint="@color/mil_gold"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/tvNavMapa"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
                 android:text="MAPA"
-                android:textColor="@color/jungle_lime"
+                android:textColor="@color/mil_gold"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="1.5"
+                android:shadowRadius="2" />
         </LinearLayout>
 
         <!-- Pestaña 3: COMPETITIVO -->
@@ -223,29 +306,37 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
             android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="?attr/selectableItemBackground"
+            android:background="@drawable/bg_nav_tab"
+            android:foreground="?attr/selectableItemBackground"
             android:contentDescription="Pestaña Competitivo y Top 10">
 
             <ImageView
                 android:id="@+id/ivNavCompetitivo"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
                 android:src="@drawable/ic_nav_trophy"
+                app:tint="@color/mil_text_muted"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/tvNavCompetitivo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
                 android:text="COMPETITIVO"
-                android:textColor="@color/jungle_muted_text"
+                android:textColor="@color/mil_text_muted"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="1.5"
+                android:shadowRadius="2" />
         </LinearLayout>
     </LinearLayout>
 

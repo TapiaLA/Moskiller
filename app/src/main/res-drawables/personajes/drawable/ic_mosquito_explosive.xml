@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mosquito explosivo. Generado; alas animadas con avd_mosquito_explosive. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Contorno de patas (legibilidad sobre fondos oscuros) -->
+    <path
+        android:strokeColor="#A6FF2A5F"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29,22.6 L23.8,18.8 L18,13.4 L14.6,8.2 M28.2,25.4 L19,25 L9.6,30 L4.8,34.4 M28.8,28.2 L21.6,35.6 L16.2,50 L15.2,58.4 M35,22.6 L40.2,18.8 L46,13.4 L49.4,8.2 M35.8,25.4 L45,25 L54.4,30 L59.2,34.4 M35.2,28.2 L42.4,35.6 L47.8,50 L48.8,58.4" />
+    <!-- Patas articuladas -->
+    <path
+        android:strokeColor="#FF1C2428"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29,22.6 L23.8,18.8 L18,13.4 L14.6,8.2 M28.2,25.4 L19,25 L9.6,30 L4.8,34.4 M28.8,28.2 L21.6,35.6 L16.2,50 L15.2,58.4 M35,22.6 L40.2,18.8 L46,13.4 L49.4,8.2 M35.8,25.4 L45,25 L54.4,30 L59.2,34.4 M35.2,28.2 L42.4,35.6 L47.8,50 L48.8,58.4" />
+    <!-- Bandas de las patas -->
+    <path
+        android:strokeColor="#FFFF8A9F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round"
+        android:pathData="M22.06,17.18 L21.36,16.53 M19.86,15.13 L19.16,14.48 M16.47,11.06 L16.06,10.44 M16.18,26.5 L15.05,27.1 M12.61,28.4 L11.48,29 M7.44,31.98 L6.86,32.51 M19.98,39.92 L19.33,41.65 M17.93,45.39 L17.28,47.12 M15.75,53.78 L15.63,54.79 M41.94,17.18 L42.64,16.53 M44.14,15.13 L44.84,14.48 M47.53,11.06 L47.94,10.44 M47.82,26.5 L48.95,27.1 M51.39,28.4 L52.52,29 M56.56,31.98 L57.14,32.51 M44.02,39.92 L44.67,41.65 M46.07,45.39 L46.72,47.12 M48.25,53.78 L48.37,54.79" />
+    <!-- Contorno de peligro -->
+    <path
+        android:fillColor="#A6FF2A5F"
+        android:strokeColor="#A6FF2A5F"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M19.4,43.6 C19.4,36.64 25.04,31 32,31 C38.96,31 44.6,36.64 44.6,43.6 C44.6,50.56 38.96,56.2 32,56.2 C25.04,56.2 19.4,50.56 19.4,43.6 Z M26.6,24.8 C26.6,21.6 29.02,19 32,19 C34.98,19 37.4,21.6 37.4,24.8 C37.4,28 34.98,30.6 32,30.6 C29.02,30.6 26.6,28 26.6,24.8 Z" />
+    <!-- Mecha -->
+    <path
+        android:strokeColor="#FF6D4C41"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,55.4 Q34.6,61 40.6,59.2" />
+    <path
+        android:strokeColor="#FFA1887F"
+        android:strokeWidth="0.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,55.4 Q34.6,61 40.6,59.2" />
+    <!-- Abdomen-bomba -->
+    <path
+        android:strokeColor="#FF10141B"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M19.4,43.6 C19.4,36.64 25.04,31 32,31 C38.96,31 44.6,36.64 44.6,43.6 C44.6,50.56 38.96,56.2 32,56.2 C25.04,56.2 19.4,50.56 19.4,43.6 Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="27.6" android:centerY="38.4" android:gradientRadius="15"><item android:offset="0" android:color="#FF607D8B"/><item android:offset="0.45" android:color="#FF263238"/><item android:offset="1" android:color="#FF0B1013"/></gradient></aapt:attr>
+    </path>
+    <!-- Franjas de peligro -->
+    <path
+        android:strokeColor="#FFFF2A5F"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round"
+        android:pathData="M20.4,39.2 Q32,43 43.6,39.2 M20.4,48 Q32,51.8 43.6,48" />
+    <!-- Señal de advertencia -->
+    <path
+        android:fillColor="#FFFFD54F"
+        android:strokeColor="#FF1C2428"
+        android:strokeWidth="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,40.4 L35.2,46.4 L28.8,46.4 Z" />
+    <path
+        android:strokeColor="#FF1C2428"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,42.2 L32,44.4 M32,45.3 L32,45.4" />
+    <!-- Brillo -->
+    <path
+        android:fillColor="#73FFFFFF"
+        android:pathData="M23,36.8 C23,35.7 24.43,34.8 26.2,34.8 C27.97,34.8 29.4,35.7 29.4,36.8 C29.4,37.9 27.97,38.8 26.2,38.8 C24.43,38.8 23,37.9 23,36.8 Z" />
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M28.1,35.4 C28.1,35.01 28.41,34.7 28.8,34.7 C29.19,34.7 29.5,35.01 29.5,35.4 C29.5,35.79 29.19,36.1 28.8,36.1 C28.41,36.1 28.1,35.79 28.1,35.4 Z" />
+    <!-- Chispa -->
+    <path
+        android:fillColor="#FFFFD700"
+        android:strokeColor="#FFFF6F00"
+        android:strokeWidth="0.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M41.6,55.4 L42.2,57.8 L44.6,57.4 L42.8,59.2 L44,61.4 L41.8,60.2 L39.8,61.6 L40.6,59.2 L38.6,57.6 L41,57.8 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40.5,59.1 C40.5,58.6 40.9,58.2 41.4,58.2 C41.9,58.2 42.3,58.6 42.3,59.1 C42.3,59.6 41.9,60 41.4,60 C40.9,60 40.5,59.6 40.5,59.1 Z" />
+    <!-- Tórax -->
+    <path
+        android:strokeColor="#FF10141B"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M26.6,24.8 C26.6,21.6 29.02,19 32,19 C34.98,19 37.4,21.6 37.4,24.8 C37.4,28 34.98,30.6 32,30.6 C29.02,30.6 26.6,28 26.6,24.8 Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="30.4" android:centerY="22.6" android:gradientRadius="7.4"><item android:offset="0" android:color="#FF455A64"/><item android:offset="1" android:color="#FF10171A"/></gradient></aapt:attr>
+    </path>
+    <!-- Ala izquierda (animada en avd_*) -->
+    <group android:name="wing_l" android:pivotX="29.4" android:pivotY="23.8">
+    <group android:pivotX="29.4" android:pivotY="23.8" android:rotation="-16">
+    <path
+        android:fillColor="#26FF8A9F"
+        android:pathData="M29.4,22.4 C24,20.4 14.2,25.2 9.8,33 C8.8,35 10.4,36.6 12.4,35.4 C18.6,31.6 25.6,27.6 29.8,25.6 Z" />
+    </group>
+    <path
+        android:fillColor="#66FF8A9F"
+        android:strokeColor="#D9FF2A5F"
+        android:strokeWidth="0.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29.4,22.4 C24,20.4 14.2,25.2 9.8,33 C8.8,35 10.4,36.6 12.4,35.4 C18.6,31.6 25.6,27.6 29.8,25.6 Z" />
+    <path
+        android:strokeColor="#80FF2A5F"
+        android:strokeWidth="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28.6,23.6 L12,34.4 M25.8,22.8 C20.4,24.2 15,27.8 11.2,32.6 M27.6,25.6 C22,29 17,31.8 13.4,34.6" />
+    </group>
+    <!-- Ala derecha (animada en avd_*) -->
+    <group android:name="wing_r" android:pivotX="34.6" android:pivotY="23.8">
+    <group android:pivotX="34.6" android:pivotY="23.8" android:rotation="16">
+    <path
+        android:fillColor="#26FF8A9F"
+        android:pathData="M34.6,22.4 C40,20.4 49.8,25.2 54.2,33 C55.2,35 53.6,36.6 51.6,35.4 C45.4,31.6 38.4,27.6 34.2,25.6 Z" />
+    </group>
+    <path
+        android:fillColor="#66FF8A9F"
+        android:strokeColor="#D9FF2A5F"
+        android:strokeWidth="0.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M34.6,22.4 C40,20.4 49.8,25.2 54.2,33 C55.2,35 53.6,36.6 51.6,35.4 C45.4,31.6 38.4,27.6 34.2,25.6 Z" />
+    <path
+        android:strokeColor="#80FF2A5F"
+        android:strokeWidth="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M35.4,23.6 L52,34.4 M38.2,22.8 C43.6,24.2 49,27.8 52.8,32.6 M36.4,25.6 C42,29 47,31.8 50.6,34.6" />
+    </group>
+    <!-- Contorno de antenas y probóscide -->
+    <path
+        android:strokeColor="#A6FF2A5F"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30.4,13.6 Q27.6,9.4 24.4,5.2 M33.6,13.6 Q36.4,9.4 39.6,5.2 M32,13 L32,1.8 M30.9,13 L30.1,8.4 M33.1,13 L33.9,8.4" />
+    <!-- Antenas plumosas -->
+    <path
+        android:strokeColor="#FF1C2428"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30.4,13.6 Q27.6,9.4 24.4,5.2 M33.6,13.6 Q36.4,9.4 39.6,5.2" />
+    <path
+        android:strokeColor="#FF1C2428"
+        android:strokeWidth="0.55"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29.2,11.6 L27.4,11.8 M29.2,11.6 L29,9.8 M27.6,9.4 L25.8,9.6 M27.6,9.4 L27.4,7.6 M26,7.2 L24.4,7.4 M26,7.2 L25.8,5.6 M34.8,11.6 L36.6,11.8 M34.8,11.6 L35,9.8 M36.4,9.4 L38.2,9.6 M36.4,9.4 L36.6,7.6 M38,7.2 L39.6,7.4 M38,7.2 L38.2,5.6" />
+    <!-- Palpos -->
+    <path
+        android:strokeColor="#FF1C2428"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30.9,13 L30.1,8.4 M33.1,13 L33.9,8.4" />
+    <!-- Probóscide (aguijón) -->
+    <path
+        android:strokeColor="#FFFF2A5F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,13 L32,1.8" />
+    <path
+        android:fillColor="#FFFFD700"
+        android:pathData="M31.1,2.2 C31.1,1.7 31.5,1.3 32,1.3 C32.5,1.3 32.9,1.7 32.9,2.2 C32.9,2.7 32.5,3.1 32,3.1 C31.5,3.1 31.1,2.7 31.1,2.2 Z" />
+    <!-- Cabeza -->
+    <path
+        android:fillColor="#FF10171A"
+        android:strokeColor="#FF10141B"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M27.7,16.6 C27.7,14.45 29.63,12.7 32,12.7 C34.37,12.7 36.3,14.45 36.3,16.6 C36.3,18.75 34.37,20.5 32,20.5 C29.63,20.5 27.7,18.75 27.7,16.6 Z" />
+    <!-- Ojos compuestos -->
+    <path
+        android:strokeColor="#FF10141B"
+        android:strokeWidth="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M27,15.9 C27,14.41 28.03,13.2 29.3,13.2 C30.57,13.2 31.6,14.41 31.6,15.9 C31.6,17.39 30.57,18.6 29.3,18.6 C28.03,18.6 27,17.39 27,15.9 Z M32.4,15.9 C32.4,14.41 33.43,13.2 34.7,13.2 C35.97,13.2 37,14.41 37,15.9 C37,17.39 35.97,18.6 34.7,18.6 C33.43,18.6 32.4,17.39 32.4,15.9 Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="29" android:centerY="15" android:gradientRadius="3.6"><item android:offset="0" android:color="#FFFF8A9F"/><item android:offset="1" android:color="#FFC2185B"/></gradient></aapt:attr>
+    </path>
+    <!-- Brillo de los ojos -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27.7,14.8 C27.7,14.36 28.06,14 28.5,14 C28.94,14 29.3,14.36 29.3,14.8 C29.3,15.24 28.94,15.6 28.5,15.6 C28.06,15.6 27.7,15.24 27.7,14.8 Z M33.1,14.8 C33.1,14.36 33.46,14 33.9,14 C34.34,14 34.7,14.36 34.7,14.8 C34.7,15.24 34.34,15.6 33.9,15.6 C33.46,15.6 33.1,15.24 33.1,14.8 Z" />
+</vector>

@@ -4,15 +4,53 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/moskiller_game_bg">
+    android:background="@color/moskiller_bg_fallback">
+
+    <!-- Fondo del nivel/modo actual (detrás de contenedorJuego para evitar bordes al vibrar) -->
+    <ImageView
+        android:id="@+id/ivFondoJuego"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_nivel_1"
+        app:layout_constraintBottom_toTopOf="@+id/layoutHerramientas"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/scrimFondoJuego"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#380D141C"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toTopOf="@+id/layoutHerramientas"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Gameplay Area FrameLayout -->
     <FrameLayout
         android:id="@+id/contenedorJuego"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         app:layout_constraintBottom_toTopOf="@+id/layoutHerramientas"
         app:layout_constraintTop_toBottomOf="@id/layoutHUD">
+
+        <FrameLayout
+            android:id="@+id/layerSplats"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
 
         <!-- Mascota Meowl (Visible únicamente en modo DEFENSA) -->
         <ImageView
@@ -23,6 +61,24 @@
             android:src="@drawable/ic_meowl"
             android:contentDescription="Mascota Meowl a proteger"
             android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/layerMosquitos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <FrameLayout
+            android:id="@+id/layerEffects"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
     </FrameLayout>
 
     <!-- Overlay for RAID Spray Cloud Effect -->
@@ -39,12 +95,29 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Overlay for Matamoscas Impact Flash -->
+    <ImageView
+        android:id="@+id/overlayMatamoscas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:src="@drawable/ic_swatter_sweep"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        android:alpha="0"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toBottomOf="@id/layoutHUD"
+        app:layout_constraintBottom_toTopOf="@id/layoutHerramientas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <!-- Overlay for Poison Gas Effect (Mosquito VENENOSO) -->
     <FrameLayout
         android:id="@+id/overlayVeneno"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#B8AEEA00"
+        android:background="@android:color/transparent"
         android:visibility="gone"
         android:clickable="true"
         android:focusable="true"
@@ -53,20 +126,33 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_poison_gas_overlay"
+            android:clickable="false"
+            android:focusable="false"
+            android:importantForAccessibility="no" />
+
         <TextView
             android:id="@+id/tvAvisoVeneno"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:background="#D91B2631"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
+            android:background="@drawable/bg_badge_navy"
+            android:gravity="center_vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:elevation="4dp"
             android:text="¡Gas venenoso! Desliza para limpiar"
-            android:textColor="@color/white"
+            android:textColor="@color/jungle_lime"
             android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:drawablePadding="10dp"
+            app:drawableStartCompat="@drawable/ic_swipe_hand" />
     </FrameLayout>
 
     <!-- Overlay for Red Damage Flash -->
@@ -74,7 +160,7 @@
         android:id="@+id/overlayDanio"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#88FF1744"
+        android:background="@drawable/bg_damage_vignette"
         android:visibility="gone"
         android:clickable="false"
         android:focusable="false"
@@ -83,25 +169,31 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Top HUD Bar -->
+    <!-- Top HUD Bar: barra de metal remachada (estilo militar) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutHUD"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
+        android:paddingStart="14dp"
         android:paddingEnd="12dp"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
-        android:background="@color/moskiller_hud_bg"
+        android:background="@drawable/mil_game_hud_bar"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Puntaje en placa dorada -->
         <TextView
             android:id="@+id/tvPuntajeJuego"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_gold"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             android:text="Puntos: 0"
-            android:textColor="@color/moskiller_gold"
-            android:textSize="18sp"
+            android:textColor="@color/mil_metal_edge"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -110,13 +202,28 @@
             android:id="@+id/tvTiempo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_label_plate"
+            android:gravity="center_vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             android:text="Tiempo: 30s"
-            android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textColor="@color/mil_text"
+            android:textSize="17sp"
             android:textStyle="bold"
+            android:shadowColor="#CC000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            android:drawablePadding="5dp"
+            app:drawableStartCompat="@drawable/ic_timer"
+            app:drawableTint="@color/mil_gold"
             app:layout_constraintEnd_toStartOf="@+id/btnPausa"
             app:layout_constraintStart_toEndOf="@+id/tvPuntajeJuego"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="@id/tvPuntajeJuego"
+            app:layout_constraintBottom_toBottomOf="@id/tvPuntajeJuego" />
 
         <!-- Indicador visual de 3 vidas (corazones) -->
         <LinearLayout
@@ -124,6 +231,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
+            android:background="@drawable/bg_label_plate"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:contentDescription="Vidas restantes: 3 de 3"
@@ -133,24 +245,24 @@
 
             <ImageView
                 android:id="@+id/ivVida1"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:layout_marginEnd="4dp"
                 android:src="@drawable/ic_heart_full"
                 android:importantForAccessibility="no" />
 
             <ImageView
                 android:id="@+id/ivVida2"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:layout_marginEnd="4dp"
                 android:src="@drawable/ic_heart_full"
                 android:importantForAccessibility="no" />
 
             <ImageView
                 android:id="@+id/ivVida3"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:src="@drawable/ic_heart_full"
                 android:importantForAccessibility="no" />
         </LinearLayout>
@@ -159,65 +271,116 @@
             android:id="@+id/tvMetaJuego"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_label_plate"
+            android:gravity="center_vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             android:text="Nv.1 · Bajas: 0/10"
-            android:textColor="#E0F7FA"
+            android:textColor="@color/mil_text"
             android:textSize="14sp"
             android:textStyle="bold"
+            android:drawablePadding="5dp"
+            app:drawableStartCompat="@drawable/ic_target"
+            app:drawableTint="@color/mil_gold"
             app:layout_constraintStart_toEndOf="@id/layoutVidas"
             app:layout_constraintEnd_toStartOf="@id/btnPausa"
-            app:layout_constraintTop_toBottomOf="@id/tvTiempo"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintTop_toTopOf="@id/layoutVidas"
+            app:layout_constraintBottom_toBottomOf="@id/layoutVidas" />
 
         <ImageButton
             android:id="@+id/btnPausa"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@android:drawable/ic_media_pause"
+            style="@style/Widget.Moskiller.IconButton"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_circle_metal"
+            android:padding="14dp"
+            android:src="@drawable/ic_pause"
             android:contentDescription="Pausar partida"
-            android:background="?attr/selectableItemBackgroundBorderless"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:tint="@color/white" />
+            app:tint="@color/mil_gold" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Bottom Tools Bar -->
+    <!-- Banner animado de nueva oleada (por encima de overlays) -->
+    <TextView
+        android:id="@+id/tvBannerOleada"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:visibility="gone"
+        android:alpha="0"
+        android:background="@drawable/bg_title_plate"
+        android:textColor="@color/mil_gold"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.04"
+        android:shadowColor="#E6000000"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:clickable="false"
+        android:focusable="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutHUD" />
+
+    <!-- Bottom Tools Bar: barra de metal con botones remachados -->
     <LinearLayout
         android:id="@+id/layoutHerramientas"
         android:layout_width="match_parent"
         android:layout_height="75dp"
         android:orientation="horizontal"
         android:gravity="center"
-        android:background="@color/moskiller_dark_slate"
-        android:padding="8dp"
+        android:background="@drawable/mil_game_hud_bar"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRaid"
+            style="@style/Widget.Moskiller.Button.Tool"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_btn_metal_green"
             android:text="RAID (0)"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginEnd="8dp"
-            app:cornerRadius="12dp"
-            app:icon="@drawable/ic_raid_cloud"
-            app:iconTint="@color/white"
-            android:backgroundTint="@color/moskiller_green" />
+            android:textColor="@color/mil_text"
+            android:shadowColor="#CC000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            app:backgroundTint="@null"
+            app:icon="@drawable/ic_raid_spray"
+            app:iconTint="@color/mil_text"
+            app:rippleColor="#33FFFFFF" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMatamoscas"
+            style="@style/Widget.Moskiller.Button.Tool"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/mil_game_btn_metal_bronze"
             android:text="MATAMOSCAS (0)"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:layout_marginStart="8dp"
-            app:cornerRadius="12dp"
-            android:backgroundTint="@color/moskiller_orange" />
+            android:textColor="@color/mil_text"
+            android:shadowColor="#CC000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
+            app:backgroundTint="@null"
+            app:icon="@drawable/ic_matamoscas"
+            app:iconTint="@color/mil_text"
+            app:rippleColor="#33FFFFFF" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

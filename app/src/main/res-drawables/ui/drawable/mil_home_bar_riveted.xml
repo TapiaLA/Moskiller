@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placa de metal (bg_bar_metal) con remaches en las cuatro esquinas -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_bar_metal" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="top|start" android:left="5dp" android:top="6dp" android:width="6dp" android:height="6dp" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="top|end" android:right="5dp" android:top="6dp" android:width="6dp" android:height="6dp" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="bottom|start" android:left="5dp" android:bottom="6dp" android:width="6dp" android:height="6dp" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="bottom|end" android:right="5dp" android:bottom="6dp" android:width="6dp" android:height="6dp" />
+</layer-list>

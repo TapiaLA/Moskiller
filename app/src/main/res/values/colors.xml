@@ -18,6 +18,8 @@
     <!-- Paleta Selva / Praderas (Fase 2) -->
     <color name="jungle_navy">#1B263B</color>
     <color name="jungle_navy_card">#253552</color>
+    <color name="jungle_navy_card_translucent">#E61E2B3E</color>
+    <color name="moskiller_bg_fallback">#121922</color>
     <color name="jungle_meadow">#81B29A</color>
     <color name="jungle_meadow_dark">#4A7C64</color>
     <color name="jungle_river">#69D2E7</color>

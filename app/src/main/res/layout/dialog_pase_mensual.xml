@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diálogo del Pase Mensual: estilo "militar / metal remachado" -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- Panel principal de metal con borde de bronce -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_panel_metal">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="44dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="18dp">
+
+            <!-- Cabecera: subtítulo + contador de estrellas (píldora dorada) -->
+            <LinearLayout
+                android:id="@+id/headerPase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:text="Gana estrellas en el mapa para abrir cofres"
+                    android:textColor="@color/mil_text_muted"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvPaseContador"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_gold"
+                    android:gravity="center"
+                    android:minHeight="36dp"
+                    android:paddingStart="12dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="5dp"
+                    android:text="★ 0 / 18"
+                    android:textColor="@color/mil_metal_edge"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Barra de progreso de estrellas en un canal metálico -->
+            <FrameLayout
+                android:id="@+id/framePaseProgreso"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_panel_inset"
+                android:padding="6dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/headerPase">
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/pbPaseProgreso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:contentDescription="Progreso de estrellas del pase"
+                    app:indicatorColor="@color/mil_gold"
+                    app:trackColor="@color/mil_metal_edge"
+                    app:trackCornerRadius="6dp"
+                    app:trackThickness="12dp" />
+            </FrameLayout>
+
+            <!-- Lista desplazable de cofres e hitos -->
+            <ScrollView
+                android:id="@+id/scrollHitosPase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fadeScrollbars="false"
+                android:overScrollMode="never"
+                app:layout_constrainedHeight="true"
+                app:layout_constraintBottom_toTopOf="@id/btnPaseCerrar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_max="330dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/framePaseProgreso">
+
+                <LinearLayout
+                    android:id="@+id/layoutHitosPase"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <!-- Botón de cierre -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPaseCerrar"
+                style="@style/Widget.Moskiller.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_panel_inset"
+                android:minHeight="54dp"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                android:text="CERRAR"
+                android:textColor="@color/mil_gold"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null"
+                app:rippleColor="@color/mil_gold_glow"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/scrollHitosPase" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+    </FrameLayout>
+
+    <!-- Placa de título superpuesta al borde superior -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:background="@drawable/bg_title_plate"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="26dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_gift"
+            app:tint="@color/mil_gold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:accessibilityHeading="true"
+            android:letterSpacing="0.04"
+            android:shadowColor="#E6000000"
+            android:shadowDy="3"
+            android:shadowRadius="3"
+            android:text="PASE MENSUAL"
+            android:textColor="@color/mil_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -4,10 +4,13 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.SoundPool
+import java.util.concurrent.ThreadLocalRandom
 
-class SoundManager(context: Context) {
+class SoundManager private constructor(context: Context) {
 
     private val appContext = context.applicationContext
+    private val audioManager: AudioManager? =
+        appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
     private var soundPool: SoundPool? = null
     private val loadedSounds = mutableSetOf<Int>()
 
@@ -32,7 +35,7 @@ class SoundManager(context: Context) {
                 .build()
 
             soundPool = SoundPool.Builder()
-                .setMaxStreams(6)
+                .setMaxStreams(10)
                 .setAudioAttributes(attrs)
                 .build()
 
@@ -66,7 +69,6 @@ class SoundManager(context: Context) {
     private fun puedeReproducirAudio(): Boolean {
         if (!PrefsHelper.isSonidoActivo(appContext)) return false
         return try {
-            val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
             val ringerMode = audioManager?.ringerMode ?: AudioManager.RINGER_MODE_NORMAL
             ringerMode == AudioManager.RINGER_MODE_NORMAL
         } catch (_: Throwable) {
@@ -85,22 +87,31 @@ class SoundManager(context: Context) {
         }
     }
 
-    fun playSquish() = reproducir(sfxSquish, volumen = 0.8f)
-    fun playArmorHit() = reproducir(sfxHit, volumen = 0.85f)
+    private fun randomPitch(min: Float, max: Float): Float {
+        return ThreadLocalRandom.current().nextDouble(min.toDouble(), max.toDouble()).toFloat()
+    }
+
+    fun playSquish() = reproducir(sfxSquish, volumen = 0.8f, rate = randomPitch(0.90f, 1.12f))
+    fun playArmorHit() = reproducir(sfxHit, volumen = 0.85f, rate = randomPitch(0.92f, 1.08f))
     fun playPoison() = reproducir(sfxPoison, volumen = 0.75f)
-    fun playExplosion() = reproducir(sfxExplosion, volumen = 0.95f)
+    fun playExplosion() = reproducir(sfxExplosion, volumen = 0.95f, rate = randomPitch(0.94f, 1.04f))
     fun playDamage() = reproducir(sfxDamage, volumen = 0.85f)
-    fun playCoin() = reproducir(sfxCoin, volumen = 0.8f)
+    fun playCoin() = reproducir(sfxCoin, volumen = 0.8f, rate = randomPitch(0.95f, 1.07f))
     fun playVictory() = reproducir(sfxVictory, volumen = 0.85f)
     fun playDefeat() = reproducir(sfxDefeat, volumen = 0.8f)
 
     fun release() {
-        try {
-            loadedSounds.clear()
-            soundPool?.release()
-        } catch (_: Throwable) {
-        } finally {
-            soundPool = null
+        // Singleton de proceso: no se libera SoundPool entre pantallas
+    }
+
+    companion object {
+        @Volatile
+        private var instance: SoundManager? = null
+
+        fun getInstance(context: Context): SoundManager {
+            return instance ?: synchronized(this) {
+                instance ?: SoundManager(context).also { instance = it }
+            }
         }
     }
 }

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Halo exterior envolvente de gas aerosol -->
+    <path
+        android:fillColor="#7370C1B3"
+        android:pathData="M14,22 C5,22 2,32 7,40 C3,48 11,57 22,56 C28,62 42,62 48,55 C57,56 62,46 57,37 C62,27 54,16 44,18 C39,9 26,8 21,16 C17,14 14,17 14,22 Z" />
+
+    <!-- Capa media densa cian-turquesa -->
+    <path
+        android:fillColor="#B369D2E7"
+        android:pathData="M18,24 C10,25 7,34 12,41 C9,47 16,54 25,52 C30,57 41,57 46,51 C54,51 58,42 53,35 C56,26 48,19 40,22 C35,14 23,15 18,24 Z" />
+
+    <!-- Núcleo luminoso de vapor menta -->
+    <path
+        android:fillColor="#E6B2F7EF"
+        android:pathData="M22,27 C16,28 14,35 18,40 C16,45 21,50 28,48 C32,52 40,51 44,47 C50,47 52,40 48,34 C50,27 43,23 37,26 C33,20 24,21 22,27 Z" />
+
+    <!-- Volutas suaves interiores -->
+    <path
+        android:fillColor="#99E0FBF7"
+        android:pathData="M26,31 C22,32 21,37 25,40 C27,44 35,45 39,42 C44,41 46,35 41,31 C37,27 30,27 26,31 Z" />
+
+    <!-- Burbujas y partículas de rocío dispersas -->
+    <path
+        android:fillColor="#E6B2F7EF"
+        android:pathData="M8.5,17 A2.5,2.5 0 1,0 13.5,17 A2.5,2.5 0 1,0 8.5,17 Z" />
+    <path
+        android:fillColor="#CC69D2E7"
+        android:pathData="M50,11 A2,2 0 1,0 54,11 A2,2 0 1,0 50,11 Z" />
+    <path
+        android:fillColor="#CC70C1B3"
+        android:pathData="M55,21 A2.2,2.2 0 1,0 59.4,21 A2.2,2.2 0 1,0 55,21 Z" />
+    <path
+        android:fillColor="#E6B2F7EF"
+        android:pathData="M4.5,29 A1.7,1.7 0 1,0 7.9,29 A1.7,1.7 0 1,0 4.5,29 Z" />
+    <path
+        android:fillColor="#CC69D2E7"
+        android:pathData="M53,55 A2,2 0 1,0 57,55 A2,2 0 1,0 53,55 Z" />
+    <path
+        android:fillColor="#E6B2F7EF"
+        android:pathData="M11,55.5 A1.8,1.8 0 1,0 14.6,55.5 A1.8,1.8 0 1,0 11,55.5 Z" />
+    <path
+        android:fillColor="#B3B2F7EF"
+        android:pathData="M21,9.5 A1.6,1.6 0 1,0 24.2,9.5 A1.6,1.6 0 1,0 21,9.5 Z" />
+    <path
+        android:fillColor="#9970C1B3"
+        android:pathData="M34,58.5 A1.5,1.5 0 1,0 37,58.5 A1.5,1.5 0 1,0 34,58.5 Z" />
+</vector>

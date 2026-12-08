@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kit visual "Militar / Metal" (referencias de diseño: mapa y ajustes) -->
+    <color name="mil_metal_dark">#1C1B19</color>
+    <color name="mil_metal">#2E2C28</color>
+    <color name="mil_metal_light">#4A4740</color>
+    <color name="mil_metal_edge">#0D0C0B</color>
+    <color name="mil_bronze">#6B5A3A</color>
+    <color name="mil_gold">#F5C542</color>
+    <color name="mil_gold_dark">#B8860B</color>
+    <color name="mil_gold_glow">#66F5C542</color>
+    <color name="mil_text">#F3EBDD</color>
+    <color name="mil_text_muted">#B9B2A4</color>
+    <color name="mil_green">#4E9A2B</color>
+    <color name="mil_green_dark">#2F5F18</color>
+    <color name="mil_green_light">#8BC34A</color>
+    <color name="mil_red">#C2410C</color>
+    <color name="mil_red_dark">#7C2D12</color>
+    <color name="mil_red_light">#EA580C</color>
+    <color name="mil_node_green">#1FA34A</color>
+    <color name="mil_node_red">#D32626</color>
+    <color name="mil_node_locked">#2B323B</color>
+    <color name="mil_xp_blue">#2EA8F0</color>
+    <color name="mil_scrim">#B3000000</color>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastilla dorada de monedas con margen vertical para conservar un área táctil de 48dp -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/bg_pill_gold"
+    android:insetTop="6dp"
+    android:insetBottom="6dp" />

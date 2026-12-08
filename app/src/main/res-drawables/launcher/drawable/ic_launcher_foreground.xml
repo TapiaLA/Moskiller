@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Base oscura de la diana (zona segura 24..84) -->
+    <path
+        android:fillColor="#CC1B263B"
+        android:pathData="M54,30 A24,24 0 1,0 54,78 A24,24 0 1,0 54,30 Z" />
+
+    <!-- Anillo exterior de la mira en dorado -->
+    <path
+        android:pathData="M54,30 A24,24 0 1,0 54,78 A24,24 0 1,0 54,30 Z"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2.4" />
+
+    <!-- Anillo interior de la mira en naranja -->
+    <path
+        android:pathData="M54,36 A18,18 0 1,0 54,72 A18,18 0 1,0 54,36 Z"
+        android:strokeColor="#FA6900"
+        android:strokeWidth="1.5" />
+
+    <!-- Marcas cardinales de la mira -->
+    <path
+        android:pathData="M54,25 L54,34 M54,74 L54,83 M25,54 L34,54 M74,54 L83,54"
+        android:strokeColor="#FA6900"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+    <path
+        android:pathData="M54,25 L54,28 M54,80 L54,83 M25,54 L28,54 M80,54 L83,54"
+        android:strokeColor="#FFD700"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+
+    <!-- Alas estilizadas del mosquito -->
+    <path
+        android:fillColor="#9969D2E7"
+        android:pathData="M52,52 C43,40 37,47 48,54 Z"
+        android:strokeColor="#CCFF00"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="#9969D2E7"
+        android:pathData="M56,52 C65,40 71,47 60,54 Z"
+        android:strokeColor="#CCFF00"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.1" />
+
+    <!-- Patas del mosquito -->
+    <path
+        android:pathData="M51,53 L43,49 L40,56 M51,55 L42,57 L40,63 M51,57 L45,63 L43,69"
+        android:strokeColor="#CBD5E1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M57,53 L65,49 L68,56 M57,55 L66,57 L68,63 M57,57 L63,63 L65,69"
+        android:strokeColor="#CBD5E1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+
+    <!-- Abdomen del mosquito -->
+    <path
+        android:fillColor="#FF2A5F"
+        android:pathData="M54,55 C50,60 50,67 54,71 C58,67 58,60 54,55 Z"
+        android:strokeColor="#1B263B"
+        android:strokeWidth="0.8" />
+    <path
+        android:pathData="M51.5,60 L56.5,60 M51.5,63.5 L56.5,63.5 M52.2,67 L55.8,67"
+        android:strokeColor="#1B263B"
+        android:strokeWidth="1.1" />
+
+    <!-- Tórax -->
+    <path
+        android:fillColor="#2C3E50"
+        android:pathData="M54,48 C50,48 50,55 54,55 C58,55 58,48 54,48 Z"
+        android:strokeColor="#F2CC8F"
+        android:strokeWidth="0.9" />
+
+    <!-- Cabeza -->
+    <path
+        android:fillColor="#1A252F"
+        android:pathData="M54,42 C51,42 51,48 54,48 C57,48 57,42 54,42 Z"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="0.6" />
+
+    <!-- Ojos luminosos -->
+    <path
+        android:fillColor="#CCFF00"
+        android:pathData="M52,44.2 A1.2,1.2 0 1,0 52,46.6 A1.2,1.2 0 1,0 52,44.2 Z M56,44.2 A1.2,1.2 0 1,0 56,46.6 A1.2,1.2 0 1,0 56,44.2 Z" />
+
+    <!-- Aguijón y antenas -->
+    <path
+        android:pathData="M54,42 L54,35"
+        android:strokeColor="#FA6900"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M52.5,43 L48,38 M55.5,43 L60,38"
+        android:strokeColor="#FFD700"
+        android:strokeLineCap="round"
+        android:strokeWidth="1" />
+</vector>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+
+    <!-- Deep Stormy Abyss Base (#131D2E) -->
+    <path
+        android:fillColor="#131D2E"
+        android:pathData="M0,0 L360,0 L360,640 L0,640 Z" />
+
+    <!-- Inner Storm Arena Floor (#1B263B) -->
+    <path
+        android:fillColor="#1B263B"
+        android:pathData="M22,36 L338,36 L338,604 L22,604 Z" />
+
+    <!-- Subtle Radial Energy Rings in Center -->
+    <path
+        android:strokeColor="#2269D2E7"
+        android:strokeWidth="2"
+        android:pathData="M180,190 A130,130 0 1,0 180,450 A130,130 0 1,0 180,190 Z" />
+    <path
+        android:strokeColor="#18CCFF00"
+        android:strokeWidth="1.2"
+        android:pathData="M180,235 A85,85 0 1,0 180,405 A85,85 0 1,0 180,235 Z" />
+
+    <!-- Stormy Perimeter Clouds -->
+    <path
+        android:fillColor="#0E1624"
+        android:pathData="M0,0 L360,0 L360,70 Q285,35 215,62 Q140,32 70,58 Q30,45 0,72 Z M0,572 Q65,595 140,568 Q230,598 300,568 Q335,580 360,568 L360,640 L0,640 Z" />
+
+    <!-- Electric Edge Flashes / Lightning Streaks Along Borders -->
+    <path
+        android:strokeColor="#4469D2E7"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,92 L28,124 L16,148 L34,178 M348,110 L330,142 L344,166 L326,196 M14,440 L30,472 L18,498 L36,528 M346,450 L328,482 L342,508 L324,538" />
+    <path
+        android:strokeColor="#33FF2A5F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M60,18 L92,32 L114,22 M298,20 L266,34 L244,24 M58,618 L90,604 L118,614 M302,616 L270,602 L242,612" />
+
+    <!-- Edge Spark Nodes -->
+    <path
+        android:fillColor="#6669D2E7"
+        android:pathData="M34,178 A2,2 0 1,0 34,182 A2,2 0 1,0 34,178 Z M326,196 A2,2 0 1,0 326,200 A2,2 0 1,0 326,196 Z M36,528 A2,2 0 1,0 36,532 A2,2 0 1,0 36,528 Z M324,538 A2,2 0 1,0 324,542 A2,2 0 1,0 324,538 Z" />
+</vector>

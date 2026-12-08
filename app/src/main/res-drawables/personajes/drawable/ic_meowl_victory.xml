@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Golden victory halo -->
+    <path
+        android:fillColor="#2CFFDF4D"
+        android:strokeColor="#D9FFD700"
+        android:strokeWidth="2.2"
+        android:pathData="M48,6 A42,42 0 1,0 48,90 A42,42 0 1,0 48,6 Z" />
+
+    <!-- Raised celebrating wings -->
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M22,52 C8,43 7,26 17,24 C23,32 25,42 22,52 Z" />
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M74,52 C88,43 89,26 79,24 C73,32 71,42 74,52 Z" />
+
+    <!-- Cat ears -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M24,34 L20,14 L38,24 Z" />
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M72,34 L76,14 L58,24 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M25,30 L23,19 L34,25 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M71,30 L73,19 L62,25 Z" />
+
+    <!-- Body / Head -->
+    <path
+        android:fillColor="#A1887F"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="2"
+        android:pathData="M48,20 C68,20 76,34 76,54 C76,72 64,82 48,82 C32,82 20,72 20,54 C20,34 28,20 48,20 Z" />
+
+    <!-- Belly cream feathers -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M48,54 C59,54 64,62 64,72 C60,78 54,80 48,80 C42,80 36,78 32,72 C32,62 37,54 48,54 Z" />
+
+    <!-- Soft eye discs -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M36,34 A8.5,8.5 0 1,0 36,51 A8.5,8.5 0 1,0 36,34 Z" />
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M60,34 A8.5,8.5 0 1,0 60,51 A8.5,8.5 0 1,0 60,34 Z" />
+
+    <!-- Happy arched ^ ^ eyes -->
+    <path
+        android:strokeColor="#3E2723"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M30,44 Q36,35 42,44 M54,44 Q60,35 66,44" />
+
+    <!-- Rosy happy cheeks -->
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M28,48 A3,2 0 1,0 28,52 A3,2 0 1,0 28,48 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M68,48 A3,2 0 1,0 68,52 A3,2 0 1,0 68,48 Z" />
+
+    <!-- Happy open beak -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M48,46 L44,50 L48,55 L52,50 Z" />
+
+    <!-- Cat whiskers -->
+    <path
+        android:strokeColor="#3E2723"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M25,47 L15,44 M25,52 L15,53 M71,47 L81,44 M71,52 L81,53" />
+
+    <!-- Golden sparkles #FFD700 -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M48,4 L49.8,8.2 L54,10 L49.8,11.8 L48,16 L46.2,11.8 L42,10 L46.2,8.2 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M14,14 L15.5,17.5 L19,19 L15.5,20.5 L14,24 L12.5,20.5 L9,19 L12.5,17.5 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M82,14 L83.5,17.5 L87,19 L83.5,20.5 L82,24 L80.5,20.5 L77,19 L80.5,17.5 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M14,68 L15.2,70.8 L18,72 L15.2,73.2 L14,76 L12.8,73.2 L10,72 L12.8,70.8 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M82,68 L83.2,70.8 L86,72 L83.2,73.2 L82,76 L80.8,73.2 L78,72 L80.8,70.8 Z" />
+</vector>

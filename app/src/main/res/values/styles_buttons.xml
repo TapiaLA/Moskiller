@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Sistema de botones de Moskiller.
+        - Objetivo táctil mínimo 48dp (WCAG 2.5.5 / Ley de Fitts).
+        - Sin insets verticales: el área visible coincide con el área táctil.
+        - Elevación que se "hunde" al pulsar (@animator/btn_state_elevation).
+        - El color de cada botón se define con android:backgroundTint en el layout o en código.
+    -->
+
+    <!-- Botón principal relleno -->
+    <style name="Widget.Moskiller.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="iconTint">@color/white</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="rippleColor">#40FFFFFF</item>
+        <item name="android:stateListAnimator">@animator/btn_state_elevation</item>
+    </style>
+
+    <!-- Botón secundario con contorno -->
+    <style name="Widget.Moskiller.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="rippleColor">#33FFFFFF</item>
+        <item name="backgroundTint">#14FFFFFF</item>
+    </style>
+
+    <!-- Botón de texto (acciones terciarias) -->
+    <style name="Widget.Moskiller.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="iconPadding">6dp</item>
+        <item name="rippleColor">#33FFFFFF</item>
+    </style>
+
+    <!-- Botón circular de solo icono (pantalla de resultados) -->
+    <style name="Widget.Moskiller.Button.Round" parent="Widget.Moskiller.Button">
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="cornerRadius">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Full</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">28dp</item>
+        <item name="strokeColor">#59FFFFFF</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+
+    <!-- Botón de herramienta en partida (RAID / Matamoscas): texto autoajustable -->
+    <style name="Widget.Moskiller.Button.Tool" parent="Widget.Moskiller.Button">
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="iconPadding">6dp</item>
+        <item name="iconSize">22dp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+    </style>
+
+    <!-- ImageButton de solo icono con fondo circular translúcido -->
+    <style name="Widget.Moskiller.IconButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+</resources>

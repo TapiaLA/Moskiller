@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Fondo nocturno selvático degradado -->
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#1B263B"
+                    android:offset="0.0" />
+                <item
+                    android:color="#1B3B36"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Líneas sutiles de radar selvático en esquinas -->
+    <path
+        android:pathData="M0,0 L34,34 M108,0 L74,34 M0,108 L34,74 M108,108 L74,74"
+        android:strokeColor="#264A7C64"
+        android:strokeWidth="1" />
+
+    <!-- Anillos concéntricos sutiles de diana/selva -->
+    <path
+        android:pathData="M54,6 A48,48 0 1,0 54,102 A48,48 0 1,0 54,6 Z"
+        android:strokeColor="#66253552"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M54,16 A38,38 0 1,0 54,92 A38,38 0 1,0 54,16 Z"
+        android:strokeColor="#444A7C64"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z"
+        android:strokeColor="#77253552"
+        android:strokeWidth="2.5" />
+    <path
+        android:pathData="M54,36 A18,18 0 1,0 54,72 A18,18 0 1,0 54,36 Z"
+        android:strokeColor="#334A7C64"
+        android:strokeWidth="1.5" />
+</vector>

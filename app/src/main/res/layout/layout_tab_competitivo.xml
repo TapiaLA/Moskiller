@@ -1,11 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
+<!-- Pestaña Competitivo: estilo "militar / metal remachado" -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/jungle_navy"
-    android:fillViewport="true">
+    android:background="@color/mil_metal_dark">
+
+    <ImageView
+        android:id="@+id/ivFondoCompetitivo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_competitivo" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#990D0C0B"
+        android:importantForAccessibility="no" />
+
+<androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,103 +36,161 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Tarjeta Principal: Modo Infinito -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Tarjeta Principal: Modo Infinito (panel con placa de título superpuesta) -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/jungle_navy_card"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="6dp"
-            app:strokeColor="@color/jungle_orange"
-            app:strokeWidth="2dp">
+            android:layout_marginBottom="16dp">
 
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_panel_metal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="40dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:letterSpacing="0.1"
+                        android:text="ARENA COMPETITIVA"
+                        android:textColor="@color/mil_gold"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="Sin límite de tiempo. Las oleadas se aceleran cada 15 segundos. Sobrevive y escala al Top 10 global."
+                        android:textColor="@color/mil_text_muted"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvRecordInfinito"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_label_plate"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:minHeight="40dp"
+                        android:paddingStart="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="6dp"
+                        android:text="Récord Personal: 0 pts"
+                        android:textColor="@color/mil_gold"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_trophy"
+                        app:drawableTint="@color/mil_gold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnJugarInfinito"
+                        style="@style/Widget.Moskiller.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_btn_metal_green"
+                        android:minHeight="60dp"
+                        android:shadowColor="#CC000000"
+                        android:shadowDy="2"
+                        android:shadowRadius="2"
+                        android:text="JUGAR MODO INFINITO"
+                        android:textColor="@color/mil_text"
+                        android:textSize="18sp"
+                        app:backgroundTint="@null"
+                        app:icon="@drawable/ic_infinity"
+                        app:iconPadding="12dp"
+                        app:iconSize="28dp"
+                        app:iconTint="@color/mil_text"
+                        app:rippleColor="#33FFFFFF" />
+                </LinearLayout>
+
+                <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|start" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+                <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|end" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+                <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|start" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+                <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|end" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            </FrameLayout>
+
+            <!-- Placa de título superpuesta al borde superior -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/bg_title_plate"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="22dp"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_infinity"
+                    app:tint="@color/mil_gold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ARENA COMPETITIVA"
-                    android:textColor="@color/jungle_lime"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Modo Infinito"
-                    android:textColor="@color/white"
+                    android:layout_marginStart="10dp"
+                    android:accessibilityHeading="true"
+                    android:letterSpacing="0.04"
+                    android:shadowColor="#E6000000"
+                    android:shadowDy="3"
+                    android:shadowRadius="3"
+                    android:text="MODO INFINITO"
+                    android:textColor="@color/mil_text"
                     android:textSize="24sp"
                     android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Sin límite de tiempo. Las oleadas se aceleran cada 15 segundos. Sobrevive y escala al Top 10 global."
-                    android:textColor="@color/jungle_muted_text"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tvRecordInfinito"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_badge_navy"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="6dp"
-                    android:paddingBottom="6dp"
-                    android:text="Récord Personal: 0 pts"
-                    android:textColor="@color/jungle_sand"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnJugarInfinito"
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:layout_marginTop="14dp"
-                    android:text="JUGAR MODO INFINITO"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="14dp"
-                    app:icon="@drawable/ic_sword"
-                    app:iconTint="@color/white"
-                    app:iconGravity="textStart"
-                    android:backgroundTint="@color/jungle_orange" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
 
         <!-- Tarjeta de Alias / Nombre de Jugador -->
-        <com.google.android.material.card.MaterialCardView
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/jungle_navy_card"
-            app:cardCornerRadius="16dp"
-            app:strokeColor="@color/jungle_meadow"
-            app:strokeWidth="1.5dp">
+            android:background="@drawable/bg_panel_metal">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="18dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nombre de Jugador (Alias)"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
+                    android:accessibilityHeading="true"
+                    android:background="@drawable/bg_label_plate"
+                    android:letterSpacing="0.06"
+                    android:paddingStart="12dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="5dp"
+                    android:text="NOMBRE DE JUGADOR (ALIAS)"
+                    android:textColor="@color/mil_gold"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -117,14 +198,22 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="12dp"
                     android:hint="Ej. CazadorPro"
-                    app:boxStrokeColor="@color/jungle_river"
-                    app:hintTextColor="@color/jungle_sand"
-                    app:helperText="3 a 15 caracteres (letras, números y espacios)"
-                    app:helperTextTextColor="@color/jungle_muted_text"
+                    android:textColorHint="@color/mil_text_muted"
+                    app:boxBackgroundColor="#E6161513"
+                    app:boxCornerRadiusBottomEnd="10dp"
+                    app:boxCornerRadiusBottomStart="10dp"
+                    app:boxCornerRadiusTopEnd="10dp"
+                    app:boxCornerRadiusTopStart="10dp"
+                    app:boxStrokeColor="@color/mil_gold"
+                    app:boxStrokeWidth="1.5dp"
+                    app:boxStrokeWidthFocused="2dp"
                     app:errorEnabled="true"
-                    app:errorTextColor="#FF8A80">
+                    app:errorTextColor="#FF8A80"
+                    app:helperText="3 a 15 caracteres (letras, números y espacios)"
+                    app:helperTextTextColor="@color/mil_text_muted"
+                    app:hintTextColor="@color/mil_gold">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etNombreJugador"
@@ -132,83 +221,119 @@
                         android:layout_height="wrap_content"
                         android:inputType="textPersonName"
                         android:maxLength="15"
+                        android:minHeight="52dp"
                         android:singleLine="true"
-                        android:textColor="@color/white"
-                        android:textColorHint="@color/jungle_muted_text" />
+                        android:textColor="@color/mil_text"
+                        android:textColorHint="@color/mil_text_muted"
+                        android:textCursorDrawable="@null"
+                        android:textSize="16sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGuardarNombre"
+                    style="@style/Widget.Moskiller.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_btn_metal_green"
+                    android:minHeight="56dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="2"
+                    android:shadowRadius="2"
                     android:text="GUARDAR NOMBRE"
-                    android:textColor="@color/jungle_navy"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="12dp"
-                    android:backgroundTint="@color/jungle_river" />
+                    android:textColor="@color/mil_text"
+                    android:textSize="16sp"
+                    app:backgroundTint="@null"
+                    app:rippleColor="#33FFFFFF" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|start" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|end" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|start" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|end" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+        </FrameLayout>
 
         <!-- Tarjeta Top 10 Global -->
-        <com.google.android.material.card.MaterialCardView
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/jungle_navy_card"
-            app:cardCornerRadius="16dp"
-            app:strokeColor="@color/jungle_sand"
-            app:strokeWidth="1.5dp">
+            android:background="@drawable/bg_panel_metal">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:paddingStart="14dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="10dp">
+                    android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
                         android:layout_weight="1"
-                        android:text="🏆 TOP 10 GLOBAL"
-                        android:textColor="@color/jungle_sand"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:accessibilityHeading="true"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:shadowColor="#E6000000"
+                        android:shadowDy="2"
+                        android:shadowRadius="2"
+                        android:text="TOP 10 GLOBAL"
+                        android:textColor="@color/mil_text"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_trophy"
+                        app:drawableTint="@color/mil_gold" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRefrescarTop"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        style="@style/Widget.Moskiller.Button.Text"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_label_plate"
+                        android:minHeight="48dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="14dp"
                         android:text="Actualizar"
-                        android:textColor="@color/jungle_river"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:textAllCaps="false"
+                        android:textColor="@color/mil_gold"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null"
+                        app:icon="@drawable/ic_refresh"
+                        app:iconPadding="6dp"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/mil_gold"
+                        app:rippleColor="@color/mil_gold_glow" />
                 </LinearLayout>
 
-                <ProgressBar
+                <com.niklan.moskiller.MetalLoadingBarView
                     android:id="@+id/pbLeaderboard"
-                    android:layout_width="wrap_content"
+                    android:layout_width="240dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_margin="12dp"
-                    android:visibility="gone" />
+                    android:layout_marginVertical="12dp"
+                    android:visibility="gone"
+                    app:indeterminate="true"
+                    app:loadingText="CARGANDO..." />
 
                 <TextView
                     android:id="@+id/tvEmptyLeaderboard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_panel_inset"
                     android:gravity="center"
                     android:padding="16dp"
                     android:text="Aún no hay récords registrados. ¡Sé el primero en jugar Modo Infinito!"
-                    android:textColor="@color/jungle_muted_text"
+                    android:textColor="@color/mil_text_muted"
                     android:textSize="14sp"
                     android:visibility="gone" />
 
@@ -218,7 +343,13 @@
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|start" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|end" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|start" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+            <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|end" android:layout_margin="10dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+        </FrameLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
+</FrameLayout>

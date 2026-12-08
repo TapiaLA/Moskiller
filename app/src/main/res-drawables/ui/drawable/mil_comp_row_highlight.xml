@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Competitivo: fila del ranking resaltada (jugador actual) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle">
+        <corners android:radius="12dp" />
+        <solid android:color="@color/mil_metal_edge" /></shape></item>
+    <item android:left="1.5dp" android:top="1.5dp" android:right="1.5dp" android:bottom="1.5dp"><shape android:shape="rectangle">
+        <corners android:radius="11dp" />
+        <stroke android:width="2dp" android:color="@color/mil_gold" />
+        <gradient android:angle="270" android:startColor="#4A3F26" android:endColor="#1E1A12" /></shape></item>
+</layer-list>

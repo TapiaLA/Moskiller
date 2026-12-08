@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filo superior de la barra de navegación: línea oscura + brillo bronce -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="@color/mil_metal_edge" /></shape></item>
+    <item android:top="1dp"><shape android:shape="rectangle"><solid android:color="@color/mil_bronze" /></shape></item>
+</layer-list>

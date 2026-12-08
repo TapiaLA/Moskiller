@@ -9,7 +9,8 @@ object RepositorioNiveles {
             modo = ModoJuego.ATAQUE,
             metaBajas = 10,
             duracionSegundos = 30,
-            tiposPermitidos = listOf(TipoMosquito.BASE)
+            tiposPermitidos = listOf(TipoMosquito.BASE),
+            fondoResId = R.drawable.bg_nivel_1
         ),
         // Nivel 2: ATAQUE con introducción de mosquitos blindados
         NivelConfig(
@@ -17,7 +18,8 @@ object RepositorioNiveles {
             modo = ModoJuego.ATAQUE,
             metaBajas = 15,
             duracionSegundos = 35,
-            tiposPermitidos = listOf(TipoMosquito.BASE, TipoMosquito.BLINDADO)
+            tiposPermitidos = listOf(TipoMosquito.BASE, TipoMosquito.BLINDADO),
+            fondoResId = R.drawable.bg_nivel_2
         ),
         // Nivel 3: Cambio de ritmo a DEFENSA protegiendo a Meowl con venenosos
         NivelConfig(
@@ -25,7 +27,8 @@ object RepositorioNiveles {
             modo = ModoJuego.DEFENSA,
             metaBajas = 14,
             duracionSegundos = 35,
-            tiposPermitidos = listOf(TipoMosquito.BASE, TipoMosquito.VENENOSO)
+            tiposPermitidos = listOf(TipoMosquito.BASE, TipoMosquito.VENENOSO),
+            fondoResId = R.drawable.bg_nivel_3
         ),
         // Nivel 4: Regreso a ATAQUE introduciendo mosquitos explosivos
         NivelConfig(
@@ -37,7 +40,8 @@ object RepositorioNiveles {
                 TipoMosquito.BASE,
                 TipoMosquito.BLINDADO,
                 TipoMosquito.EXPLOSIVO
-            )
+            ),
+            fondoResId = R.drawable.bg_nivel_4
         ),
         // Nivel 5: DEFENSA táctica combinando blindados y venenosos
         NivelConfig(
@@ -49,7 +53,8 @@ object RepositorioNiveles {
                 TipoMosquito.BASE,
                 TipoMosquito.BLINDADO,
                 TipoMosquito.VENENOSO
-            )
+            ),
+            fondoResId = R.drawable.bg_nivel_5
         ),
         // Nivel 6: Evento Especial DEFENSA con todos los tipos de mosquitos
         NivelConfig(
@@ -63,7 +68,8 @@ object RepositorioNiveles {
                 TipoMosquito.VENENOSO,
                 TipoMosquito.EXPLOSIVO
             ),
-            esEspecial = true
+            esEspecial = true,
+            fondoResId = R.drawable.bg_nivel_6
         )
     )
 
@@ -83,7 +89,8 @@ object RepositorioNiveles {
                 TipoMosquito.VENENOSO,
                 TipoMosquito.EXPLOSIVO
             ),
-            esEspecial = false
+            esEspecial = false,
+            fondoResId = R.drawable.bg_modo_infinito
         )
     }
 

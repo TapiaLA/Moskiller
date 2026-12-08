@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Subdued cool halo -->
+    <path
+        android:fillColor="#2269D2E7"
+        android:strokeColor="#8069D2E7"
+        android:strokeWidth="2"
+        android:pathData="M48,6 A42,42 0 1,0 48,90 A42,42 0 1,0 48,6 Z" />
+
+    <!-- Drooping wings -->
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M22,54 C14,62 15,76 27,79 C28,71 27,62 22,54 Z" />
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M74,54 C82,62 81,76 69,79 C68,71 69,62 74,54 Z" />
+
+    <!-- Droopy ears angled sideways -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M23,36 L8,31 L29,25 Z" />
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M73,36 L88,31 L67,25 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M23,34 L13,31 L27,27 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M73,34 L83,31 L69,27 Z" />
+
+    <!-- Body / Head -->
+    <path
+        android:fillColor="#A1887F"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="2"
+        android:pathData="M48,22 C68,22 76,35 76,55 C76,73 64,83 48,83 C32,83 20,73 20,55 C20,35 28,22 48,22 Z" />
+
+    <!-- Belly cream feathers -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M48,55 C59,55 64,63 64,73 C60,79 54,81 48,81 C42,81 36,79 32,73 C32,63 37,55 48,55 Z" />
+
+    <!-- Dizzy / sad eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="1.5"
+        android:pathData="M36,34 A9,9 0 1,0 36,52 A9,9 0 1,0 36,34 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="1.5"
+        android:pathData="M60,34 A9,9 0 1,0 60,52 A9,9 0 1,0 60,34 Z" />
+
+    <!-- Spiral dizzy pupils -->
+    <path
+        android:strokeColor="#3E2723"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:pathData="M36,43 C36,41 38,41 38,43 C38,45.5 34,46 33.5,43 C33,39.5 39,38.5 40.5,42.5" />
+    <path
+        android:strokeColor="#3E2723"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:pathData="M60,43 C60,41 62,41 62,43 C62,45.5 58,46 57.5,43 C57,39.5 63,38.5 64.5,42.5" />
+
+    <!-- Sad beak -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M48,48 L44,53 L48,55 L52,53 Z" />
+
+    <!-- Drooping cat whiskers -->
+    <path
+        android:strokeColor="#3E2723"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M26,51 L16,54 M26,55 L17,60 M70,51 L80,54 M70,55 L79,60" />
+
+    <!-- White Bandage / Curita on cheek -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#BDBDBD"
+        android:strokeWidth="1"
+        android:pathData="M24,54 L36,57 C37,57.3 37.5,58.3 37.2,59.3 L36.5,61.8 C36.2,62.8 35.2,63.3 34.2,63 L22.2,60 C21.2,59.7 20.7,58.7 21,57.7 L21.7,55.2 C22,54.2 23,53.7 24,54 Z" />
+    <path
+        android:strokeColor="#9E9E9E"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M27,57.5 L31,58.5" />
+
+    <!-- Blue sweat drop #69D2E7 -->
+    <path
+        android:fillColor="#69D2E7"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="0.9"
+        android:pathData="M71,24 C74.5,29.5 76,33.5 74,36.2 C72.5,38 69.5,38 68,36.2 C66,33.5 67.5,29.5 71,24 Z" />
+</vector>

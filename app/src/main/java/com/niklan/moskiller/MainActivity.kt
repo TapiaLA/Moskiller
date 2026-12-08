@@ -3,7 +3,10 @@ package com.niklan.moskiller
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -14,22 +17,74 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var db: FirebaseFirestore
+    private var navegado = false
+
+    private lateinit var tvMonedas: TextView
+    private lateinit var tvRecord: TextView
+    private lateinit var ivLogoMain: ImageView
+    private lateinit var pbSyncPerfil: MetalLoadingBarView
+    private lateinit var tvEstadoSync: TextView
+    private lateinit var btnCreditos: Button
+    private var viewsAnimadas: List<View> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        tvMonedas = findViewById(R.id.tvMonedas)
+        tvRecord = findViewById(R.id.tvRecord)
+        ivLogoMain = findViewById(R.id.ivLogoMain)
+        pbSyncPerfil = findViewById(R.id.pbSyncPerfil)
+        tvEstadoSync = findViewById(R.id.tvEstadoSync)
+        btnCreditos = findViewById(R.id.btnCreditos)
+        viewsAnimadas = listOf(tvMonedas, tvRecord, ivLogoMain, pbSyncPerfil, tvEstadoSync, btnCreditos)
+
+        // Configuramos el botón de créditos de una vez (GDD 1.2)
+        AnimUtils.aplicarFeedbackTactil(btnCreditos)
+        btnCreditos.setOnClickListener {
+            DialogHelper.mostrarCreditos(this)
+        }
+
+        if (!PrefsHelper.hayConexionInternet(this)) {
+            continuarEnModoSinConexion()
+            return
+        }
+
+        animarEntrada()
+
         // Inicializamos Firebase de forma segura
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
-        // Configuramos el botón de créditos de una vez (GDD 1.2)
-        findViewById<Button>(R.id.btnCreditos).setOnClickListener {
-            val mensaje = "Desarrollado por:\nLuis Ángel Tapia (Niklan Studios)\n& Leslye Hernandez Jimenez"
-            Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+        iniciarSesionFantasma()
+    }
+
+    private fun animarEntrada() {
+        if (!PrefsHelper.isEfectosActivos(this)) {
+            viewsAnimadas.forEach { view ->
+                view.alpha = 1f
+                view.translationY = 0f
+            }
+            return
         }
 
-        iniciarSesionFantasma()
+        val offsetPx = 14f * resources.displayMetrics.density
+        val interpolator = DecelerateInterpolator(1.6f)
+        viewsAnimadas.forEachIndexed { index, view ->
+            view.animate().cancel()
+            view.alpha = 0f
+            view.translationY = offsetPx
+            view.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(index * 80L)
+                .setDuration(390L)
+                .setInterpolator(interpolator)
+                .withEndAction {
+                    view.animate().setStartDelay(0L)
+                }
+                .start()
+        }
     }
 
     private fun iniciarSesionFantasma() {
@@ -37,6 +92,8 @@ class MainActivity : AppCompatActivity() {
             continuarEnModoSinConexion()
             return
         }
+
+        tvEstadoSync.text = "Conectando con tu perfil..."
 
         try {
             auth.signInAnonymously()
@@ -55,20 +112,18 @@ class MainActivity : AppCompatActivity() {
                         continuarEnModoSinConexion()
                     }
                 }
-                .addOnFailureListener {
-                    continuarEnModoSinConexion()
-                }
         } catch (_: Throwable) {
             continuarEnModoSinConexion()
         }
     }
 
     private fun crearPerfilJugador(idJugador: String) {
+        tvEstadoSync.text = "Sincronizando datos del jugador..."
         try {
             val docRef = db.collection("jugadores").document(idJugador)
 
             docRef.get()
-                .addOnSuccessListener { document ->
+                .addOnSuccessListener(this) { document ->
                     if (isFinishing || isDestroyed) return@addOnSuccessListener
                     if (document.exists()) {
                         actualizarInterfazYContinuar(document.data)
@@ -89,15 +144,16 @@ class MainActivity : AppCompatActivity() {
                         )
 
                         docRef.set(datosIniciales)
-                            .addOnSuccessListener {
+                            .addOnSuccessListener(this) {
+                                if (isFinishing || isDestroyed) return@addOnSuccessListener
                                 actualizarInterfazYContinuar(datosIniciales)
                             }
-                            .addOnFailureListener {
+                            .addOnFailureListener(this) {
                                 continuarEnModoSinConexion()
                             }
                     }
                 }
-                .addOnFailureListener {
+                .addOnFailureListener(this) {
                     continuarEnModoSinConexion()
                 }
         } catch (_: Throwable) {
@@ -106,7 +162,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun continuarEnModoSinConexion() {
-        if (isFinishing || isDestroyed) return
+        if (navegado || isFinishing || isDestroyed) return
+        navegado = true
+        tvEstadoSync.text = "Modo sin conexión: cargando perfil local..."
         Toast.makeText(
             this,
             "Modo sin conexión: progreso guardado localmente",
@@ -114,19 +172,34 @@ class MainActivity : AppCompatActivity() {
         ).show()
         startActivity(Intent(this, HomeActivity::class.java))
         finish()
+        AnimUtils.aplicarTransicionPantalla(this)
     }
 
     private fun actualizarInterfazYContinuar(datos: Map<String, Any>?) {
-        if (isFinishing || isDestroyed) return
+        if (navegado || isFinishing || isDestroyed) return
+        navegado = true
         val monedas = datos?.get("monedas")?.toString() ?: "0"
         val record = datos?.get("puntaje_maximo")?.toString() ?: "0"
 
-        findViewById<TextView>(R.id.tvMonedas).text = "Monedas: $monedas"
-        findViewById<TextView>(R.id.tvRecord).text = "Récord: $record"
+        tvMonedas.text = "Monedas: $monedas"
+        tvRecord.text = "Récord: $record"
+        tvEstadoSync.text = "¡Perfil sincronizado!"
 
         Toast.makeText(this, "¡Perfil sincronizado!", Toast.LENGTH_SHORT).show()
 
         startActivity(Intent(this, HomeActivity::class.java))
         finish()
+        AnimUtils.aplicarTransicionPantalla(this)
+    }
+
+    override fun onDestroy() {
+        viewsAnimadas.forEach { view ->
+            view.animate().cancel()
+            view.animate().setStartDelay(0L)
+        }
+        if (::btnCreditos.isInitialized) {
+            AnimUtils.cancelarFeedbackTactil(btnCreditos)
+        }
+        super.onDestroy()
     }
 }

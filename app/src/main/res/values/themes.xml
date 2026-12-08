@@ -1,9 +1,27 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Moskiller" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/jungle_orange</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/jungle_meadow</item>
+        <item name="colorSurface">@color/jungle_navy</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/jungle_navy</item>
+        <item name="android:navigationBarColor">@color/jungle_navy</item>
+        <item name="android:windowBackground">@color/jungle_navy</item>
     </style>
 
     <style name="Theme.Moskiller" parent="Base.Theme.Moskiller" />
+
+    <style name="ThemeOverlay.Moskiller.Dialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="Animation.Moskiller.Dialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
+    </style>
 </resources>

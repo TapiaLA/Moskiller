@@ -1,0 +1,50 @@
+
+Moskiller
+├── SplashActivity (activity_splash.xml) [Inicio / Launcher]
+│   ├── MainActivity (activity_main.xml) [Inicio de sesión anónimo / Sincronización]
+│   │   └── Toast de Créditos
+│   │   └── → HomeActivity
+│   └── → HomeActivity (si ya hay sesión o está sin conexión)
+│
+└── HomeActivity (activity_home.xml) [Menú Principal]
+    ├── Barra Superior
+    │   ├── Diálogo de Ajustes (PrefsHelper.mostrarDialogoAjustes)
+    │   │   └── Diálogo de confirmación de Cerrar Sesión → MainActivity
+    │   └── Diálogo de confirmación de Cerrar Sesión → MainActivity
+    │
+    ├── Pestaña 1: Tienda (layout_tab_tienda.xml)
+    │   ├── Compra de Consumibles (Spray RAID / Matamoscas)
+    │   │   └── Diálogo de confirmación de compra
+    │   └── Catálogo de Skins de Meowl (item_skin_meowl.xml)
+    │       └── Diálogo de confirmación de compra de skin
+    │
+    ├── Pestaña 2: Mapa de Campaña (layout_tab_mapa.xml) [Pestaña inicial]
+    │   ├── Diálogo Pase Mensual (recompensas por estrellas)
+    │   └── Nodos de Niveles 1 al 6 (Nivel 6 especial)
+    │       └── Diálogo Resumen de Nivel → GameActivity (ATAQUE / DEFENSA)
+    │
+    └── Pestaña 3: Competitivo (layout_tab_competitivo.xml)
+        ├── Edición de Alias y Récord Personal
+        ├── Top 10 Jugadores (item_leaderboard.xml)
+        └── Botón Jugar Modo Infinito → GameActivity (INFINITO)
+
+GameActivity (activity_game.xml) [Pantalla de Juego: ATAQUE / DEFENSA / INFINITO]
+├── Overlays en partida (Gas Venenoso, Nube RAID, Daño)
+├── Diálogo de Pausa (layout_pause.xml)
+│   ├── Reanudar
+│   ├── Diálogo de confirmación de Reiniciar partida
+│   ├── Diálogo de Ajustes
+│   └── Diálogo de confirmación de Salir al menú → HomeActivity
+└── Al finalizar partida → GameOverActivity
+
+GameOverActivity (activity_game_over.xml) [Resultados: Victoria / Derrota / Fin de Arena]
+├── Compartir récord (Chooser del sistema)
+├── Reiniciar → GameActivity
+├── Home → HomeActivity
+└── Siguiente nivel → HomeActivity (con animación de avance) o GameActivity (en modo Infinito)
+```
+
+### Referencias de archivos
+* **Activities:** [SplashActivity.kt](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/java/com/niklan/moskiller/SplashActivity.kt), [MainActivity.kt](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/java/com/niklan/moskiller/MainActivity.kt), [HomeActivity.kt](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/java/com/niklan/moskiller/HomeActivity.kt), [GameActivity.kt](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/java/com/niklan/moskiller/GameActivity.kt), [GameOverActivity.kt](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/java/com/niklan/moskiller/GameOverActivity.kt)
+* **Layouts:** [activity_splash.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/activity_splash.xml), [activity_main.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/activity_main.xml), [activity_home.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/activity_home.xml), [layout_tab_tienda.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/layout_tab_tienda.xml), [layout_tab_mapa.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/layout_tab_mapa.xml), [layout_tab_competitivo.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/layout_tab_competitivo.xml), [activity_game.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/activity_game.xml), [layout_pause.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/layout_pause.xml), [activity_game_over.xml](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/res/layout/activity_game_over.xml)
+* **Diálogo compartido:** [PrefsHelper.kt](file:///c:/Users/IK/AndroidStudioProjects/Moskiller/app/src/main/java/com/niklan/moskiller/PrefsHelper.kt)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel de metal (bg_panel_metal) con remaches en las cuatro esquinas -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_panel_metal" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="top|start" android:left="10dp" android:top="10dp" android:width="6dp" android:height="6dp" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="top|end" android:right="10dp" android:top="10dp" android:width="6dp" android:height="6dp" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="bottom|start" android:left="10dp" android:bottom="10dp" android:width="6dp" android:height="6dp" />
+    <item android:drawable="@drawable/ic_rivet" android:gravity="bottom|end" android:right="10dp" android:bottom="10dp" android:width="6dp" android:height="6dp" />
+</layer-list>

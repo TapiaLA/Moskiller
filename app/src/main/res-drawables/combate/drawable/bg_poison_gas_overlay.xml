@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+
+    <!-- Base Toxic Mist Veil -->
+    <path
+        android:fillColor="#88AEEA00"
+        android:pathData="M0,0 L360,0 L360,640 L0,640 Z" />
+
+    <!-- Layered Toxic Fog Clouds -->
+    <path
+        android:fillColor="#66CCFF00"
+        android:pathData="M-20,60 C40,10 140,20 180,85 C225,25 320,30 380,95 L380,220 C310,255 215,245 170,195 C120,245 30,235 -20,185 Z" />
+    <path
+        android:fillColor="#55AEEA00"
+        android:pathData="M-30,240 C35,190 125,205 175,260 C235,205 325,215 390,275 L390,415 C325,455 235,445 180,395 C120,455 30,445 -30,395 Z" />
+    <path
+        android:fillColor="#66CCFF00"
+        android:pathData="M-20,435 C45,385 135,395 190,455 C245,395 335,405 385,465 L385,650 L-20,650 Z" />
+
+    <!-- Floating Toxic Gas Pockets / Bubbles -->
+    <path
+        android:fillColor="#44CCFF00"
+        android:pathData="M78,125 A42,42 0 1,0 78,209 A42,42 0 1,0 78,125 Z M275,165 A50,50 0 1,0 275,265 A50,50 0 1,0 275,165 Z M110,335 A56,56 0 1,0 110,447 A56,56 0 1,0 110,335 Z M280,465 A48,48 0 1,0 280,561 A48,48 0 1,0 280,465 Z" />
+    <path
+        android:fillColor="#55AEEA00"
+        android:pathData="M185,240 A65,65 0 1,0 185,370 A65,65 0 1,0 185,240 Z" />
+</vector>

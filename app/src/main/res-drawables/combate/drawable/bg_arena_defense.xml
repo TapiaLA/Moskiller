@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+
+    <!-- Nocturnal Sanctuary Meadow Base -->
+    <path
+        android:fillColor="#13262A"
+        android:pathData="M0,0 L360,0 L360,640 L0,640 Z" />
+
+    <!-- Subtle Sanctuary Lawn -->
+    <path
+        android:fillColor="#1A3337"
+        android:pathData="M24,40 L336,40 C346,40 346,600 336,600 L24,600 C14,600 14,40 24,40 Z" />
+
+    <!-- Soft Center Glow Behind Meowl -->
+    <path
+        android:fillColor="#1869D2E7"
+        android:pathData="M180,210 A110,110 0 1,0 180,430 A110,110 0 1,0 180,210 Z" />
+    <path
+        android:fillColor="#2281B29A"
+        android:pathData="M180,245 A75,75 0 1,0 180,395 A75,75 0 1,0 180,245 Z" />
+
+    <!-- Stone Sanctuary Runic Circle -->
+    <path
+        android:fillColor="#1D2E3B"
+        android:strokeColor="#3B5B66"
+        android:strokeWidth="3"
+        android:pathData="M180,234 A86,86 0 1,0 180,406 A86,86 0 1,0 180,234 Z" />
+    <path
+        android:strokeColor="#5569D2E7"
+        android:strokeWidth="1.5"
+        android:pathData="M180,246 A74,74 0 1,0 180,394 A74,74 0 1,0 180,246 Z" />
+    <path
+        android:strokeColor="#38F2CC8F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M180,236 L180,246 M180,394 L180,404 M96,320 L106,320 M254,320 L264,320 M120,260 L127,267 M233,373 L240,380 M240,260 L233,267 M127,373 L120,380" />
+
+    <!-- Cardinal Stone Pillars / Markers -->
+    <path
+        android:fillColor="#2E4752"
+        android:pathData="M174,226 L186,226 L184,235 L176,235 Z M174,405 L186,405 L184,414 L176,414 Z M88,314 L97,316 L97,324 L88,326 Z M263,316 L272,314 L272,326 L263,324 Z" />
+
+    <!-- Perimeter Nocturnal Hedges & Stones -->
+    <path
+        android:fillColor="#0E1D21"
+        android:pathData="M0,0 L360,0 L360,48 Q270,22 180,44 Q90,22 0,48 Z M0,592 Q90,618 180,596 Q270,618 360,592 L360,640 L0,640 Z" />
+    <path
+        android:fillColor="#12282B"
+        android:pathData="M0,80 C18,110 18,175 0,210 Z M0,410 C18,445 18,510 0,545 Z M360,80 C342,110 342,175 360,210 Z M360,410 C342,445 342,510 360,545 Z" />
+
+    <!-- Soft Sanctuary Wisps -->
+    <path
+        android:fillColor="#4469D2E7"
+        android:pathData="M56,142 A2,2 0 1,0 56,146 A2,2 0 1,0 56,142 Z M304,158 A2.5,2.5 0 1,0 304,163 A2.5,2.5 0 1,0 304,158 Z M62,486 A2,2 0 1,0 62,490 A2,2 0 1,0 62,486 Z M298,494 A2.5,2.5 0 1,0 298,499 A2.5,2.5 0 1,0 298,494 Z" />
+</vector>

@@ -1,23 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/jungle_navy"
+    android:background="@color/moskiller_bg_fallback">
+
+    <ImageView
+        android:id="@+id/ivFondoGameOver"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_gameover_victoria" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#800C131C"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+    <!-- Flash de impacto (blanco en victoria, carmesí en derrota) -->
+    <View
+        android:id="@+id/vFlashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@android:color/white"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/contenidoGameOver"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:padding="24dp">
 
+    <ImageView
+        android:id="@+id/ivMeowlResultado"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/ic_meowl_victory"
+        android:contentDescription="Meowl resultado"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Panel de resultados: metal con borde de bronce y remaches -->
+    <View
+        android:id="@+id/vPanelResultadosMil"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="26dp"
+        android:background="@drawable/mil_game_panel_riveted"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="@id/tvEstadoPartida"
+        app:layout_constraintBottom_toBottomOf="@id/spacePanelResultadosMil"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Placa de título superpuesta al borde superior del panel -->
     <TextView
         android:id="@+id/tvEstadoPartida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="44dp"
-        android:text="🏆 ¡VICTORIA!"
-        android:textColor="@color/jungle_lime"
-        android:textSize="30sp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_title_plate"
+        android:gravity="center_vertical"
+        android:minHeight="52dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:drawablePadding="10dp"
+        android:accessibilityHeading="true"
+        android:text="¡VICTORIA!"
+        android:textColor="@color/mil_green_light"
+        android:textSize="28sp"
         android:textStyle="bold"
         android:letterSpacing="0.06"
-        app:layout_constraintTop_toTopOf="parent"
+        android:shadowColor="#E6000000"
+        android:shadowDy="3"
+        android:shadowRadius="3"
+        app:drawableStartCompat="@drawable/ic_trophy"
+        app:layout_constraintTop_toBottomOf="@id/ivMeowlResultado"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -25,47 +96,102 @@
         android:id="@+id/tvSubtituloPartida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="center"
         android:text="Nivel 1 completado"
-        android:textColor="@color/jungle_muted_text"
+        android:textColor="@color/mil_text_muted"
         android:textSize="15sp"
         app:layout_constraintTop_toBottomOf="@id/tvEstadoPartida"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <RatingBar
-        android:id="@+id/ratingEstrellas"
-        style="@android:style/Widget.DeviceDefault.RatingBar.Indicator"
+    <TextView
+        android:id="@+id/tvNuevoRecord"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:numStars="3"
-        android:stepSize="1"
-        android:progressTint="@color/moskiller_gold"
-        android:secondaryProgressTint="@color/moskiller_gold"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_pill_gold"
+        android:gravity="center_vertical"
+        android:drawablePadding="6dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="¡NUEVO RÉCORD PERSONAL!"
+        android:textColor="@color/mil_metal_edge"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.04"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_star_filled"
         app:layout_constraintTop_toBottomOf="@id/tvSubtituloPartida"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/layoutEstrellas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_goneMarginTop="14dp"
+        app:layout_constraintTop_toBottomOf="@id/tvNuevoRecord"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/ivEstrella1"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_margin="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_star_empty"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/ivEstrella2"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_margin="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_star_empty"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/ivEstrella3"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_margin="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_star_empty"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvResultadoFinal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="2,450"
-        android:textColor="@color/white"
+        android:textColor="@color/mil_text"
         android:textSize="48sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/ratingEstrellas"
+        android:shadowColor="#E6000000"
+        android:shadowDy="3"
+        android:shadowRadius="4"
+        app:layout_constraintTop_toBottomOf="@id/layoutEstrellas"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tvEtiquetaPuntos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="PUNTOS"
-        android:textColor="@color/jungle_muted_text"
+        android:textColor="@color/mil_gold"
         android:textSize="13sp"
         android:textStyle="bold"
         android:letterSpacing="0.12"
@@ -77,7 +203,7 @@
         android:id="@+id/layoutRecompensas"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         android:orientation="horizontal"
         android:gravity="center"
         app:layout_constraintTop_toBottomOf="@id/tvEtiquetaPuntos"
@@ -89,103 +215,133 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
-            android:background="@drawable/bg_badge_navy"
-            android:paddingStart="14dp"
+            android:background="@drawable/bg_pill_gold"
+            android:gravity="center_vertical"
+            android:drawablePadding="6dp"
+            android:paddingStart="12dp"
             android:paddingEnd="14dp"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
-            android:text="💰 +45 Monedas"
-            android:textColor="@color/jungle_sand"
+            android:text="+45 Monedas"
+            android:textColor="@color/mil_metal_edge"
             android:textSize="17sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/ic_coin" />
 
         <TextView
             android:id="@+id/tvXpGanada"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge_navy"
-            android:paddingStart="14dp"
+            android:background="@drawable/bg_label_plate"
+            android:gravity="center_vertical"
+            android:drawablePadding="6dp"
+            android:paddingStart="12dp"
             android:paddingEnd="14dp"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
-            android:text="⚡ +25 XP"
-            android:textColor="@color/jungle_river"
+            android:text="+25 XP"
+            android:textColor="@color/mil_xp_blue"
             android:textSize="17sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/ic_xp" />
     </LinearLayout>
 
+    <!-- Margen inferior interno del panel de resultados -->
+    <Space
+        android:id="@+id/spacePanelResultadosMil"
+        android:layout_width="0dp"
+        android:layout_height="18dp"
+        app:layout_constraintTop_toBottomOf="@id/layoutRecompensas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivLogoCompartir"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginBottom="24dp"
+        android:src="@drawable/ic_moskiller_logo"
+        android:visibility="gone"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <LinearLayout
+        android:id="@+id/barraBotones"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="40dp">
+        android:layout_marginBottom="24dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnReiniciarJuego"
+            style="@style/Widget.Moskiller.Button.Round"
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:layout_margin="8dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            app:cornerRadius="35dp"
-            app:icon="@drawable/ic_restart"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
+            android:background="@drawable/bg_circle_metal"
             android:contentDescription="Reiniciar nivel"
-            android:backgroundTint="@color/jungle_orange" />
+            app:backgroundTint="@null"
+            app:strokeWidth="0dp"
+            app:icon="@drawable/ic_restart"
+            app:iconTint="@color/mil_gold"
+            app:rippleColor="@color/mil_gold_glow" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCompartir"
+            style="@style/Widget.Moskiller.Button.Round"
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:layout_margin="8dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            app:cornerRadius="35dp"
-            app:icon="@drawable/ic_share"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
+            android:background="@drawable/bg_circle_metal"
             android:contentDescription="Compartir récord"
-            android:backgroundTint="@color/moskiller_blue" />
+            app:backgroundTint="@null"
+            app:strokeWidth="0dp"
+            app:icon="@drawable/ic_share"
+            app:iconTint="@color/mil_gold"
+            app:rippleColor="@color/mil_gold_glow" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHomeGameOver"
+            style="@style/Widget.Moskiller.Button.Round"
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:layout_margin="8dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            app:cornerRadius="35dp"
-            app:icon="@drawable/ic_home"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
+            android:background="@drawable/bg_circle_metal"
             android:contentDescription="Ir al menú principal"
-            android:backgroundTint="#7F8C8D" />
+            app:backgroundTint="@null"
+            app:strokeWidth="0dp"
+            app:icon="@drawable/ic_home"
+            app:iconTint="@color/mil_gold"
+            app:rippleColor="@color/mil_gold_glow" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSiguienteNivel"
+            style="@style/Widget.Moskiller.Button.Round"
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:layout_margin="8dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            app:cornerRadius="35dp"
-            app:icon="@drawable/ic_next"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
+            android:background="@drawable/mil_game_circle_green"
             android:contentDescription="Siguiente nivel"
-            android:backgroundTint="@color/moskiller_green" />
+            app:backgroundTint="@null"
+            app:strokeWidth="0dp"
+            app:icon="@drawable/ic_next"
+            app:iconTint="@color/mil_text"
+            app:rippleColor="@color/mil_gold_glow" />
 
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
+<com.niklan.moskiller.ConfettiOverlayView
+    android:id="@+id/confettiOverlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="false"
+    android:focusable="false"
+    android:importantForAccessibility="no" />
+
+</FrameLayout>

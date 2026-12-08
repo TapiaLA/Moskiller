@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Orange alert halo -->
+    <path
+        android:fillColor="#28FA6900"
+        android:strokeColor="#D9FA6900"
+        android:strokeWidth="2.2"
+        android:pathData="M48,6 A42,42 0 1,0 48,90 A42,42 0 1,0 48,6 Z" />
+
+    <!-- Tense raised wings -->
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M21,49 C10,51 9,66 23,73 C26,65 26,56 21,49 Z" />
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M75,49 C86,51 87,66 73,73 C70,65 70,56 75,49 Z" />
+
+    <!-- Bristled / erect cat ears -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M22,34 L16,10 L37,23 Z" />
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M74,34 L80,10 L59,23 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M24,30 L19,15 L33,24 Z" />
+    <path
+        android:fillColor="#FFAB91"
+        android:pathData="M72,30 L77,15 L63,24 Z" />
+
+    <!-- Body / Head -->
+    <path
+        android:fillColor="#A1887F"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="2"
+        android:pathData="M48,20 C68,20 76,34 76,54 C76,72 64,82 48,82 C32,82 20,72 20,54 C20,34 28,20 48,20 Z" />
+
+    <!-- Belly cream feathers -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M48,54 C59,54 64,62 64,72 C60,78 54,80 48,80 C42,80 36,78 32,72 C32,62 37,54 48,54 Z" />
+
+    <!-- Wide-open Alert Owl Eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="1.6"
+        android:pathData="M36,31.5 A10.5,10.5 0 1,0 36,52.5 A10.5,10.5 0 1,0 36,31.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#4E342E"
+        android:strokeWidth="1.6"
+        android:pathData="M60,31.5 A10.5,10.5 0 1,0 60,52.5 A10.5,10.5 0 1,0 60,31.5 Z" />
+    <!-- Bright iris -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M36,37 A5,5 0 1,0 36,47 A5,5 0 1,0 36,37 Z" />
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M60,37 A5,5 0 1,0 60,47 A5,5 0 1,0 60,37 Z" />
+    <!-- Small alert pupils -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M36,39.8 A2.2,2.2 0 1,0 36,44.2 A2.2,2.2 0 1,0 36,39.8 Z" />
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M60,39.8 A2.2,2.2 0 1,0 60,44.2 A2.2,2.2 0 1,0 60,39.8 Z" />
+    <!-- Tiny sharp eye shine -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34.8,39.8 A1,1 0 1,0 34.8,41.8 A1,1 0 1,0 34.8,39.8 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58.8,39.8 A1,1 0 1,0 58.8,41.8 A1,1 0 1,0 58.8,39.8 Z" />
+
+    <!-- Alert open beak -->
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M48,47 L44,52 L48,56 L52,52 Z" />
+
+    <!-- Cat whiskers (tense) -->
+    <path
+        android:strokeColor="#3E2723"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M25,47 L15,44 M25,52 L15,54 M71,47 L81,44 M71,52 L81,54" />
+
+    <!-- Orange Alert Badge "!" -->
+    <path
+        android:fillColor="#FA6900"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:pathData="M81,6 A9,9 0 1,0 81,24 A9,9 0 1,0 81,6 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M81,10.5 L81,16" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M81,18.2 A1.3,1.3 0 1,0 81,20.8 A1.3,1.3 0 1,0 81,18.2 Z" />
+</vector>

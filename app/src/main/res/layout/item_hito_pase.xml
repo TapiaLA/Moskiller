@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de hito del Pase Mensual: tarjeta empotrada de metal.
+     La raíz sigue siendo MaterialCardView (MapaDialogsHelper la castea y cambia strokeColor);
+     el fondo metálico lo pinta el FrameLayout interior. -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardHitoPase"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/mil_metal_edge"
+    app:strokeWidth="1.5dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_panel_inset">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_circle_metal">
+
+                <ImageView
+                    android:id="@+id/ivHitoCofre"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_chest" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvHitoTitulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="2"
+                    android:shadowRadius="2"
+                    android:text="Cofre Bronce"
+                    android:textColor="@color/mil_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvHitoRequisito"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="Requiere ★ 3"
+                    android:textColor="@color/mil_text_muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvHitoPremio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_vertical"
+                    android:text="+150 monedas"
+                    android:textColor="@color/mil_gold"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_coin" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHitoReclamar"
+                style="@style/Widget.Moskiller.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_btn_metal_green"
+                android:minWidth="100dp"
+                android:minHeight="48dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                android:text="Reclamar"
+                android:textColor="@color/mil_text"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null"
+                app:rippleColor="#33FFFFFF" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

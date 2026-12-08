@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de skin: placa hundida de metal remachada (el borde lo colorea HomeActivity según rareza/estado) -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -6,40 +7,50 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/jungle_navy_card"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp"
-    app:strokeColor="@color/jungle_meadow"
-    app:strokeWidth="1.2dp">
+    app:cardBackgroundColor="@color/mil_metal_edge"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/mil_bronze"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:background="@drawable/bg_panel_inset"
         android:gravity="center_vertical"
-        android:padding="12dp">
+        android:minHeight="88dp"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="12dp">
 
         <ImageView
             android:id="@+id/ivSkinPreview"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@drawable/ic_meowl"
-            android:contentDescription="Vista previa de skin para Meowl" />
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_avatar_gold_ring"
+            android:contentDescription="Vista previa de skin para Meowl"
+            android:padding="7dp"
+            android:src="@drawable/ic_meowl" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="12dp"
             android:layout_marginEnd="8dp"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvSkinNombre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
                 android:text="Meowl Clásico"
-                android:textColor="@color/white"
+                android:textColor="@color/mil_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -49,18 +60,49 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Aspecto original de la pradera"
-                android:textColor="@color/jungle_muted_text"
+                android:textColor="@color/mil_text_muted"
                 android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvSkinRareza"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_rareza_pill"
+                android:letterSpacing="0.08"
+                android:paddingStart="7dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="2dp"
+                android:text="★ COMÚN"
+                android:textColor="@color/mil_gold"
+                android:textSize="10sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAccionSkin"
+            style="@style/Widget.Moskiller.Button"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_btn_metal_green"
             android:minWidth="104dp"
+            android:minHeight="52dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:shadowColor="#CC000000"
+            android:shadowDy="2"
+            android:shadowRadius="2"
             android:text="Equipado"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp" />
+            android:textColor="@color/mil_text"
+            android:textSize="14sp"
+            app:backgroundTint="@null"
+            app:iconTint="@color/mil_gold"
+            app:rippleColor="#33FFFFFF" />
     </LinearLayout>
+
+    <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|start" android:layout_margin="5dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+    <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="top|end" android:layout_margin="5dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+    <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|start" android:layout_margin="5dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
+    <ImageView android:layout_width="6dp" android:layout_height="6dp" android:layout_gravity="bottom|end" android:layout_margin="5dp" android:importantForAccessibility="no" android:src="@drawable/ic_rivet" />
 </com.google.android.material.card.MaterialCardView>

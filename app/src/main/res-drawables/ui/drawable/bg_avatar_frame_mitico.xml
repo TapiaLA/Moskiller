@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marco de avatar para skins de rareza: mitico -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="sweep"
+                android:startColor="#FF80AB"
+                android:centerColor="#69D2E7"
+                android:endColor="#CCFF00" />
+        </shape>
+    </item>
+    <item
+        android:bottom="2.5dp"
+        android:left="2.5dp"
+        android:right="2.5dp"
+        android:top="2.5dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="60%"
+                android:centerX="0.5"
+                android:centerY="0.4"
+                android:startColor="#34486E"
+                android:endColor="#1B263B" />
+        </shape>
+    </item>
+</layer-list>

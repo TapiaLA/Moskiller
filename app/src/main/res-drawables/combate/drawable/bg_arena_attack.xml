@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+
+    <!-- Dark Jungle Base -->
+    <path
+        android:fillColor="#1B3B36"
+        android:pathData="M0,0 L360,0 L360,640 L0,640 Z" />
+
+    <!-- Subtle Sunset Horizon Glow at Top -->
+    <path
+        android:fillColor="#26E07A5F"
+        android:pathData="M0,0 L360,0 L360,110 Q180,150 0,110 Z" />
+    <path
+        android:fillColor="#18F2CC8F"
+        android:pathData="M40,0 L320,0 L320,65 Q180,95 40,65 Z" />
+
+    <!-- Clear Central Arena Meadow (#224842) -->
+    <path
+        android:fillColor="#224842"
+        android:pathData="M180,110 C285,110 332,200 332,330 C332,470 285,555 180,555 C75,555 28,470 28,330 C28,200 75,110 180,110 Z" />
+
+    <!-- Subtle Ground Clearing Texture Rings -->
+    <path
+        android:fillColor="#142E5C52"
+        android:pathData="M180,195 A110,135 0 1,0 180,465 A110,135 0 1,0 180,195 Z" />
+
+    <!-- Perimeter Jungle Canopy & Leaves (Top) -->
+    <path
+        android:fillColor="#142D29"
+        android:pathData="M0,0 L120,0 C95,38 55,48 0,68 Z M240,0 L360,0 L360,68 C305,48 265,38 240,0 Z" />
+    <path
+        android:fillColor="#1F4D42"
+        android:pathData="M0,22 Q36,36 52,72 Q20,64 0,88 Z M360,22 Q324,36 308,72 Q340,64 360,88 Z" />
+
+    <!-- Perimeter Foliage (Left & Right Edges) -->
+    <path
+        android:fillColor="#142D29"
+        android:pathData="M0,130 C24,155 28,205 0,245 Z M0,310 C22,340 24,395 0,435 Z M360,150 C336,180 334,230 360,265 Z M360,340 C336,375 334,430 360,465 Z" />
+    <path
+        android:fillColor="#2A5E4E"
+        android:pathData="M0,180 Q22,190 20,215 Q8,210 0,225 Z M360,200 Q338,210 340,235 Q352,230 360,245 Z M0,375 Q24,385 18,412 Q6,408 0,420 Z M360,395 Q336,405 342,432 Q354,428 360,440 Z" />
+
+    <!-- Perimeter Jungle Shrubs (Bottom) -->
+    <path
+        android:fillColor="#142D29"
+        android:pathData="M0,560 Q55,535 110,585 Q180,565 250,585 Q305,535 360,560 L360,640 L0,640 Z" />
+    <path
+        android:fillColor="#255446"
+        android:pathData="M0,590 Q45,575 88,610 Q42,625 0,640 Z M360,590 Q315,575 272,610 Q318,625 360,640 Z" />
+
+    <!-- Subtle Sunset Fireflies / Pollen Motes Near Borders -->
+    <path
+        android:fillColor="#55F2CC8F"
+        android:pathData="M42,102 A2.5,2.5 0 1,0 42,107 A2.5,2.5 0 1,0 42,102 Z M314,116 A2,2 0 1,0 314,120 A2,2 0 1,0 314,116 Z M28,495 A2.5,2.5 0 1,0 28,500 A2.5,2.5 0 1,0 28,495 Z M330,510 A2,2 0 1,0 330,514 A2,2 0 1,0 330,510 Z" />
+</vector>

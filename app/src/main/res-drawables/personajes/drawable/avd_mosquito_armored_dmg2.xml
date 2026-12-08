@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aleteo en vuelo de @drawable/ic_mosquito_armored_dmg2. Se inicia desde GameActivity si los efectos están activos. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_mosquito_armored_dmg2">
+    <target
+        android:name="wing_l"
+        android:animation="@animator/mosquito_wing_flap_l" />
+    <target
+        android:name="wing_r"
+        android:animation="@animator/mosquito_wing_flap_r" />
+</animated-vector>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="960dp"
+    android:viewportWidth="360"
+    android:viewportHeight="960">
+
+    <!-- Sendero tactico tostado/naranja que conecta los niveles 1 (abajo) a 6 (arriba) -->
+    <path
+        android:strokeColor="#D92A1A0C"
+        android:strokeWidth="24"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M112,845 C215,820 265,765 248,700 C230,635 95,620 112,555 C130,490 265,475 248,410 C230,345 100,325 118,260 C136,195 190,165 180,125" />
+    <path
+        android:strokeColor="#F2C98A4B"
+        android:strokeWidth="17"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M112,845 C215,820 265,765 248,700 C230,635 95,620 112,555 C130,490 265,475 248,410 C230,345 100,325 118,260 C136,195 190,165 180,125" />
+    <path
+        android:strokeColor="#CCF5D9A3"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M112,845 C215,820 265,765 248,700 C230,635 95,620 112,555 C130,490 265,475 248,410 C230,345 100,325 118,260 C136,195 190,165 180,125" />
+</vector>

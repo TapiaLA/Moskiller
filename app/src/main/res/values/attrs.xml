@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="MetalLoadingBarView">
+        <attr name="loadingText" format="string" />
+        <attr name="progress" format="float" />
+        <attr name="maxProgress" format="float" />
+        <attr name="indeterminate" format="boolean" />
+    </declare-styleable>
+</resources>

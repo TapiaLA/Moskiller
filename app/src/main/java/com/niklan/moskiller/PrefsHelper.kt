@@ -1,15 +1,15 @@
 package com.niklan.moskiller
 
+import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
-import android.graphics.Color
-import android.graphics.PorterDuff
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.view.LayoutInflater
+import android.view.View
 import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.Switch
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.materialswitch.MaterialSwitch
 
 object PrefsHelper {
     private const val PREFS_NAME = "MoskillerPrefs"
@@ -37,33 +37,52 @@ object PrefsHelper {
     const val SKIN_MEOWL_SELVA = "meowl_selva"
     const val SKIN_MEOWL_DORADO = "meowl_dorado"
     const val SKIN_MEOWL_NEON = "meowl_neon"
+    const val SKIN_MEOWL_ARTICO = "meowl_artico"
+    const val SKIN_MEOWL_PIRATA = "meowl_pirata"
+    const val SKIN_MEOWL_NINJA = "meowl_ninja"
+    const val SKIN_MEOWL_MAGO = "meowl_mago"
+    const val SKIN_MEOWL_VOLCAN = "meowl_volcan"
+    const val SKIN_MEOWL_COSMICO = "meowl_cosmico"
+
+    @Volatile private var sonidoActivoCache: Boolean? = null
+    @Volatile private var vibracionActivaCache: Boolean? = null
+    @Volatile private var efectosActivosCache: Boolean? = null
 
     private fun getPrefs(context: Context): SharedPreferences {
-        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }
 
     // --- PREFERENCIAS DE AUDIO, HÁPTICA Y EFECTOS ---
     fun isSonidoActivo(context: Context): Boolean {
-        return getPrefs(context).getBoolean(KEY_SONIDO, true)
+        return sonidoActivoCache ?: getPrefs(context).getBoolean(KEY_SONIDO, true).also {
+            sonidoActivoCache = it
+        }
     }
 
     fun setSonidoActivo(context: Context, activo: Boolean) {
+        sonidoActivoCache = activo
         getPrefs(context).edit().putBoolean(KEY_SONIDO, activo).apply()
     }
 
     fun isVibracionActiva(context: Context): Boolean {
-        return getPrefs(context).getBoolean(KEY_VIBRACION, true)
+        return vibracionActivaCache ?: getPrefs(context).getBoolean(KEY_VIBRACION, true).also {
+            vibracionActivaCache = it
+        }
     }
 
     fun setVibracionActiva(context: Context, activa: Boolean) {
+        vibracionActivaCache = activa
         getPrefs(context).edit().putBoolean(KEY_VIBRACION, activa).apply()
     }
 
     fun isEfectosActivos(context: Context): Boolean {
-        return getPrefs(context).getBoolean(KEY_EFECTOS, true)
+        return efectosActivosCache ?: getPrefs(context).getBoolean(KEY_EFECTOS, true).also {
+            efectosActivosCache = it
+        }
     }
 
     fun setEfectosActivos(context: Context, activos: Boolean) {
+        efectosActivosCache = activos
         getPrefs(context).edit().putBoolean(KEY_EFECTOS, activos).apply()
     }
 
@@ -213,23 +232,55 @@ object PrefsHelper {
         getPrefs(context).edit().putStringSet(KEY_SKINS_MEOWL_PROPIAS, actual).apply()
     }
 
+    fun guardarPerfilLocalBatch(
+        context: Context,
+        monedas: Long,
+        exp: Long,
+        recordInfinito: Long,
+        stockRaid: Int,
+        stockMatamoscas: Int,
+        nombreJugador: String?,
+        estrellasPorNivel: Map<Int, Int>,
+        paseReclamados: Set<String>,
+        skinsDesbloqueadas: Set<String>,
+        skinEquipada: String?
+    ) {
+        getPrefs(context).edit().apply {
+            putLong(KEY_MONEDAS_LOCAL, monedas.coerceAtLeast(0L))
+            putLong(KEY_EXP_LOCAL, exp.coerceAtLeast(0L))
+            putLong(KEY_RECORD_INFINITO_LOCAL, maxOf(getRecordInfinitoLocal(context), recordInfinito))
+            putInt(KEY_STOCK_RAID_LOCAL, stockRaid.coerceAtLeast(0))
+            putInt(KEY_STOCK_MATAMOSCAS_LOCAL, stockMatamoscas.coerceAtLeast(0))
+            if (!nombreJugador.isNullOrBlank()) {
+                putString(KEY_NOMBRE_JUGADOR, nombreJugador)
+            }
+            for ((nivelId, estrellas) in estrellasPorNivel) {
+                if (nivelId > 0 && estrellas > 0) {
+                    putInt(
+                        "$KEY_PREFIX_ESTRELLAS$nivelId",
+                        maxOf(obtenerEstrellasNivel(context, nivelId), estrellas.coerceIn(0, 3))
+                    )
+                }
+            }
+            putStringSet(KEY_PASE_RECLAMADOS, paseReclamados.toSet())
+            putStringSet(
+                KEY_SKINS_MEOWL_PROPIAS,
+                skinsDesbloqueadas.toMutableSet().apply { add(SKIN_MEOWL_CLASICO) }
+            )
+            if (!skinEquipada.isNullOrBlank()) {
+                putString(KEY_SKIN_MEOWL_EQUIPADA, skinEquipada)
+            }
+        }.apply()
+    }
+
+    fun getMeowlSkinDrawableRes(skinId: String): Int {
+        return MeowlSkins.porId(skinId).drawableRes
+    }
+
     fun aplicarTinteSkinMeowl(context: Context, imageView: ImageView, skinIdOverride: String? = null) {
         val skinId = skinIdOverride ?: getSkinMeowlEquipada(context)
-        when (skinId) {
-            SKIN_MEOWL_SELVA -> imageView.setColorFilter(
-                Color.argb(120, 0x81, 0xB2, 0x9A),
-                PorterDuff.Mode.SRC_ATOP
-            )
-            SKIN_MEOWL_DORADO -> imageView.setColorFilter(
-                Color.argb(135, 0xF2, 0xCC, 0x8F),
-                PorterDuff.Mode.SRC_ATOP
-            )
-            SKIN_MEOWL_NEON -> imageView.setColorFilter(
-                Color.argb(130, 0x69, 0xD2, 0xE7),
-                PorterDuff.Mode.SRC_ATOP
-            )
-            else -> imageView.clearColorFilter()
-        }
+        imageView.clearColorFilter()
+        imageView.setImageResource(getMeowlSkinDrawableRes(skinId))
     }
 
     // --- DIÁLOGO DE AJUSTES CON AUDIO, HÁPTICA, EFECTOS Y CIERRE DE SESIÓN CONFIRMADO ---
@@ -238,84 +289,66 @@ object PrefsHelper {
         onDismiss: (() -> Unit)? = null,
         onLogoutRequested: (() -> Unit)? = null
     ) {
-        val density = context.resources.displayMetrics.density
-        val padding = (24 * density).toInt()
-        val spacing = (14 * density).toInt()
+        if (context is Activity && (context.isFinishing || context.isDestroyed)) return
 
-        val layout = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(padding, padding, padding, padding)
+        val view = LayoutInflater.from(context).inflate(R.layout.dialog_ajustes, null)
+        val swSonido = view.findViewById<MaterialSwitch>(R.id.swAjusteSonido)
+        val swVibracion = view.findViewById<MaterialSwitch>(R.id.swAjusteVibracion)
+        val swEfectos = view.findViewById<MaterialSwitch>(R.id.swAjusteEfectos)
+        val btnCreditos = view.findViewById<MaterialButton>(R.id.btnAjustesCreditos)
+        val dividerLogout = view.findViewById<View>(R.id.dividerAjustesLogout)
+        val btnLogout = view.findViewById<MaterialButton>(R.id.btnAjustesLogout)
+        val btnCerrar = view.findViewById<MaterialButton>(R.id.btnAjustesCerrar)
+
+        // Colores de los switches definidos en XML (res/color/mil_set_switch_*.xml)
+        swSonido.isChecked = isSonidoActivo(context)
+        swSonido.setOnCheckedChangeListener { _, isChecked ->
+            setSonidoActivo(context, isChecked)
         }
 
-        val switchSonido = Switch(context).apply {
-            text = "Sonido y efectos de audio"
-            textSize = 16f
-            isChecked = isSonidoActivo(context)
-            setOnCheckedChangeListener { _, isChecked ->
-                setSonidoActivo(context, isChecked)
-            }
+        swVibracion.isChecked = isVibracionActiva(context)
+        swVibracion.setOnCheckedChangeListener { _, isChecked ->
+            setVibracionActiva(context, isChecked)
         }
 
-        val switchVibracion = Switch(context).apply {
-            text = "Vibración háptica"
-            textSize = 16f
-            isChecked = isVibracionActiva(context)
-            setOnCheckedChangeListener { _, isChecked ->
-                setVibracionActiva(context, isChecked)
-            }
+        swEfectos.isChecked = isEfectosActivos(context)
+        swEfectos.setOnCheckedChangeListener { _, isChecked ->
+            setEfectosActivos(context, isChecked)
         }
 
-        val switchEfectos = Switch(context).apply {
-            text = "Efectos visuales"
-            textSize = 16f
-            isChecked = isEfectosActivos(context)
-            setOnCheckedChangeListener { _, isChecked ->
-                setEfectosActivos(context, isChecked)
-            }
+        val dialog = DialogHelper.crearDialogoTarjeta(context, view)
+        dialog.setOnDismissListener {
+            onDismiss?.invoke()
         }
 
-        val paramsConEspacio = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            bottomMargin = spacing
+        AnimUtils.aplicarFeedbackTactil(btnCreditos)
+        btnCreditos.setOnClickListener {
+            DialogHelper.mostrarCreditos(context)
         }
 
-        layout.addView(switchSonido, paramsConEspacio)
-        layout.addView(switchVibracion, paramsConEspacio)
-        layout.addView(
-            switchEfectos,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-        )
-
-        val builder = AlertDialog.Builder(context)
-            .setTitle("⚙️ Ajustes del Juego")
-            .setView(layout)
-            .setPositiveButton("Cerrar") { dialog, _ ->
-                dialog.dismiss()
-                onDismiss?.invoke()
-            }
-            .setOnDismissListener {
-                onDismiss?.invoke()
-            }
+        AnimUtils.aplicarFeedbackTactil(btnCerrar)
+        btnCerrar.setOnClickListener {
+            dialog.dismiss()
+        }
 
         if (onLogoutRequested != null) {
-            builder.setNeutralButton("Cerrar sesión") { dialog, _ ->
+            dividerLogout.visibility = View.VISIBLE
+            btnLogout.visibility = View.VISIBLE
+            AnimUtils.aplicarFeedbackTactil(btnLogout)
+            btnLogout.setOnClickListener {
                 dialog.dismiss()
-                AlertDialog.Builder(context)
-                    .setTitle("Cerrar sesión")
-                    .setMessage("¿Seguro que deseas cerrar sesión? Se desconectará tu cuenta actual y volverás al inicio.")
-                    .setPositiveButton("Sí, cerrar sesión") { _, _ ->
-                        onLogoutRequested.invoke()
-                    }
-                    .setNegativeButton("Cancelar", null)
-                    .show()
+                DialogHelper.mostrarConfirmacion(
+                    context = context,
+                    titulo = "Cerrar sesión",
+                    mensaje = "¿Seguro que deseas cerrar sesión? Se desconectará tu cuenta actual y volverás al inicio.",
+                    textoConfirmar = "Sí, cerrar sesión",
+                    iconoRes = R.drawable.ic_logout,
+                    colorAcentoRes = R.color.jungle_terracotta,
+                    onConfirmar = onLogoutRequested
+                )
             }
         }
 
-        builder.show()
+        dialog.show()
     }
 }

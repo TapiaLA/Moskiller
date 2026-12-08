@@ -1,69 +1,209 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
+<!-- Menú de pausa: estilo "militar / metal remachado" (ver dialog_ajustes.xml) -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="320dp"
-    android:layout_height="wrap_content"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="10dp"
-    app:cardBackgroundColor="#F2000000">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
-    <LinearLayout
+    <!-- Panel principal de metal con borde de bronce -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center">
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_panel_metal">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="44dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="18dp">
+
+            <TextView
+                android:id="@+id/tvPausaContexto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_label_plate"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Nivel 1 · Ataque · 0 pts"
+                android:textColor="@color/mil_gold"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReanudar"
+                style="@style/Widget.Moskiller.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_btn_metal_green"
+                android:minHeight="60dp"
+                android:text="REANUDAR"
+                android:textColor="@color/mil_text"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_play"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                app:iconSize="26dp"
+                app:iconTint="@color/mil_text"
+                app:rippleColor="#33FFFFFF" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReiniciar"
+                style="@style/Widget.Moskiller.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/mil_game_btn_metal_bronze"
+                android:minHeight="56dp"
+                android:text="REINICIAR"
+                android:textColor="@color/mil_text"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_restart"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                app:iconSize="24dp"
+                app:iconTint="@color/mil_text"
+                app:rippleColor="#33FFFFFF" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAjustesPausa"
+                style="@style/Widget.Moskiller.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_panel_inset"
+                android:minHeight="56dp"
+                android:text="AJUSTES"
+                android:textColor="@color/mil_gold"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_settings"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                app:iconSize="24dp"
+                app:iconTint="@color/mil_gold"
+                app:rippleColor="@color/mil_gold_glow" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/mil_metal_edge"
+                android:importantForAccessibility="no" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSalirHome"
+                style="@style/Widget.Moskiller.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_btn_metal_red"
+                android:minHeight="56dp"
+                android:text="SALIR AL MENÚ"
+                android:textColor="@color/mil_text"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="2"
+                android:shadowRadius="2"
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_home"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                app:iconSize="24dp"
+                app:iconTint="@color/mil_text"
+                app:rippleColor="#33FFFFFF" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+        <ImageView
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="10dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rivet" />
+
+    </FrameLayout>
+
+    <!-- Placa de título superpuesta al borde superior -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:background="@drawable/bg_title_plate"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="26dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_pause"
+            app:tint="@color/mil_gold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:accessibilityHeading="true"
+            android:letterSpacing="0.04"
+            android:shadowColor="#E6000000"
+            android:shadowDy="3"
+            android:shadowRadius="3"
             android:text="JUEGO PAUSADO"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.1"
-            android:layout_marginBottom="24dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnReanudar"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="REANUDAR"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
-            android:layout_marginBottom="12dp"
-            android:backgroundTint="@color/moskiller_green" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnReiniciar"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="REINICIAR"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
-            android:layout_marginBottom="12dp"
-            android:backgroundTint="@color/moskiller_orange" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAjustesPausa"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="AJUSTES"
-            android:textSize="14sp"
-            app:cornerRadius="12dp"
-            android:layout_marginBottom="12dp"
-            android:backgroundTint="#7F8C8D" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSalirHome"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SALIR AL MENÚ"
-            android:textSize="12sp"
-            android:textColor="#FF5555"
-            android:layout_marginTop="8dp" />
-
+            android:textColor="@color/mil_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>
